@@ -1,0 +1,225 @@
+{
+"L": [
+{
+"s": 1,
+"x": "One message.",
+"a": 0.7,
+"b": 1.8645,
+"c": "One message.",
+"p": 0.55
+},
+{
+"s": 1,
+"x": "Ten seconds to reply.",
+"a": 2.4145000000000003,
+"b": 4.370041666666667,
+"c": "*Ten seconds* to reply.",
+"p": 0.5
+},
+{
+"s": 1,
+"x": "The whole day, gone.",
+"a": 4.870041666666667,
+"b": 6.418916666666667,
+"c": "The whole day, *gone.*",
+"p": 1.15
+},
+{
+"s": 2,
+"x": "You send the perfect comeback.",
+"a": 7.568875,
+"b": 9.370000000000001,
+"c": "You send the\n*perfect comeback.*",
+"p": 0.75
+},
+{
+"s": 2,
+"x": "And for ten seconds, it feels amazing.",
+"a": 10.120000000000001,
+"b": 13.022416666666668,
+"c": "And for ten seconds,\nit feels *amazing.*",
+"p": 0.95
+},
+{
+"s": 3,
+"x": "Then they reply.",
+"a": 13.972416666666668,
+"b": 15.459291666666667,
+"c": "Then *they* reply.",
+"p": 0.45
+},
+{
+"s": 3,
+"x": "So you reply.",
+"a": 15.909291666666668,
+"b": 17.217708333333334,
+"c": "So *you* reply.",
+"p": 0.35
+},
+{
+"s": 3,
+"x": "Then they reply.",
+"a": 17.567708333333336,
+"b": 19.054583333333337,
+"c": "Then *they* reply.",
+"p": 2.5
+},
+{
+"s": 4,
+"x": "By night, the chat is silent.",
+"a": 21.554583333333337,
+"b": 23.528000000000002,
+"c": "By night,\nthe chat is *silent.*",
+"p": 0.55
+},
+{
+"s": 4,
+"x": "But you're still in it.",
+"a": 24.078000000000003,
+"b": 25.39666666666667,
+"c": "But you're *still in it.*",
+"p": 0.75
+},
+{
+"s": 4,
+"x": "I should have said this instead.",
+"a": 26.14666666666667,
+"b": 28.020666666666667,
+"c": "\u201cI should have said\n*this* instead.\u201d",
+"p": 3.6
+},
+{
+"s": 5,
+"x": "In the Gita, Krishna says:",
+"a": 31.62066666666667,
+"b": 33.631083333333336,
+"c": "In the Gita, Krishna says:",
+"p": 0.4
+},
+{
+"s": 5,
+"x": "The one who can bear the surge of desire and anger,",
+"a": 34.031083333333335,
+"b": 37.57808333333333,
+"c": "The one who can bear the\nsurge of *desire and anger*",
+"p": 0.45
+},
+{
+"s": 5,
+"x": "is steady, and happy.",
+"a": 38.028083333333335,
+"b": 39.779875000000004,
+"c": "is *steady,* and *happy.*",
+"p": 1.5
+},
+{
+"s": 6,
+"x": "Same message.",
+"a": 41.279875000000004,
+"b": 42.453625,
+"c": "Same message.",
+"p": 0.3
+},
+{
+"s": 6,
+"x": "Same anger.",
+"a": 42.75362500000001,
+"b": 43.95745833333334,
+"c": "Same *anger.*",
+"p": 0.45
+},
+{
+"s": 6,
+"x": "You even start typing.",
+"a": 44.40745833333334,
+"b": 46.08370833333334,
+"c": "You even start typing.",
+"p": 0.5
+},
+{
+"s": 6,
+"x": "Then you ask:",
+"a": 46.58370833333334,
+"b": 47.75741666666667,
+"c": "Then you ask:",
+"p": 1.35
+},
+{
+"s": 6,
+"x": "Is this worth my day?",
+"a": 49.10741666666667,
+"b": 50.80120833333334,
+"c": "Is this worth *my day?*",
+"p": 1.5
+},
+{
+"s": 7,
+"x": "Delete.",
+"a": 52.30120833333334,
+"b": 53.142791666666675,
+"c": "*Delete.*",
+"p": 0.6
+},
+{
+"s": 7,
+"x": "Mute.",
+"a": 53.742791666666676,
+"b": 54.50375000000001,
+"c": "*Mute.*",
+"p": 0.6
+},
+{
+"s": 7,
+"x": "Block, if you have to.",
+"a": 55.10375000000001,
+"b": 56.71112500000001,
+"c": "*Block,* if you have to.",
+"p": 1.6
+},
+{
+"s": 8,
+"x": "The thought will come back.",
+"a": 58.31112500000001,
+"b": 59.90250000000001,
+"c": "The thought\n*will* come back.",
+"p": 0.7
+},
+{
+"s": 8,
+"x": "Let it.",
+"a": 60.60250000000001,
+"b": 61.40100000000001,
+"c": "*Let it.*",
+"p": 1.0
+},
+{
+"s": 8,
+"x": "It gets smaller.",
+"a": 62.40100000000001,
+"b": 63.625583333333346,
+"c": "It gets *smaller.*",
+"p": 1.5
+},
+{
+"s": 9,
+"x": "The best revenge is not giving your precious time to people who disrespect you.",
+"a": 65.12558333333334,
+"b": 70.45829166666667,
+"c": "",
+"p": 3.4
+}
+],
+"dur": 73.85829166666667,
+"S": [
+0,
+7.281416666666667,
+13.782416666666668,
+21.054583333333337,
+29.10066666666667,
+40.829875,
+51.88120833333334,
+57.91112500000001,
+64.67558333333335,
+73.85829166666667
+]
+}

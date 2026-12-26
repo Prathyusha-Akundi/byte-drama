@@ -1,0 +1,7 @@
+kokoro-onnx
+soundfile
+numpy
+scipy
+pillow
+opencv-python-headless
+playwright

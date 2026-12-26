@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+assets/voice/*.onnx
+assets/voice/*.bin
+episodes/*/c[0-9]*.mp4
+episodes/*/tmp*.mp4
+episodes/*/l.txt
+episodes/*/mix.wav
+episodes/*/__pycache__/
+.DS_Store

@@ -6,5 +6,8 @@ episodes/*/c[0-9]*.mp4
 episodes/*/tmp*.mp4
 episodes/*/l.txt
 episodes/*/mix.wav
-episodes/*/__pycache__/
+__pycache__/
 .DS_Store
+episodes/*/hal[fv]*
+episodes/*/stills.jpg
+episodes/*/final.mp4

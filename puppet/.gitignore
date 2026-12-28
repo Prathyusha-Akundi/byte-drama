@@ -1,0 +1,12 @@
+.blender/
+.downloads/
+__pycache__/
+*.blend
+*.blend1
+# renders can be made again, and step5/compare.jpg contains someone else's artwork: never commit it
+step*/*
+poses/*
+!step5/sheet.jpg
+!step5/closeups.jpg
+!poses/sheet.jpg
+!poses/grip.jpg

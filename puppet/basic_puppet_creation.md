@@ -8,15 +8,14 @@ making another one. Everything is Blender driven by Python, in background mode.
 Made with Blender 5.3.1 on an Apple M4 Pro. The scripts expect a Mac with Blender in `/Applications`
 and render on the GPU (Metal). They use a private Blender profile (`.blender/`), so your own Blender settings are not touched.
 
-1. Download the MPFB 2.0.18 zip from https://extensions.blender.org/add-ons/mpfb/ and compare its
-   SHA-256 with the one in `LICENCES.md`.
-2. Install it into the private profile:
+1. Install MPFB into the private profile. Its unmodified download is included in `mpfb/`, so nothing
+   needs downloading:
 
    ```bash
-   BLENDER_USER_RESOURCES="$PWD/.blender" /Applications/Blender.app/Contents/MacOS/Blender --command extension install-file -r user_default --enable /path/to/mpfb.zip
+   BLENDER_USER_RESOURCES="$PWD/.blender" /Applications/Blender.app/Contents/MacOS/Blender --command extension install-file -r user_default --enable "$PWD/mpfb/mpfb-2.0.18.zip"
    ```
 
-3. Build her. Each step opens the file the step before it saved:
+2. Build her. Each step opens the file the step before it saved:
 
    ```bash
    for n in 1 2 3 4 5 6; do ./run.sh $n || break; done

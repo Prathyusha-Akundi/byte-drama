@@ -6,6 +6,8 @@
 | Cotton Jersey (2K scan) | published 2025-09 | https://polyhaven.com/a/cotton_jersey | CC0 | Poly Haven licence page (https://polyhaven.com/license) | Kurta and trouser cotton |
 | Stretch Poplin (2K scan) | Poly Haven | https://polyhaven.com/a/stretch_poplin | CC0 | Poly Haven licence page (https://polyhaven.com/license) | Dupatta cotton |
 
+The unmodified MPFB download, which includes its source code, is kept in `mpfb/mpfb-2.0.18.zip` under its own GPL-3.0-or-later licence (https://www.gnu.org/licenses/gpl-3.0.html).
+
 SHA-256 of the MPFB zip: `c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad`
 
 | Part of MPFB we use | Licence | Where it says so |

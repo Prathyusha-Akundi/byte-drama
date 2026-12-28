@@ -199,7 +199,7 @@ python engine/film.py render $E                    # full render -> final.mp4
 |---|---|---|---|---|---|---|---|
 | 1 | The Insult Only You Heard | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
 | 2 | You Won the Argument. You Lost the Day. | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
-| 3 | You Don't Mind, No? | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test |
+| 3 | You Don't Mind, No? | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
 
 ## Episode ideas
 

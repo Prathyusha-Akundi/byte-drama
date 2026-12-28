@@ -25,7 +25,7 @@ def caption_parts(caption):
 
 
 def check(script, t, dur):
-    """Rules 1, 4 and 13. Returns a list of problems."""
+    """Rules 1, 4 and 13. Returns a list of problems, without the ones the script has WAIVED."""
     bad = []
     if dur > 45: bad.append(f"rule 1: {dur:.1f}s is over 45s")
     key = [l[1] for l in script["LINES"] if l[0] == "verse" and any("*" in p for p in caption_parts(l[5]))]
@@ -34,7 +34,7 @@ def check(script, t, dur):
     for _, name, _, _, _, caption in script["LINES"]:
         for part in caption_parts(caption):
             if part.count("\n") > 1 or len(part.split()) > 8: bad.append(f"rule 13: caption too long in '{name}'")
-    return bad
+    return [b for b in bad if not b.startswith(script.get("WAIVED", ()))]
 
 
 def recording(path):
@@ -136,10 +136,13 @@ def overlays(script, d):
             caption(a, b, part)
             a = b
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
-    a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
-    show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
-    for i, line in enumerate(script["SANSKRIT"]):
-        show(a + .3 + i * .4, b, [line], "tiro.ttf", 60, 408 + i * 86, 0, colours=(GOLD, ORANGE), lang="sa")
+    if len(script["SANSKRIT"]) == 1:  # only the key word, large
+        show(verse[0].a + .2, verse[-1].b + .1, script["SANSKRIT"], "tiro.ttf", 150, 430, 0, colours=(GOLD, ORANGE), lang="sa")
+    else:
+        a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
+        show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
+        for i, line in enumerate(script["SANSKRIT"]):
+            show(a + .3 + i * .4, b, [line], "tiro.ttf", 60, 408 + i * 86, 0, colours=(GOLD, ORANGE), lang="sa")
     show(t[names[-1]].b + .1, dur, ["A modern reflection, inspired by", f"Bhagavad Gita {script['REF']}"], "cg600.ttf", 44, 336, 54)
     return out
 

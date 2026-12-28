@@ -1,15 +1,21 @@
 // The one character model (rule 12). Units are metres, feet at y 0, facing +z.
-import {T, V, M, add, tube, ss, mix} from './stage.js';
+import {T, L, V, M, add, tube, ss, mix} from './stage.js';
 
 export const LEAD = {cloth: '#a32b28', skin: '#b57a58', hair: '#1c1110', length: .52, wave: 1};
 const skinMat = c => M(c, {roughness: .6});
 export const blink = t => (t * .37 + .5) % 1 < .03 ? .1 : 1;
+// face options between a and b
+export const blend = (a, b, k) => Object.fromEntries(['open', 'raise', 'slant', 'curve', 'gx', 'gy', 'flush', 'wid'].map(n => {
+  const d = {open: 1, wid: 1}[n] ?? 0; return [n, mix(a[n] ?? d, b[n] ?? d, k)];
+}));
+// mouth movement while any of the named lines is spoken
+export const talk = (t, ...names) => names.some(n => t > L[n].a && t < L[n].b) ? .35 + .65 * Math.abs(Math.sin(t * 13)) : 0;
 
 const BODY = [[0, .40], [.27, .42], [.26, .55], [.19, .92], [.225, 1.17], [.2, 1.33], [.075, 1.42], [.055, 1.5]];  // seated
 
-// returns a group with: H (head), face(options), R / L (arms, see arm())
+// returns a group with: H (head), face(options), R / L (arms, see arm()), cloth (the outfit's material)
 export function person({cloth, skin, hair, length, wave}) {
-  const g = new T.Group(), mc = M(cloth), ms = skinMat(skin);
+  const g = new T.Group(), mc = g.cloth = M(cloth), ms = skinMat(skin);
   const profile = new T.SplineCurve(BODY.map(p => new T.Vector2(...p))).getPoints(40);
   add(g, new T.LatheGeometry(profile, 40), mc).scale.z = .74;
   add(g, new T.CylinderGeometry(.047, .06, .13, 20), ms, 0, 1.46, 0);
@@ -129,6 +135,23 @@ function arm(g, k, cloth, skin) {
   };
   move.hand = h;
   return move;
+}
+
+// Close-up fist around an upright bar of radius r, with its forearm; k = 1 for the hand on the right. grip(0..1) closes it.
+export function fist(skin, r, k) {
+  const g = new T.Group(), m = skinMat(skin), nail = M('#e0b09a', {roughness: .35}), fingers = new T.Group(); g.add(fingers);
+  const wrap = (y, r, from, to, drop) => [...Array(9)].map((_, i) => { const a = mix(from, to, i / 8); return [k * r * Math.cos(a), y - drop * i / 8, r * Math.sin(a)]; });
+  add(g, new T.SphereGeometry(1, 28, 20), m, k * (r + .014), -.004, -.006).scale.set(.026, .047, .028);
+  [.029, .0095, -.01, -.0285].forEach((y, i) => {
+    const w = [.0098, .0102, .0098, .0086][i], end = [2.5, 2.65, 2.6, 2.4][i], p = wrap(y, r + .008, -.2, end, .003), tip = p[8];
+    add(fingers, tube(p, w, 30), m); add(fingers, new T.SphereGeometry(w, 16, 12), m, ...tip); add(fingers, new T.SphereGeometry(w * 1.1, 16, 12), m, ...p[2]);
+  });
+  const p = wrap(.05, r + .014, -.1, 1.75, .012); add(fingers, tube(p, .0112, 30), m); add(fingers, new T.SphereGeometry(.0112, 16, 12), m, ...p[8]);
+  add(fingers, new T.SphereGeometry(1, 14, 10), nail, p[8][0], p[8][1], p[8][2] + .0085).scale.set(.0085, .007, .0035);
+  const from = V(k * (r + .02), -.008, -.008), to = V(k * (r + .3), -.09, -.05), arm = add(g, new T.CylinderGeometry(.036, .024, from.distanceTo(to), 28), m);
+  arm.position.copy(from).lerp(to, .5); arm.quaternion.setFromUnitVectors(V(0, 1, 0), to.clone().sub(from).normalize());
+  g.grip = q => { fingers.scale.set(mix(1.9, 1, q), 1, mix(1.5, 1, q)); };
+  return g;
 }
 
 // Two-handed texting grip: palms at the sides, fingers behind, thumbs on the screen.

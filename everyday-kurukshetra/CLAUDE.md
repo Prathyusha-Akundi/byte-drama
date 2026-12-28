@@ -124,7 +124,8 @@ This is one video, so treat the targets as starting points.
   silence in the timed script. Aim for about 0.8s or less each.
 - No pause inside or just before the closing line. Let the music carry through it.
 - Voices come from ElevenLabs (model `eleven_v4`): narrator **Prashant Nair** (`XWBnHn9U9jH8OYZ1nfdO`),
-  the lead **Manisha** (`mMcCLwaDQUSVP7qt0uCP`). Record once per approved script, one take per voice
+  the lead **Manisha** (`mMcCLwaDQUSVP7qt0uCP`). Episode 3 also uses **Alisha** (`OHY6EjdeHKeQymoihwfz`)
+  for the guest and **Sarvy** (`pjYNJJLEKsDtxxDvshjZ`) for the friend. Record once per approved script, one take per voice
   with a pause between lines, and save as `narrator.mp3` and `her.mp3` in the episode folder (`her2.mp3` and so on for retakes).
   Recordings cost credits and rendering reuses them, so record again only when the words change or
   a line can't be heard. Ask for spoken lines, never a mutter or whisper: the music buries them.
@@ -141,7 +142,7 @@ engine/            shared by every episode from 2 on; change it here, never copy
   sound.py         instruments, voice ducking, silences, final mix
   stage.js         renderer, lights (portrait()), helpers; page.html loads it
   people.js        the one character model: face, hair, arms, hands, two-handed phone grip
-  props.js         phone, message bubble, stove, kitchen, bedroom, garden
+  props.js         phone, message bubble, stove, kitchen, bedroom, garden, dress, paper cup, dressing room, party
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices
@@ -170,6 +171,12 @@ python engine/film.py render $E                    # full render -> final.mp4
 - **Checked by code:** spoken lines too quiet to hear, rule 1 (length), 4 (verse time, highlight), 13 (caption size), 15 (safe
   area) and 14 for text over text. Check the rest on the stills, including text over bubbles,
   hands and phone buttons, which the code cannot see.
+- **Waived rules:** when I waive a rule the code checks, list the start of its message in `WAIVED` in
+  that episode's `script.py`. It applies to that episode only.
+- **One-word verse:** put a single word in `SANSKRIT` to show it large instead of the full verse. The
+  full verse then goes in the episode's `youtube.md`.
+- **Rewind and fade:** a shot `{back: seconds}` plays the film backwards to that moment, and
+  `fade = [object, opacity]` makes one object see-through.
 - `render` always starts from scratch, so it never reuses old pictures or timings.
 - Always look at a Sanskrit still.
 - Ask before deleting files or replacing a finished film.
@@ -192,6 +199,7 @@ python engine/film.py render $E                    # full render -> final.mp4
 |---|---|---|---|---|---|---|---|
 | 1 | The Insult Only You Heard | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
 | 2 | You Won the Argument. You Lost the Day. | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
+| 3 | You Don't Mind, No? | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test |
 
 ## Episode ideas
 

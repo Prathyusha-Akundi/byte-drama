@@ -158,3 +158,51 @@ export function garden() {
   add(cup, new T.CylinderGeometry(.04, .034, .085, 32), M('#f0e2cc', {roughness: .35})); add(cup, new T.CylinderGeometry(.036, .036, .004, 32), M('#b0703c'), 0, .041, 0); add(cup, new T.TorusGeometry(.024, .006, 10, 24), M('#f0e2cc'), -.045, 0, 0);
   return {s, y, cup, walk: t => { trees.forEach(g => { g.position.z = -((g.z0 + t * .8) % 12); }); }};
 }
+
+// A dress on a hanger; y 0 is the neckline and it hangs down .8.
+export function dress(material) {
+  const g = new T.Group(), hanger = g.hanger = new T.Group(); g.add(hanger); material.side = T.DoubleSide;
+  const profile = new T.SplineCurve([[.13, 0], [.128, -.1], [.1, -.25], [.17, -.45], [.25, -.8]].map(p => new T.Vector2(...p))).getPoints(30);
+  const geo = new T.LatheGeometry(profile, 72), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const f = 1 + .09 * ss(-.22, -.8, p.getY(i)) * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 9); p.setXYZ(i, p.getX(i) * f, p.getY(i), p.getZ(i) * f * .4); }
+  geo.computeVertexNormals(); add(g, geo, material);
+  for (const k of [-1, 1]) add(g, tube([[k * .1, -.01, .02], [k * .085, .06, 0], [k * .1, -.01, -.03]], .008), material);
+  add(hanger, tube([[-.13, .03, 0], [0, .085, 0], [.13, .03, 0]], .006), M('#c9a070')); add(hanger, tube([[0, .085, 0], [0, .12, 0], [.025, .145, 0], [0, .165, 0], [-.02, .15, 0]], .0035, 24), M('#d8d8e0', {metalness: .6, roughness: .3}));
+  return g;
+}
+
+// Paper cup, y 0 at its middle. cup.crumple(0..1)
+export function paperCup() {
+  const g = new T.Group(), geo = new T.CylinderGeometry(.036, .027, .1, 48, 20, true), p = geo.attributes.position, start = p.array.slice();
+  add(g, geo, M('#f3e6d0', {side: T.DoubleSide, roughness: .7}));
+  g.crumple = k => {
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = start.slice(i * 3), a = Math.atan2(z, x), v = y / .05, dent = 1 - k * (.38 * Math.exp(-((v + .1) ** 2) * 3) + .16 * Math.sin(a * 5 + v * 4) + .1 * Math.sin(a * 11 - v * 7));
+      p.setXYZ(i, x * dent + k * .006 * v, y * (1 - .22 * k) + k * .006 * Math.sin(a * 3), z * dent);
+    }
+    p.needsUpdate = true; geo.computeVertexNormals();
+  };
+  g.crumple(0);
+  return g;
+}
+
+// Getting-ready room and party room for one scene; the shot shows one of them.
+export function dressingRoom(outfits) {
+  const g = new T.Group();
+  g.wall = add(g, new T.PlaneGeometry(7, 4), M('#c98f78'), 0, 1.8, -1.6).material; add(g, new T.PlaneGeometry(7, .9), M('#8a5a50'), 0, .45, -1.59);
+  add(g, tube([[-2, 2.02, -1.25], [2, 2.02, -1.25]], .014), M('#d8b070', {metalness: .5, roughness: .35}));
+  g.rail = outfits.map(([color, x]) => { const d = dress(M(color)); d.position.set(x, 1.86, -1.25); d.rotation.y = .9; g.add(d); return d; });
+  add(g, new T.CylinderGeometry(.12, .17, .2, 32, 1, true), new T.MeshBasicMaterial({color: '#ffd9a0', side: T.DoubleSide}), .78, 1.72, -1.2, false); halo(g, '#ffb868', 1.5, .5, .78, 1.72, -1.1);
+  return g;
+}
+export function partyRoom() {
+  const g = new T.Group();
+  add(g, new T.PlaneGeometry(9, 5), M('#54406a'), 0, 1.9, -2.4);
+  for (let row = 0; row < 2; row++) {
+    const wire = [...Array(13)].map((_, i) => [i / 2 - 3, 2.45 - row * .3 - .13 * Math.abs(Math.sin(i * Math.PI / 4 + row)), -2.2]);
+    add(g, tube(wire, .006, 60), M('#2a2030')); wire.forEach((p, i) => { add(g, new T.SphereGeometry(.022, 12, 10), new T.MeshBasicMaterial({color: '#ffe0a8'}), ...p, false); halo(g, ['#ffb050', '#ff8f6a', '#ffd080'][i % 3], .42, .55, ...p); });
+  }
+  add(g, new T.BoxGeometry(4, .06, .5), M('#e8dcc8'), 0, 1.0, -1.9);
+  ['#7a9a7a', '#b08a5a', '#8a6a8a', '#6a8a9a'].forEach((c, i) => add(g, new T.CylinderGeometry(.04, .045, .26, 20), M(c, {roughness: .25}), -.7 + i * .42, 1.16, -1.9));
+  return g;
+}

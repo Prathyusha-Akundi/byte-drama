@@ -61,15 +61,41 @@ export const cam = (fov = 33) => new T.PerspectiveCamera(fov, 1080 / 1920, .05, 
 export const look = (c, px, py, pz, x, y, z) => { c.position.set(px, py, pz); c.lookAt(x, y, z); };
 
 // ---------- drawing. A shot is {s: scene, c: camera, f(t, k)}; k runs 0..1 through the shot.
+// Optional: fade = [object, opacity] shows one object half gone, by blending pictures with and without it.
 // f must set everything it depends on, because shots can share a scene and stills jump around.
 const R = new T.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
 R.setSize(1080, 1920, false); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
-function render({s, c}) { s.updateMatrixWorld(); R.render(s, c); return R.domElement.toDataURL('image/jpeg', .95); }
+const blended = Object.assign(document.createElement('canvas'), {width: 1080, height: 1920}), pen = blended.getContext('2d');
+function render({s, c, fade}) {
+  s.updateMatrixWorld(); R.render(s, c);
+  if (!fade) return R.domElement.toDataURL('image/jpeg', .95);
+  const [who, k] = fade;
+  pen.globalAlpha = 1; pen.drawImage(R.domElement, 0, 0);
+  who.visible = false; R.render(s, c); who.visible = true;
+  pen.globalAlpha = 1 - k; pen.drawImage(R.domElement, 0, 0);
+  return blended.toDataURL('image/jpeg', .95);
+}
+
+// A shot {back: seconds} runs the film backwards, fast, to that moment, like a tape.
+function rewind({s, c}, t) {
+  s.updateMatrixWorld(); R.render(s, c);
+  pen.globalAlpha = 1; pen.filter = 'saturate(.55) brightness(1.08)'; pen.drawImage(R.domElement, 0, 0); pen.filter = 'none';
+  for (let i = 0; i < 5; i++) {  // torn bands sliding up the picture
+    const y = 1920 - (t * 2600 + i * 431) % 2000, h = 34 + 22 * i;
+    pen.drawImage(R.domElement, 0, y, 1080, h, i % 2 ? 60 : -70, y, 1080, h);
+    pen.fillStyle = 'rgba(255,255,255,.35)'; pen.fillRect(0, y, 1080, 5);
+  }
+  pen.fillStyle = '#fff4dc'; pen.shadowColor = '#000'; pen.shadowBlur = 24; pen.beginPath();
+  for (const x of [368, 468]) { pen.moveTo(x, 400); pen.lineTo(x + 92, 342); pen.lineTo(x + 92, 458); }
+  pen.fill(); pen.shadowBlur = 0;
+  return blended.toDataURL('image/jpeg', .95);
+}
 
 export function start({shots, thumb}) {
   const built = data.shots.map(q => { if (!shots[q.name]) throw Error(`scene.js has no shot "${q.name}"`); return {...q, ...shots[q.name]()}; });
-  window.draw = t => { const q = built.findLast(q => q.a <= t); q.f(t, (t - q.a) / (q.b - q.a)); return render(q); };
+  const play = t => { const q = built.findLast(q => q.a <= t); if (q.f) q.f(t, (t - q.a) / (q.b - q.a)); return q; };
+  window.draw = t => { const q = play(t); return 'back' in q ? rewind(play(mix(q.a - .05, q.back, ss(q.a, q.b, t))), t) : render(q); };
   window.thumb = () => { R.setPixelRatio(2); R.setSize(1080, 1920, false); return render(thumb()); };
   window.ready = true;
 }

@@ -1,6 +1,6 @@
 // Episode 2: one morning in the kitchen, twice. The milk rises as the anger does.
 import {T, L, B, ss, mix, V, ru, cam, look, halo, canvasTexture} from '/engine/stage.js';
-import {blink} from '/engine/people.js';
+import {blend, blink, talk} from '/engine/people.js';
 import {kitchen, bedroom, garden, bubble} from '/engine/props.js';
 
 const K = kitchen(), {y, pan} = K, BED = bedroom(), OUT = garden(), c = cam(), eyes = cam(52);
@@ -8,10 +8,6 @@ const CHAT = [[0, 2], [1, 1], [0, 3]], MINE = [...CHAT, [1, 3]];
 const FURY = {open: .8, raise: -.5, slant: 1.3, curve: -1.2, gy: -.6, flush: .9};
 const TIRED = {open: .55, raise: .5, slant: -.9, curve: -1};
 const CALM = {open: .95, raise: .3, slant: -.15, curve: .5};
-const blend = (a, b, k) => Object.fromEntries(['open', 'raise', 'slant', 'curve', 'gx', 'gy', 'flush', 'wid'].map(n => {
-  const d = {open: 1, wid: 1}[n] ?? 0; return [n, mix(a[n] ?? d, b[n] ?? d, k)];
-}));
-const talk = (t, ...names) => names.some(n => t > L[n].a && t < L[n].b) ? .35 + .65 * Math.abs(Math.sin(t * 13)) : 0;
 
 const BACK = [.36, 1.21, -.82], FRONT = [0, .98, .62];  // where the stove stands: behind her, or between her and the camera
 const crowd = B.bubbles.map((_, i) => {

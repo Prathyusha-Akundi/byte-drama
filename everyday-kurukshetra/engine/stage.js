@@ -62,18 +62,28 @@ export const look = (c, px, py, pz, x, y, z) => { c.position.set(px, py, pz); c.
 
 // ---------- drawing. A shot is {s: scene, c: camera, f(t, k)}; k runs 0..1 through the shot.
 // Optional: fade = [object, opacity] shows one object half gone, by blending pictures with and without it.
+// inset = {s, c, x, y, r, a} shows a second scene as a memory in a steam bubble: centre and radius in pixels, a = opacity.
 // f must set everything it depends on, because shots can share a scene and stills jump around.
 const R = new T.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
 R.setSize(1080, 1920, false); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
 const blended = Object.assign(document.createElement('canvas'), {width: 1080, height: 1920}), pen = blended.getContext('2d');
-function render({s, c, fade}) {
+function render({s, c, fade, inset}) {
   s.updateMatrixWorld(); R.render(s, c);
+  if (inset?.r > 0 && inset.a > 0) return memory(inset);
   if (!fade) return R.domElement.toDataURL('image/jpeg', .95);
   const [who, k] = fade;
   pen.globalAlpha = 1; pen.drawImage(R.domElement, 0, 0);
   who.visible = false; R.render(s, c); who.visible = true;
   pen.globalAlpha = 1 - k; pen.drawImage(R.domElement, 0, 0);
+  return blended.toDataURL('image/jpeg', .95);
+}
+
+function memory({s, c, x, y, r, a}) {
+  pen.globalAlpha = 1; pen.drawImage(R.domElement, 0, 0);
+  s.updateMatrixWorld(); R.render(s, c);
+  pen.save(); pen.globalAlpha = a; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.clip(); pen.filter = 'sepia(.35) saturate(.9) brightness(1.08)'; pen.drawImage(R.domElement, 0, 0); pen.restore();
+  pen.save(); pen.globalAlpha = .8 * a; pen.strokeStyle = '#fff6e6'; pen.lineWidth = 26; pen.filter = 'blur(12px)'; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.stroke(); pen.restore();
   return blended.toDataURL('image/jpeg', .95);
 }
 

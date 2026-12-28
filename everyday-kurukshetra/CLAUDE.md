@@ -125,13 +125,18 @@ This is one video, so treat the targets as starting points.
 - No pause inside or just before the closing line. Let the music carry through it.
 - Voices come from ElevenLabs (model `eleven_v4`): narrator **Prashant Nair** (`XWBnHn9U9jH8OYZ1nfdO`),
   the lead **Manisha** (`mMcCLwaDQUSVP7qt0uCP`). Episode 3 also uses **Alisha** (`OHY6EjdeHKeQymoihwfz`)
-  for the guest and **Sarvy** (`pjYNJJLEKsDtxxDvshjZ`) for the friend. Record once per approved script, one take per voice
+  for the guest and **Sarvy** (`pjYNJJLEKsDtxxDvshjZ`) for the friend. Episode 4 also uses
+  **Dimple M** (`qKLkoitFoOXibMYCpPvL`) for the aunty and **Puneet** (`J6PG1todfcXriRLxBRCR`) for the husband. Record once per approved script, one take per voice
   with a pause between lines, and save as `narrator.mp3` and `her.mp3` in the episode folder (`her2.mp3` and so on for retakes).
   Recordings cost credits and rendering reuses them, so record again only when the words change or
   a line can't be heard. Ask for spoken lines, never a mutter or whisper: the music buries them.
 - The lead's own thoughts and words are always in her voice. The narrator speaks to the viewer: the
   cost, the verse and the turn.
-- Music and effects are synthesised in `engine/sound.py`. No downloaded music.
+- Her thoughts get a soft echo and her spoken lines get none, so viewers can tell them apart: name the thoughts and
+  their echo strength in `THOUGHTS`. Firm lines need about half, or they sound like two voices.
+- When she speaks to someone, she calls them first ("Dear!") and we see them react.
+- Music and effects are synthesised in `engine/sound.py`. No downloaded music. Human sounds such as laughter are the
+  exception: synthesised laughter sounds bad, so make it with ElevenLabs sound effects (`eleven_text_to_sound_v3`).
 - You can't hear the result, so say so and list the timestamps I should listen to.
 
 ## Project layout and commands
@@ -141,8 +146,10 @@ engine/            shared by every episode from 2 on; change it here, never copy
   film.py          all commands: voice, checks, text, stills, render, thumbnail
   sound.py         instruments, voice ducking, silences, final mix
   stage.js         renderer, lights (portrait()), helpers; page.html loads it
-  people.js        the one character model: face, hair, arms, hands, two-handed phone grip
-  props.js         phone, message bubble, stove, kitchen, bedroom, garden, dress, paper cup, dressing room, party
+  people.js        the one character model: face, hair, arms, hands, two-handed phone grip; saree, kurta, watch, plaits,
+                   ponytail with flower band, moustache, child(); `swept: 1` or `-1` gives men short hair without a parting
+  props.js         phone, message bubble, stove, kitchen, bedroom, garden, dress, paper cup, dressing room, party,
+                   dining room, tawa, roti, rolling pin
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices
@@ -174,9 +181,11 @@ python engine/film.py render $E                    # full render -> final.mp4
 - **Waived rules:** when I waive a rule the code checks, list the start of its message in `WAIVED` in
   that episode's `script.py`. It applies to that episode only.
 - **One-word verse:** put a single word in `SANSKRIT` to show it large instead of the full verse. The
-  full verse then goes in the episode's `youtube.md`.
+  full verse then goes in the episode's `youtube.md`. `GLOSS` puts its meaning under it.
 - **Rewind and fade:** a shot `{back: seconds}` plays the film backwards to that moment, and
   `fade = [object, opacity]` makes one object see-through.
+- **Memory in a bubble:** a shot's `inset = {s, c, x, y, r, a}` shows a second scene in a circle.
+- **Even voices:** `EVEN` (0 to 1) in `script.py` brings quiet and loud lines together.
 - `render` always starts from scratch, so it never reuses old pictures or timings.
 - Always look at a Sanskrit still.
 - Ask before deleting files or replacing a finished film.
@@ -200,6 +209,7 @@ python engine/film.py render $E                    # full render -> final.mp4
 | 1 | The Insult Only You Heard | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
 | 2 | You Won the Argument. You Lost the Day. | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
 | 3 | You Don't Mind, No? | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
+| 4 | Garam Garam | 3.21 | 55s | 13s | | | Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
 
 ## Episode ideas
 

@@ -62,6 +62,18 @@ def ping(mine): return np.concatenate([bell(1175 if mine else 880, .09, 9), bell
 def tick(): return band(noise(.05), 1500, 5000) * np.exp(-secs(.05) * 140)
 
 
+def echo(v, d):
+    """Lines named in the script's THOUGHTS (name: strength, 1 is normal) repeat softly, as if inside the head. Each echo ends before the next spoken line."""
+    out, lines = np.zeros(len(v)), sorted((x["a"], x["b"]) for x in d["lines"].values() if x["b"] > x["a"])
+    for name, strength in d.get("thoughts", {}).items():
+        a, b = d["lines"][name]["a"], d["lines"][name]["b"]
+        end = min([x[0] for x in lines if x[0] >= b] + [d["dur"]]); end = min(end, b + 1.4)
+        said, tail = band(v[int(a * R):int(b * R)], 250, 3800), np.zeros(int((end - a) * R))
+        for delay, gain in ((.16, .5), (.32, .32), (.48, .2), (.64, .12)): add(tail, said, delay, gain * strength)
+        add(out, tail * np.clip((end - a - secs(end - a)[:len(tail)]) / .12, 0, 1), a)
+    return out
+
+
 # ---------- final mix
 def mix(ep, d, score):
     """Runs the episode's score(music, fx, t, beats), then ducks it under the voice and cuts it at the planned silences."""
@@ -76,11 +88,12 @@ def mix(ep, d, score):
     v = np.pad(v, (0, n - len(v))); v = sosfilt(butter(2, 75, "high", fs=R, output="sos"), v); v /= np.abs(v).max()
     level = np.sqrt(np.maximum(0, sosfilt(butter(1, 3, fs=R, output="sos"), v ** 2)))
     duck = 1 - .5 * np.clip(level / .08, 0, 1)
+    inside = echo(v, d)
     room = band(noise(2.2) * np.exp(-secs(2.2) * 2.8), 200, 5000); room /= np.sqrt((room ** 2).sum())
     out = []
     for side in (0, 331):  # slightly different room for each ear
-        ir = np.roll(room, side)
+        ir = np.roll(room, side); far = np.roll(inside, side * 3)
         bed = music * .8 + fx + fftconvolve(music + .4 * fx, ir)[:n] * .35
-        out.append(bed * duck * gate * .62 + v * .85 + fftconvolve(v * .07, ir)[:n] * .5)
+        out.append(bed * duck * gate * .62 + v * .85 + far * .85 + fftconvolve(v * .07, ir)[:n] * .5 + fftconvolve(far * .25, ir)[:n] * gate * .5)
     out = np.stack(out, 1) * np.clip((dur - tt) / 1.2, 0, 1)[:, None]
     sf.write(ep / "mix.wav", out / max(1, np.abs(out).max() / .95), R)

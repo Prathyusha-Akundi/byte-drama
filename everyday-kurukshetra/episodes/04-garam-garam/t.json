@@ -1,0 +1,253 @@
+{
+ "lines": {
+  "more": {
+   "a": 0.15,
+   "b": 2.25
+  },
+  "serve": {
+   "a": 2.35,
+   "b": 2.35
+  },
+  "amma": {
+   "a": 2.85,
+   "b": 4.83
+  },
+  "bubble": {
+   "a": 5.13,
+   "b": 5.13
+  },
+  "then": {
+   "a": 6.13,
+   "b": 6.13
+  },
+  "girl": {
+   "a": 7.63,
+   "b": 7.63
+  },
+  "match": {
+   "a": 9.23,
+   "b": 9.23
+  },
+  "alone": {
+   "a": 10.23,
+   "b": 12.850000000000001
+  },
+  "gita": {
+   "a": 13.400000000000002,
+   "b": 14.480000000000002
+  },
+  "follow": {
+   "a": 14.680000000000001,
+   "b": 17.8
+  },
+  "notice": {
+   "a": 18.2,
+   "b": 18.2
+  },
+  "me": {
+   "a": 19.5,
+   "b": 21.6
+  },
+  "drop": {
+   "a": 21.700000000000003,
+   "b": 21.700000000000003
+  },
+  "again": {
+   "a": 22.700000000000003,
+   "b": 23.92
+  },
+  "fear": {
+   "a": 24.42,
+   "b": 26.900020833333336
+  },
+  "his": {
+   "a": 27.150020833333336,
+   "b": 29.390000000000004
+  },
+  "stop": {
+   "a": 29.890000000000004,
+   "b": 32.13
+  },
+  "dear": {
+   "a": 32.730000000000004,
+   "b": 33.45
+  },
+  "come": {
+   "a": 33.800000000000004,
+   "b": 35.34
+  },
+  "cook": {
+   "a": 35.440000000000005,
+   "b": 36.24
+  },
+  "freeze": {
+   "a": 36.34,
+   "b": 36.34
+  },
+  "haan": {
+   "a": 37.34,
+   "b": 38.96
+  },
+  "roll": {
+   "a": 39.660000000000004,
+   "b": 39.660000000000004
+  },
+  "map": {
+   "a": 42.260000000000005,
+   "b": 42.260000000000005
+  },
+  "wait": {
+   "a": 45.260000000000005,
+   "b": 47.68000000000001
+  },
+  "sit": {
+   "a": 48.080000000000005,
+   "b": 48.080000000000005
+  },
+  "awe": {
+   "a": 50.88,
+   "b": 50.88
+  }
+ },
+ "shots": [
+  {
+   "name": "stove",
+   "a": 0,
+   "b": 2.325
+  },
+  {
+   "name": "serve",
+   "a": 2.325,
+   "b": 5.055
+  },
+  {
+   "name": "bubble",
+   "a": 5.055,
+   "b": 6.13
+  },
+  {
+   "name": "then",
+   "a": 6.13,
+   "b": 7.63
+  },
+  {
+   "name": "girl",
+   "a": 7.63,
+   "b": 9.23
+  },
+  {
+   "name": "match",
+   "a": 9.23,
+   "b": 10.23
+  },
+  {
+   "name": "dark",
+   "a": 10.23,
+   "b": 13.262500000000001
+  },
+  {
+   "name": "verse",
+   "a": 13.262500000000001,
+   "b": 18.1
+  },
+  {
+   "name": "notice",
+   "a": 18.1,
+   "b": 19.5
+  },
+  {
+   "name": "me",
+   "a": 19.5,
+   "b": 21.675
+  },
+  {
+   "name": "drop",
+   "a": 21.675,
+   "b": 22.700000000000003
+  },
+  {
+   "name": "back",
+   "a": 22.700000000000003,
+   "b": 24.295
+  },
+  {
+   "name": "fear",
+   "a": 24.295,
+   "b": 27.087520833333336
+  },
+  {
+   "name": "decide",
+   "a": 27.087520833333336,
+   "b": 29.765000000000004
+  },
+  {
+   "name": "resolve",
+   "a": 29.765000000000004,
+   "b": 32.580000000000005
+  },
+  {
+   "name": "turn",
+   "a": 32.580000000000005,
+   "b": 36.315000000000005
+  },
+  {
+   "name": "freeze",
+   "a": 36.315000000000005,
+   "b": 37.34
+  },
+  {
+   "name": "haan",
+   "a": 37.34,
+   "b": 39.485
+  },
+  {
+   "name": "roll",
+   "a": 39.485,
+   "b": 42.260000000000005
+  },
+  {
+   "name": "map",
+   "a": 42.260000000000005,
+   "b": 45.260000000000005
+  },
+  {
+   "name": "wait",
+   "a": 45.260000000000005,
+   "b": 47.980000000000004
+  },
+  {
+   "name": "sit",
+   "a": 47.980000000000004,
+   "b": 50.88
+  },
+  {
+   "name": "awe",
+   "a": 50.88,
+   "b": 55.28
+  }
+ ],
+ "beats": {
+  "dark": 10.530000000000001,
+  "see": 18.55,
+  "flame": 29.090000000000003,
+  "stand": 38.34,
+  "show": 42.61000000000001,
+  "laugh": 43.160000000000004
+ },
+ "silences": [
+  [
+   36.260000000000005,
+   37.32
+  ]
+ ],
+ "thoughts": {
+  "amma": 1,
+  "alone": 1,
+  "me": 0.7,
+  "fear": 0.8,
+  "his": 0.5,
+  "stop": 0.5
+ },
+ "dur": 55.28,
+ "source": "# Episode 4: Garam Garam. Bhagavad Gita 3.21.\nREF = \"3.21\"\nSANSKRIT = [\"\u092a\u094d\u0930\u092e\u093e\u0923\u0902\"]  # one word on screen; the full verse is in youtube.md\nGLOSS = \"the standard\"\nTHUMB = [(\"ONE MORE!\", 180, 500, \"#ffffff\"), (\"ALONE.\", 3000, 640, \"#ffd628\")]  # words, top, size, colour\n# inside her head: these lines get an echo of this strength, spoken lines don't. Her firm lines need less, or they sound doubled\nTHOUGHTS = dict(amma=1, alone=1, me=.7, fear=.8, his=.5, stop=.5)\nEVEN = .75  # her softest lines carry the story, so bring them up\nWAIVED = (\"rule 1:\",)  # approved: the story runs 55-75 seconds\n\n# shot, name, spoken words, clip (file, from, to), pause after, caption (* marks the highlight; a list shows in turn)\n# No clip = an acted moment that lasts for the pause.\nLINES = [\n    (\"stove\", \"more\", \"One more! Garam garam!\", (\"aunty\", .02, 2.12), .1, \"One more!\\n*Garam garam!*\"),\n    (\"serve\", \"serve\", \"\", None, .5, []),\n    (\"serve\", \"amma\", \"Amma always did this.\", (\"her\", .14, 2.12), .3, \"*Amma* always\\ndid this.\"),\n    (\"bubble\", \"bubble\", \"\", None, 1.0, []),\n    (\"then\", \"then\", \"\", None, 1.5, []),\n    (\"girl\", \"girl\", \"\", None, 1.6, []),\n    (\"match\", \"match\", \"\", None, 1.0, []),\n    (\"dark\", \"alone\", \"Everyone is here... and I'm alone.\", (\"her\", 3.46, 6.08), .55, [\"Everyone is here...\", \"and I'm *alone.*\"]),\n    (\"verse\", \"gita\", \"The Gita says\", (\"narrator\", .02, 1.1), .2, \"The Gita says\"),\n    (\"verse\", \"follow\", \"people follow the standard set by those they look up to.\", (\"narrator\", 1.34, 4.46), .4, [\"people follow\\nthe *standard*\", \"set by those they\\n*look up to.*\"]),\n    (\"notice\", \"notice\", \"\", None, 1.3, []),\n    (\"me\", \"me\", \"That was me, watching Amma.\", (\"her\", 7.4, 9.5), .1, [\"That was *me,*\", \"watching Amma.\"]),\n    (\"drop\", \"drop\", \"\", None, 1.0, []),\n    (\"back\", \"again\", \"Can I get one more?\", (\"aunty2\", .08, 1.3), .5, \"Can I get\\n*one more?*\"),\n    (\"fear\", \"fear\", \"If I ask him... what will they say?\", (\"her\", 10.62, 13.1), .25, [\"If I ask him...\", \"what will *they* say?\"]),\n    (\"decide\", \"his\", \"But it's his responsibility too.\", (\"her2\", .08, 2.32), .5, \"But it's *his*\\nresponsibility too.\"),\n    (\"resolve\", \"stop\", \"I will not do this alone anymore.\", (\"her2\", 3.86, 6.1), .6, [\"I will not do this\", \"*alone* anymore.\"]),\n    (\"turn\", \"dear\", \"Dear!\", (\"her3\", .08, .8), .35, \"*Dear!*\"),\n    (\"turn\", \"come\", \"Come, roll the rotis.\", (\"her\", 20.76, 22.3), .1, \"Come, *roll* the rotis.\"),\n    (\"turn\", \"cook\", \"I'll cook them.\", (\"her\", 22.54, 23.34), .1, \"I'll cook them.\"),\n    (\"freeze\", \"freeze\", \"\", None, 1.0, []),\n    (\"haan\", \"haan\", \"Haan... Coming.\", (\"him\", .06, 1.68), .7, \"...*Haan.* Coming.\"),\n    (\"roll\", \"roll\", \"\", None, 2.6, []),\n    (\"map\", \"map\", \"\", None, 3.0, []),\n    (\"wait\", \"wait\", \"We'll wait. Let's all eat together.\", (\"aunty\", 6.0, 8.42), .4, [\"We'll wait.\", \"Let's all eat\\n*together.*\"]),\n    (\"sit\", \"sit\", \"\", None, 2.8, []),\n    (\"awe\", \"awe\", \"\", None, 4.4, []),\n]\n\n\ndef beats(t):\n    \"\"\"Moments that both the picture and the sound need.\"\"\"\n    return dict(\n        dark=t[\"alone\"].a + .3,       # the table starts to fade\n        see=t[\"notice\"].a + .35,      # her eyes find the girl\n        flame=t[\"his\"].b - .3,        # she lowers the flame\n        stand=t[\"haan\"].a + 1.0,      # he gets up\n        show=t[\"map\"].a + .35,        # he holds up his roti\n        laugh=t[\"map\"].a + .9,\n    )\n\n\ndef silences(t, b):\n    return [(t[\"cook\"].b + .02, t[\"haan\"].a - .02)]\n"
+}

@@ -60,6 +60,7 @@ def voice(ep):
             assert clip[2] * rate <= len(files[clip[0]]), f"the clip for '{name}' runs past the end of {clip[0]}.mp3"
             a = files[clip[0]][int(clip[1] * rate):int(clip[2] * rate)]
             assert np.sqrt(np.mean(a ** 2)) > .04, f"'{name}' is too quiet to hear over the music: record it again"
+            a = a * (.1 / np.sqrt(np.mean(a ** 2))) ** script.get("EVEN", 0)  # EVEN 0..1 brings quiet and loud lines together
             a = a * np.minimum(1, np.minimum(np.arange(len(a)), np.arange(len(a))[::-1]) / 480)
         t[name] = SimpleNamespace(a=now, b=now + len(a) / rate)
         out += [a.astype("f4"), np.zeros(int(pause * rate), "f4")]
@@ -70,7 +71,7 @@ def voice(ep):
     shots[-1]["b"] = now
     beats = script["beats"](t)
     data = dict(lines={n: vars(x) for n, x in t.items()}, shots=shots, beats=beats,
-                silences=script["silences"](t, beats), dur=now, source=(ep / "script.py").read_text())
+                silences=script["silences"](t, beats), thoughts=script.get("THOUGHTS", {}), dur=now, source=(ep / "script.py").read_text())
     sf.write(ep / "vo.wav", np.concatenate(out), rate)
     (ep / "t.json").write_text(json.dumps(data, indent=1))
     for shot, name, text, *_ in lines: print(f"{t[name].a:6.2f} {t[name].b:6.2f}  {shot:6} {text}")
@@ -138,6 +139,7 @@ def overlays(script, d):
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
     if len(script["SANSKRIT"]) == 1:  # only the key word, large
         show(verse[0].a + .2, verse[-1].b + .1, script["SANSKRIT"], "tiro.ttf", 150, 430, 0, colours=(GOLD, ORANGE), lang="sa")
+        if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", 64, 530, 0)
     else:
         a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
         show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)

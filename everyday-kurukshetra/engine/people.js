@@ -14,7 +14,7 @@ export const talk = (t, ...names) => names.some(n => t > L[n].a && t < L[n].b) ?
 const BODY = [[0, .40], [.27, .42], [.26, .55], [.19, .92], [.225, 1.17], [.2, 1.33], [.075, 1.42], [.055, 1.5]];  // seated
 
 // returns a group with: H (head), face(options), R / L (arms, see arm()), cloth (the outfit's material)
-export function person({cloth, skin, hair, length, wave}) {
+export function person({cloth, skin, hair, length, wave, swept}) {
   const g = new T.Group(), mc = g.cloth = M(cloth), ms = skinMat(skin);
   const profile = new T.SplineCurve(BODY.map(p => new T.Vector2(...p))).getPoints(40);
   add(g, new T.LatheGeometry(profile, 40), mc).scale.z = .74;
@@ -22,7 +22,7 @@ export function person({cloth, skin, hair, length, wave}) {
   add(g, new T.TorusGeometry(.064, .012, 12, 40), mc, 0, 1.437, 0).rotation.x = Math.PI / 2;
   g.H = new T.Group(); g.H.position.y = 1.475; g.add(g.H);
   g.face = makeFace(g.H, skin);
-  makeHair(g.H, hair, length, wave);
+  if (swept) shortHair(g.H, hair, swept); else makeHair(g.H, hair, length, wave);
   g.R = arm(g, 1, mc, ms); g.L = arm(g, -1, mc, ms);
   return g;
 }
@@ -55,19 +55,37 @@ function makeFace(H, skin) {
   add(mouth, new T.SphereGeometry(1, 24, 16), gloss('#8a3a36'), 0, 0, 0, false).scale.set(.024, .017, .009);
   add(mouth, new T.SphereGeometry(1, 24, 16), M('#3a0f10'), 0, 0, .003, false).scale.set(.018, .0115, .009);
 
+  // laughing mouth: open, smile-shaped, upper teeth showing
+  const joy = new T.Group(), bowl = (r, h, d, m, y, z) => add(joy, new T.SphereGeometry(1, 32, 16, 0, 7, Math.PI / 2, Math.PI / 2), m, 0, y, z, false).scale.set(r, h, d); joy.position.set(0, .066, .1125); H.add(joy);
+  bowl(.037, .036, .014, gloss('#8a3a36'), .0025, 0); bowl(.0325, .031, .0145, M('#4a1213'), 0, .0015); bowl(.029, .0085, .0155, M('#fff6ea', {roughness: .3}), -.0005, .002);
+
   const calm = new T.Color(skin), red = new T.Color('#b8443a');
-  // open: eyelids, raise/slant: brows, curve: smile, gx/gy: gaze, flush: anger red, wid: mouth width, say: 0..1 speaking
-  return ({open = 1, raise = 0, slant = 0, curve = .35, gx = 0, gy = 0, flush = 0, wid = 1, grit = false, say = 0} = {}) => {
+  // open: eyelids, raise/slant: brows, curve: smile, gx/gy: gaze, flush: anger red, wid: mouth width, say: 0..1 speaking, laugh: 0..1 opens a laughing mouth
+  return ({open = 1, raise = 0, slant = 0, curve = .35, gx = 0, gy = 0, flush = 0, wid = 1, grit = false, say = 0, laugh = 0} = {}) => {
     eyes.forEach(o => { o.e.scale.y = Math.max(.08, open); o.pupil.position.set(gx * .007, gy * .006, .0055); o.glint.position.set(gx * .007 + .004, gy * .006 + .005, .0115); });
     brows.forEach(m => { const y = .047 + raise * .016; m.position.set(m.k * .044, .12 + y, front(.044, y) + .002); m.rotation.set(0, m.k * .35, Math.PI / 2 + m.k * slant * .5); });
     const P = [];
     for (let i = 0; i <= 10; i++) { const u = i / 5 - 1, x = u * .026 * wid, y = -.074 + curve * .012 * (u * u - .4); P.push([x, .12 + y, front(x, y) + .0015]); }
     lips.geometry.dispose(); lips.geometry = tube(P, .0036, 24);
-    teeth.visible = grit; mouth.visible = say > .15; lips.visible = !grit && !mouth.visible; mouth.scale.y = Math.max(.1, say);
+    teeth.visible = grit; mouth.visible = say > .15; lips.visible = !grit && !mouth.visible; mouth.scale.y = Math.max(.1, say); joy.visible = laugh > 0; joy.scale.y = Math.max(.1, laugh); if (joy.visible) mouth.visible = lips.visible = false;
     ms.color.copy(calm).lerp(red, flush * .55);
   };
 }
 
+// short hair without a parting, brushed up and back towards one side (1 or -1)
+function shortHair(H, color, side) {
+  const NA = 300, NV = 120, geo = new T.PlaneGeometry(1, 1, NA, NV), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const a = p.getX(i) * 2 * Math.PI, v = .5 - p.getY(i), f = Math.cos(a), x = Math.sin(a);  // f: 1 at the face, -1 at the back
+    const edge = f > .5 ? mix(.108, .2 + .008 * x * side, ss(.5, .74, f)) : f > 0 ? mix(.085, .108, ss(0, .5, f)) : mix(.085, -.005, ss(0, -.7, f));  // where the hair ends
+    const low = Math.acos(Math.max(-1, Math.min(1, (edge - .12) / .15))), th = v * low, up = Math.cos(th), r = Math.sin(th);
+    const dx = r * x, dz = r * f, lift = Math.sqrt(1 - Math.min(1, v) ** 6), top = ss(.25, .95, up);
+    const strand = .0024 * Math.sin(48 * (dx - .5 * side * dz)) * lift;
+    const thick = .004 + lift * (.012 + .02 * top + .016 * top * ss(-.2, .7, dz) + .007 * top * dx * side) + strand;
+    p.setXYZ(i, dx * (.112 + thick), .12 + up * (.15 + thick), dz * (.119 + thick) - .003);
+  }
+  geo.computeVertexNormals(); add(H, geo, M(color, {roughness: .6, side: T.DoubleSide})).frustumCulled = false;
+}
 function makeHair(H, color, length, wave) {
   const cap = add(H, new T.SphereGeometry(.133, 40, 26, 0, 7, 0, 1.42), M(color, {roughness: .7}), 0, .13, -.012);
   cap.scale.set(.94, 1.18, 1); cap.rotation.x = -.98;
@@ -78,7 +96,7 @@ function makeHair(H, color, length, wave) {
   const mat = M(color, {roughness: .62, side: T.DoubleSide});
   add(H, geo, mat).frustumCulled = false;
   // front locks: four tapered tubes on each side of the face
-  for (const k of [-1, 1]) for (let q = 0; q < 4; q++) {
+  if (length > 0) for (const k of [-1, 1]) for (let q = 0; q < 4; q++) {  // length 0 or less: short hair
     const l = length * (.78 + .07 * q), a = q * .013;
     const curve = new T.CatmullRomCurve3([V(k * (.1 - a * .3), .2 - a, .052 - a), V(k * (.119 + a * .2), .1, .05 - a), V(k * (.122 + a * .5), -.02, .045 - a * .6),
       V(k * (.125 - a * .5 + .008 * wave), -.13, .158 - a * .3), V(k * (.118 - a - .01 * wave), -.13 - l * .35, .203 - a * .2), V(k * (.112 - a * .8 + .012 * wave), -.13 - l * .7, .2 - a * .2)]);
@@ -136,6 +154,56 @@ function arm(g, k, cloth, skin) {
   move.hand = h;
   return move;
 }
+
+// ---------- things to wear, added to a person
+export function saree(p, color, border) {  // drape from the right hip over the left shoulder and down the back
+  const inner = [[-.2, .98, .09], [-.08, 1.13, .165], [.02, 1.28, .16], [.085, 1.41, .06], [.1, 1.4, -.06], [.1, 1.1, -.175], [.09, .5, -.23]], outer = [[-.21, .6, .17], [.04, .8, .225], [.17, 1.04, .175], [.225, 1.34, .075], [.225, 1.34, -.075], [.21, 1.1, -.15], [.24, .5, -.21]];
+  const A = new T.CatmullRomCurve3(inner.map(q => V(...q))), Z = new T.CatmullRomCurve3(outer.map(q => V(...q)));
+  const strip = (v0, v1, lift, mat) => {
+    const geo = new T.PlaneGeometry(1, 1, 70, 24), q = geo.attributes.position;
+    for (let i = 0; i < q.count; i++) {
+      const v = mix(v0, v1, q.getY(i) + .5), at = A.getPoint(q.getX(i) + .5).lerp(Z.getPoint(q.getX(i) + .5), v), out = V(at.x * .4, .15, at.z).normalize();
+      at.addScaledVector(out, .006 + lift + .005 * Math.sin(v * 30)); q.setXYZ(i, at.x, at.y, at.z);
+    }
+    geo.computeVertexNormals(); mat.side = T.DoubleSide; add(p, geo, mat);
+  };
+  strip(0, 1, 0, M(color)); strip(0, .07, .003, M(border)); strip(.93, 1, .003, M(border));
+}
+export function plaits(p, hair, ribbon) {
+  const m = M(hair, {roughness: .7});
+  for (const k of [-1, 1]) {
+    for (let i = 0; i < 9; i++) { const u = i / 8, b = add(p.H, new T.SphereGeometry(1, 16, 12), m, k * (.118 + .03 * Math.sin(u * 2.4)), .06 - .27 * u, .03 + .075 * ss(.2, .7, u)); b.scale.set(.026 - .008 * u, .024, .025 - .008 * u); b.rotation.z = (i % 2 ? 1 : -1) * .35; }
+    for (const s of [-1, 1]) add(p.H, new T.SphereGeometry(1, 14, 10), M(ribbon), k * .138 + s * .017, -.222, .118).scale.set(.018, .012, .009);
+  }
+}
+export function ponytail(p, hair, band, petal) {  // high ponytail falling to one side, and a hairband with flowers
+  const m = M(hair, {roughness: .62}), tail = new T.CatmullRomCurve3([V(-.05, .27, -.06), V(-.11, .325, -.07), V(-.17, .29, -.05), V(-.195, .19, -.03), V(-.182, .09, -.015), V(-.2, .03, -.01)]);
+  const geo = new T.TubeGeometry(tail, 60, .042, 30), q = geo.attributes.position;
+  for (let i = 0; i <= 60; i++) {
+    const c = tail.getPointAt(i / 60), u = i / 60, w = (.35 + .75 * Math.sin(Math.PI * Math.min(1, .1 + u * .75))) * (1 - ss(.72, 1, u) * .97);
+    for (let j = 0; j <= 30; j++) { const n = i * 31 + j, r = w * (1 + .07 * Math.sin(j / 30 * 2 * Math.PI * 9)); q.setXYZ(n, mix(c.x, q.getX(n), r), mix(c.y, q.getY(n), r), mix(c.z, q.getZ(n), r)); }
+  }
+  geo.computeVertexNormals(); add(p.H, geo, m); add(p.H, new T.SphereGeometry(.024, 18, 14), M(band), -.08, .306, -.066);
+  const arc = [...Array(25)].map((_, i) => { const a = Math.PI * (i / 24 * 1.04 - .02); return [.134 * Math.cos(a), .115 + .184 * Math.sin(a), .035 * Math.sin(a) - .002]; });
+  add(p.H, tube(arc, .0085, 60), M(band));
+  for (const [i, r] of [[5, .017], [8, .023], [11, .017]]) {
+    const g = new T.Group(); g.position.set(...arc[i]).add(V(arc[i][0] * .06, .004, .012)); g.lookAt(V(arc[i][0] * 2, .3, 1)); p.H.add(g);
+    for (let k = 0; k < 5; k++) { const a = k * Math.PI * .4 + .3; add(g, new T.SphereGeometry(r * .62, 14, 10), M(petal), r * .8 * Math.cos(a), r * .8 * Math.sin(a), 0).scale.z = .45; }
+    add(g, new T.SphereGeometry(r * .45, 14, 10), M('#ffcf3a'), 0, 0, r * .3);
+  }
+}
+export function watch(p) {  // on her own left wrist, which is on the right of the picture
+  const h = p.R.hand;
+  add(h, new T.CylinderGeometry(.0305, .0305, .02, 28), M('#3a2a22'), 0, -.012, 0); add(h, new T.CylinderGeometry(.021, .021, .008, 28), M('#e0b860', {metalness: .6, roughness: .3}), 0, -.012, .031).rotation.x = Math.PI / 2;
+  add(h, new T.CylinderGeometry(.017, .017, .009, 28), M('#fbf6ea', {roughness: .3}), 0, -.012, .0325).rotation.x = Math.PI / 2;
+}
+export function kurta(p, color) {  // front opening with buttons
+  const at = [[1.425, .068], [1.39, .1], [1.34, .137], [1.28, .158], [1.2, .168], [1.12, .162]];
+  add(p, tube(at.map(([y, z]) => [0, y, z - .004]), .0115, 40), M(color)).scale.x = 1.5;
+  for (const [y, z] of at.slice(1, 5)) add(p, new T.SphereGeometry(.006, 12, 10), M('#f0d9a8', {roughness: .3}), 0, y, z + .008);
+}
+export function moustache(p, color) { for (const k of [-1, 1]) add(p.H, new T.CapsuleGeometry(.0068, .022, 6, 12), M(color), k * .015, .066, .1215).rotation.z = Math.PI / 2 - k * .3; }
+export function child(p) { p.scale.setScalar(.7); p.H.scale.setScalar(1.34); }
 
 // Close-up fist around an upright bar of radius r, with its forearm; k = 1 for the hand on the right. grip(0..1) closes it.
 export function fist(skin, r, k) {

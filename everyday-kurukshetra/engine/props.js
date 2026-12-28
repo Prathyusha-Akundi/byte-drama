@@ -1,5 +1,5 @@
 // Reusable objects and sets.
-import {T, tube, M, add, canvasTexture, sky, halo, portrait, ss} from './stage.js';
+import {T, tube, M, V, add, canvasTexture, sky, halo, portrait, ss, mix} from './stage.js';
 import {LEAD, person, rig} from './people.js';
 
 const box = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
@@ -204,5 +204,59 @@ export function partyRoom() {
   }
   add(g, new T.BoxGeometry(4, .06, .5), M('#e8dcc8'), 0, 1.0, -1.9);
   ['#7a9a7a', '#b08a5a', '#8a6a8a', '#6a8a9a'].forEach((c, i) => add(g, new T.CylinderGeometry(.04, .045, .26, 20), M(c, {roughness: .25}), -.7 + i * .42, 1.16, -1.9));
+  return g;
+}
+
+// Flat bread, y 0 at the bottom. shape 'round', or 'map' for a first attempt. cook(0..1) browns it, puff(0..1) blows it up.
+export function roti(shape = 'round') {
+  const g = new T.Group(), R = shape === 'round' ? a => .075 * (1 + .012 * Math.sin(a * 3)) : a => .082 * (1 + .2 * Math.sin(a * 2 + .4) + .17 * Math.sin(a * 3 + 1) + .09 * Math.sin(a * 5) + .05 * Math.sin(a * 9));
+  const map = canvasTexture(512, 512, x => {
+    x.fillStyle = '#d9b67c'; x.fillRect(0, 0, 512, 512); let q = 3; const r = () => (q = q * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) { x.filter = `blur(${3 + 5 * r()}px)`; x.fillStyle = `rgba(${110 + 40 * r()},${62 + 20 * r()},24,${.35 + .4 * r()})`; x.beginPath(); x.ellipse(512 * r(), 512 * r(), 8 + 22 * r(), 6 + 15 * r(), 3 * r(), 0, 7); x.fill(); }
+  });
+  const geo = new T.SphereGeometry(1, 72, 24), p = geo.attributes.position, uv = geo.attributes.uv, mat = new T.MeshStandardMaterial({map, roughness: .9});
+  const base = p.array.slice(); add(g, geo, mat);
+  g.puff = k => {
+    for (let i = 0; i < p.count; i++) { const [x, y, z] = base.slice(i * 3), r = R(Math.atan2(z, x)); p.setXYZ(i, x * r, .004 + y * (y > 0 ? .004 + .034 * k : .004), z * r); uv.setXY(i, x / 2 + .5, z / 2 + .5); }
+    p.needsUpdate = uv.needsUpdate = true; geo.computeVertexNormals();
+  };
+  g.puff(0); return g;
+}
+
+// Griddle on a gas ring. set(t, flame)
+export function tawa() {
+  const g = new T.Group(), iron = M('#24242a', {roughness: .45, metalness: .3});
+  add(g, new T.BoxGeometry(.36, .03, .3), M('#3a3c46', {roughness: .35, metalness: .5}), 0, .015, 0);
+  const jets = [...Array(26)].map((_, i) => add(g, new T.ConeGeometry(.0085, .045, 8), new T.MeshBasicMaterial({color: '#2f6cf0', transparent: true, opacity: .85}), .08 * Math.cos(i * Math.PI / 13), .052, .08 * Math.sin(i * Math.PI / 13), false));
+  add(g, new T.CylinderGeometry(.115, .1, .014, 56), iron, 0, .078, 0); add(g, new T.TorusGeometry(.114, .005, 10, 56), iron, 0, .085, 0).rotation.x = Math.PI / 2;
+  add(g, new T.CapsuleGeometry(.011, .13, 8, 16), M('#6a4028'), -.185, .082, .03).rotation.z = Math.PI / 2;
+  g.set = (t, flame) => jets.forEach((m, i) => { m.visible = flame > .02; m.scale.setScalar(flame * (.9 + .18 * Math.sin(t * 30 + i * 2))); });
+  return g;
+}
+export function rollingPin() {
+  const g = new T.Group(), wood = M('#c08a50', {roughness: .5});
+  for (const [r, l, x] of [[.017, .17, 0], [.0095, .06, .115], [.0095, .06, -.115]]) add(g, new T.CapsuleGeometry(r, l - 2 * r, 8, 20), wood, x, 0, 0).rotation.z = Math.PI / 2;
+  return g;
+}
+
+// Kitchen that opens onto the dining table. The cook stands at z 0 facing the camera; the table is behind, at z -2.2.
+// dim(0..1) lets everything beyond the cook sink into darkness.
+export function dining({wall, wood, lampLight}) {
+  const s = new T.Scene(), g = {s}, W = M(wood, {roughness: .5}), dark = new T.Color('#08070d'); s.background = new T.Color('#2a1c18'); s.fog = new T.Fog(dark, 20, 40);
+  g.air = new T.HemisphereLight('#ffe8cc', '#8a6a54', 1); s.add(g.air); g.key = portrait(s);
+  g.table = new T.Group(); g.table.position.z = -2.5; s.add(g.table); portrait(g.table, 1.45);
+  add(s, new T.PlaneGeometry(9, 5), M(wall), 0, 1.8, -3.7); add(s, new T.PlaneGeometry(9, 9), M('#7a5a44'), 0, 0, -1).rotation.x = -Math.PI / 2;
+  for (const [x, y, w, h, c] of [[-.75, 2.02, .34, .44, '#d8a860'], [.72, 2.08, .3, .3, '#7a9a86'], [1.12, 1.95, .26, .36, '#c07a5a']]) { add(s, new T.BoxGeometry(w + .05, h + .05, .03), W, x, y, -3.67); add(s, new T.PlaneGeometry(w, h), M(c), x, y, -3.65); }
+  add(s, new T.BoxGeometry(2.3, .05, .66), W, 0, .86, -2.12);
+  g.counter = new T.Group(); s.add(g.counter); add(g.counter, new T.BoxGeometry(4, .05, .56), M('#4a4650', {roughness: .3}), 0, .965, .46); add(g.counter, new T.BoxGeometry(4, .94, .5), W, 0, .47, .46);
+  g.lamp = new T.PointLight(lampLight, 1.6, 5, 1); g.lamp.position.set(0, 2.3, -1.7); s.add(g.lamp);
+  const shade = add(s, new T.ConeGeometry(.2, .16, 40, 1, true), new T.MeshBasicMaterial({color: '#ffcf8a', side: T.DoubleSide}), 0, 2.3, -2.5, false), glow = halo(s, '#ff9a50', 1, .3, 0, 2.24, -2.4);
+  g.chair = (x, z, color, turn = 0) => {
+    const c = new T.Group(), m = M(color, {roughness: .5}); c.position.set(x, 0, z); c.rotation.y = turn; s.add(c);
+    for (const k of [-1, 1]) add(c, new T.CapsuleGeometry(.017, 1.12, 8, 14), m, k * .17, .62, 0); for (const y of [.86, .99, 1.12]) add(c, new T.BoxGeometry(.34, .055, .02), m, 0, y, 0); add(c, new T.BoxGeometry(.38, .04, .34), m, 0, .5, .16);
+    return c;
+  };
+  g.plate = (x, z) => { const p = new T.Group(); p.position.set(x, .888, z); s.add(p); add(p, new T.CylinderGeometry(.115, .1, .012, 48), M('#c9ccd4', {metalness: .55, roughness: .3})); const b = add(p, new T.CylinderGeometry(.036, .028, .03, 28), M('#c9ccd4', {metalness: .55, roughness: .3}), .055, .02, -.045); add(p, new T.CylinderGeometry(.031, .031, .004, 28), M('#d08a2a', {roughness: .4}), .055, .034, -.045); p.bread = roti(); p.bread.scale.setScalar(.85); p.bread.position.set(-.02, .007, .02); p.add(p.bread); return p; };
+  g.dim = k => { s.fog.near = mix(9, 2.0, k); s.fog.far = mix(16, 3.0, k); glow.material.opacity = .3 * (1 - k); shade.visible = k < .6; g.lamp.intensity = 1.6 * (1 - k); g.table.visible = k < .97; g.air.intensity = mix(.95, .5, k); s.background.set('#2a1c18').lerp(dark, k); };
   return g;
 }

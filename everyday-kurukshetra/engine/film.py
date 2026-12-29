@@ -3,8 +3,9 @@
   python engine/film.py stills episodes/NN-name [seconds]  stills.jpg (default 0, 1, 2, then every 3s)
   python engine/film.py render episodes/NN-name            final.mp4, always from scratch
   python engine/film.py thumb  episodes/NN-name            thumbnail.jpg
+  python engine/film.py previs episodes/NN-name            previs.mp4: small and rough, with sound (papercut only)
 """
-import base64, functools, http.server, json, runpy, subprocess, sys, threading
+import base64, contextlib, functools, http.server, json, runpy, subprocess, sys, threading
 from pathlib import Path
 from types import SimpleNamespace
 import cv2, numpy as np
@@ -156,7 +157,31 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
-def is_anime(ep): return runpy.run_path(ep / "script.py").get("STYLE") == "indian_anime"
+def style(ep): return runpy.run_path(ep / "script.py").get("STYLE")
+
+
+BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
+def blender(ep, out, size, samples, *what):
+    with open(out / "log.txt", "w") as log:
+        if subprocess.run([BLENDER, *"-b --factory-startup --python-exit-code 1 -P".split(), ROOT / "engine/papercut/play.py", "--", ep, str(size), str(samples), out, *what], stdout=log, stderr=subprocess.STDOUT).returncode: sys.exit(f"Blender failed: see {out}/log.txt")
+
+
+def poses(ep, out, size, samples, wanted, fresh=True):
+    """papercut: Blender draws the poses, 12 a second, as pictures in the folder out. One Blender at a time: several at once
+    fight over the graphics chip and leave blank pictures. Blank ones are drawn again; fresh=False draws only those."""
+    out.mkdir(exist_ok=True)
+    blank = lambda n: not (f := out / f"{n:04d}.png").exists() or cv2.imread(str(f), 0).std() < 3
+    if fresh:
+        for f in out.glob("*.png"): f.unlink()
+    for _ in range(3):
+        left = [str(n) for n in sorted(wanted) if blank(n)]
+        if not left: return
+        print(len(left), "pictures to draw", flush=True)
+        blender(ep, out, size, samples, *left)
+    if any(map(blank, wanted)): sys.exit(f"blank pictures in {out}")
+
+
+def is_anime(ep): return style(ep) == "indian_anime"
 
 
 def open_page(p, ep):
@@ -187,22 +212,23 @@ def grab(js, call):
     return cv2.add(im, cv2.resize(cv2.convertScaleAbs(bloom, alpha=.32), im.shape[1::-1]))
 
 
-def frames(js, script, d):
-    """Returns frame(n): the finished picture, with vignette, text, grain and end fade."""
+def frames(js, script, d, paper=None):
+    """Returns frame(n): the finished picture, with vignette, text, grain and end fade. paper = the folder of papercut poses."""
     texts, dur = overlays(script, d), d["dur"]
     grain = np.random.default_rng(5).integers(0, 7, (6, H, W, 1), "u1").repeat(3, 3)
     y, x = np.mgrid[0:H, 0:W]
     vignette = np.clip(255 * (1 - .3 * (((x - W / 2) / (W * .78)) ** 2 + ((y - H / 2) / (H * .7)) ** 2) ** 1.5), 0, 255).astype("u1")[..., None].repeat(3, 2)
     def frame(n):
         t = n / FPS
-        im = cv2.multiply(grab(js, f"draw({t})"), vignette, scale=1 / 255)
+        if paper: im = cv2.resize(cv2.imread(str(paper / f"{n // 2:04d}.png")), (W, H), interpolation=cv2.INTER_CUBIC)[..., ::-1].copy()
+        else: im = cv2.multiply(grab(js, f"draw({t})"), vignette, scale=1 / 255)
         for o in texts:
             k = (ss(o.a, o.a + .12, t) if o.a else 1) * (t < o.b)  # text at 0s is fully visible on frame 1
             if k:
                 band = slice(o.top, o.top + len(o.cover))
                 keep = 255 - cv2.convertScaleAbs(o.cover, alpha=k)
                 im[band] = cv2.add(cv2.multiply(im[band], keep[..., None].repeat(3, 2), scale=1 / 255), cv2.convertScaleAbs(o.rgb, alpha=k))
-        im = cv2.add(im, grain[n % 6])
+        if not paper: im = cv2.add(im, grain[n % 6])  # paper has its own
         return cv2.convertScaleAbs(im, alpha=min(1, (dur - t) / .4))
     return frame
 
@@ -214,11 +240,18 @@ def load(ep):
     return runpy.run_path(ep / "script.py"), d
 
 
+@contextlib.contextmanager
+def picture(ep, script, d, folder="poses"):
+    if style(ep) == "papercut": yield frames(None, script, d, ep / folder)
+    else:
+        with sync_playwright() as p: yield frames(open_page(p, ep), script, d)
+
+
 def stills(ep, *seconds):
     script, d = load(ep)
     times = [float(s) for s in seconds] or [0, 1, *range(2, int(d["dur"]), 3)]
-    with sync_playwright() as p:
-        frame = frames(open_page(p, ep), script, d)
+    if style(ep) == "papercut": poses(ep, ep / "poses", .5, 48, {int(t * FPS) // 2 for t in times})
+    with picture(ep, script, d) as frame:
         shots = [cv2.resize(frame(int(t * FPS)), (432, 768), interpolation=cv2.INTER_AREA) for t in times]
     shots += [np.zeros_like(shots[0])] * (-len(shots) % 5)
     sheet = np.vstack([np.hstack(shots[i:i + 5]) for i in range(0, len(shots), 5)])
@@ -226,44 +259,51 @@ def stills(ep, *seconds):
     print("stills at", times)
 
 
-def half(ep, i):
+def half(ep, i, folder="poses"):
     """Renders the first or second half of the picture; render() runs both at once."""
     script, d = load(ep)
     total = round(d["dur"] * FPS); middle = total // 2
     cmd = f"ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -vf scale=out_color_matrix=bt709 -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709"
-    with sync_playwright() as p:
-        frame = frames(open_page(p, ep), script, d)
+    with picture(ep, script, d, folder) as frame:
         enc = subprocess.Popen([*cmd.split(), ep / f"half{i}.mp4"], stdin=subprocess.PIPE)
         for n in range(middle) if i == "0" else range(middle, total): enc.stdin.write(frame(n).tobytes())
         enc.stdin.close()
         assert enc.wait() == 0, "ffmpeg failed"
 
 
-def render(ep):
+def render(ep, folder="poses", film="final.mp4", size=1, samples=192, fresh=True):
     import sound
     voice(ep)  # so the audio can never be older than the script
     sound.mix(ep, load(ep)[1], runpy.run_path(ep / "sound.py")["score"])
-    jobs = [subprocess.Popen([sys.executable, __file__, "half", ep, i]) for i in "01"]
+    if style(ep) == "papercut": poses(ep, ep / folder, size, samples, range(int(load(ep)[1]["dur"] * FPS) // 2 + 1), fresh)
+    jobs = [subprocess.Popen([sys.executable, __file__, "half", ep, i, folder]) for i in "01"]
     if any([j.wait() for j in jobs]): sys.exit("render failed")
     (ep / "halves.txt").write_text("file half0.mp4\nfile half1.mp4\n")
-    subprocess.run([*"ffmpeg -y -v error -f concat -i halves.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -shortest -movflags +faststart final.mp4".split()], cwd=ep, check=True)
-    print("wrote", ep / "final.mp4")
+    subprocess.run([*"ffmpeg -y -v error -f concat -i halves.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -shortest -movflags +faststart".split(), film], cwd=ep, check=True)
+    print("wrote", ep / film)
+
+
+def previs(ep): render(ep, "previs", "previs.mp4", .45, 24)
 
 
 def thumb(ep):
     """2160x3840, from thumb() in scene.js and THUMB in script.py: (words, top, size, colour) per line."""
     script, _ = load(ep)
-    with sync_playwright() as p: im = Image.fromarray(grab(open_page(p, ep), "thumb()"))
+    if style(ep) == "papercut":
+        (ep / "poses").mkdir(exist_ok=True); blender(ep, ep / "poses", 2, 128, "thumb"); im = Image.open(ep / "poses/thumb.png").convert("RGB")
+    else:
+        with sync_playwright() as p: im = Image.fromarray(grab(open_page(p, ep), "thumb()"))
     for words, top, size, colour in script["THUMB"]:
         f = ImageFont.truetype(str(ROOT / "assets/fonts/anton.ttf"), size)
-        at, style = (im.width // 2, top), dict(font=f, anchor="mt", stroke_width=16)
+        at, look = (im.width // 2, top), dict(font=f, anchor="mt", stroke_width=16)
         assert f.getlength(words) < im.width - 120, f"thumbnail text too wide: {words}"
-        shade = Image.new("L", im.size); ImageDraw.Draw(shade).text((at[0] + 10, at[1] + 18), words, fill=230, **style)
+        shade = Image.new("L", im.size); ImageDraw.Draw(shade).text((at[0] + 10, at[1] + 18), words, fill=230, **look)
         im.paste((0, 0, 0), mask=shade.filter(ImageFilter.GaussianBlur(14)))
-        ImageDraw.Draw(im).text(at, words, fill=colour, stroke_fill="#0c0618", **style)
+        ImageDraw.Draw(im).text(at, words, fill=colour, stroke_fill="#0c0618", **look)
     im.save(ep / "thumbnail.jpg", quality=93)
 
 
 if __name__ == "__main__":
     command, ep, *rest = sys.argv[1:]
-    dict(voice=voice, stills=stills, render=render, half=half, thumb=thumb)[command](Path(ep).resolve(), *rest)
+    if style(Path(ep).resolve()) == "papercut": FPS = 24
+    dict(voice=voice, stills=stills, render=render, half=half, thumb=thumb, previs=previs)[command](Path(ep).resolve(), *rest)

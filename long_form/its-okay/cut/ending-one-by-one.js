@@ -1,0 +1,35 @@
+// The summary: morning comes up, every window says its one sentence again, then the whole building in daylight.
+const ENDING=(()=>{
+const{ease,sm,lin,blink}=DIVYA.kit,DUR=35;
+const V=[['narrator',1.5,.15,1.25],['divya',2.95,.05,1.2],['sameer',4.75,3.5,5.85],['anu',7.65,.15,1.9],['nikita',9.95,4.05,5.75],['kavita',12.1,3.35,4.5],['narrator',13.55,3.42,7.2],['tanvi',17.95,6.75,9],['narrator',20.9,1.4,3.05],['narrator',22.85,7.75,15.28]];
+const SAY=[[4,0,'Time',"I'm having dinner."],[3,1,'Material',"Bro, I can't lend you any more money."],[2,0,'Physical',"I'll do namaste."],[1,1,'Intellectual',"I'm not discussing that today."],[-1,0,'Sexual','Not tonight.'],[0,0,'Emotional',"I love you, but I can't tonight."]].map((s,i)=>{const v=V[[1,2,3,4,5,7][i]];return[...s,v[1],v[1]+v[3]-v[2],[4.25,7.15,9.45,11.6,17.4,20.4][i]]});
+const N=(at,a,b,c)=>[at+a,at+b,c],CAPS=[[1.5,2.7,"One sentence each."],N(13.4,.2,1.5,"You can change your mind, too."),N(13.4,1.75,3.85,"And smiling through it isn't a yes."),[20.9,22.6,"That's all any of them said."],[22.9,26.15,"If somebody still won't listen, or you're scared of them,"],[26.25,27.65,"stop explaining."],[27.7,30.5,"Get somewhere safe, and call someone you trust."]];
+const SRT=CAPS.concat(SAY.map(s=>[s[4],s[5]+.15,s[3]])).sort((a,b)=>a[0]-b[0]);
+const c=(f,q)=>{const[x,y]=HOOK.cell(f,q);return[x+165,y+50]},ST=SAY.map(s=>s[0]<0?[960,846]:c(s[0],s[1]));
+const KEY=[[0,960,540,1],[1.8,960,540,1]];SAY.forEach((s,i)=>{const z=s[0]<0?2.6:2.9;KEY.push([s[4]-.05,...ST[i],z],[s[6],...ST[i],z+.06])});KEY.push([22,960,540,1],[30.2,960,535,1.02],[31.6,960,255,1],[DUR,960,250,1.02]);
+function cam(t){let i=0;while(i<KEY.length-2&&t>=KEY[i+1][0])i++;const a=KEY[i],b=KEY[i+1],k=ease((t-a[0])/(b[0]-a[0]));let z=Math.exp(lerp(Math.log(a[3]),Math.log(b[3]),k)),q=k;if(a[3]>2&&b[3]>2&&Math.hypot(a[1]-b[1],a[2]-b[2])>60)z*=1-.22*Math.sin(Math.PI*k);if(a[3]>2!==b[3]>2)q=(1/z-1/a[3])/(1/b[3]-1/a[3]);return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),z]}
+const hx=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),k)).toString(16).padStart(2,'0')).join('');
+const FLOWER=[(x,y,r,q)=>morningGlory(x,y,r,q),(x,y,r,q)=>SAMEER.marigold(x,y,r,q),(x,y,r,q)=>ANU.jasmine(x,y,r,q),(x,y,r)=>NIKITA.lotus(x,y,r),(x,y,r,q)=>KAVITA.lily(x,y,r,q),(x,y,r,q)=>TANVI.hibiscus(x,y,r,q)];
+const LV=[[448,955],[462,800],[440,640],[460,470],[440,300],[456,150],[520,44],[680,30],[840,44]],RV=[[1472,955],[1458,800],[1480,640],[1460,470],[1480,300],[1464,150],[1400,44],[1240,30],[1080,44]];
+const TAG=[['Time',4,0],['Material',3,1],['Physical',2,0],['Sexual',2,1],['Intellectual',1,1],['Emotional',0,0]];
+function scaled(x,y,k,fn){for(const n in LY){LY[n].save();LY[n].translate(x,y);LY[n].scale(k,k)}fn();for(const n in LY)LY[n].restore()}
+const LIT={divya:.95,sameer:1.1,meera:1.25,nikita:1.4,tanvi:1.55};
+function home(t,T){const k=sm(t,.45,1.5),nt=C.night,sky=hx(nt,'#bcdfe8',k);C.night=sky;HOOK.building(T,id=>id==='moon'?(k>0?-1:0):LIT[id]&&t>=LIT[id]?600+T:null);C.night=nt;
+ if(k>0){seed(2200);if(k<.6)blob(ell(250,190,46),hx('#fbf6ea',sky,k/.6),{over:true,dx:0,dy:0});
+  if(k>.35){const y=lerp(330,118,sm(t,.8,1.8));blob(ell(180,y,72),'#fbe6b0',{over:true,dx:0,dy:0,a:.8});blob(ell(180,y,42),C.mustard,{over:true,dx:0,dy:0});pen(ell(180,y,42),{w:2.6,closed:true})}
+  for(const[f,q,id]of[[0,1],[1,0],[3,0],[4,1],[2,1],[4,0,'divya'],[3,1,'sameer'],[2,0,'meera'],[1,1,'nikita'],[0,0,'tanvi']]){if(id&&t>=LIT[id])continue;const[x,y]=HOOK.cell(f,q);seed(2210+f*3+q);box(x,y,330,128,{fill:hx('#8292aa','#d5e9ec',k),w:3});line([x+165,y],[x+165,y+128],{w:2.2})}}
+ const s=ANU.sills();s.row(4,0,FLOWER[0]);s.row(3,1,FLOWER[1]);s.row(2,0,FLOWER[2]);s.row(1,1,FLOWER[3]);s.row(2,1,FLOWER[4]);s.row(0,0,FLOWER[5]);
+ // breakfast on the front steps
+ if(t>1.6){seed(2230);box(884,776,152,176,{fill:'#a9764f',w:3.2});box(900,792,120,160,{fill:'#fbe3a4',w:2.6});obj([[900,792],[868,806],[868,962],[900,952]],{straight:true,fill:'#c08a5f',w:2.6});
+ for(const[x,y,w]of[[850,950,220],[828,970,264],[806,990,308]])box(x,y,w,22,{fill:'#d9cbb8',w:2.6});
+ const sp=t>=SAY[4][4]&&t<SAY[4][5];scaled(960,712,.335,()=>{const b=Math.floor(t*1.5)%3;KAVITA.sit('kavita',-112,{look:[1,0],mouth:sp?(Math.floor(t*7)%2?'talk':'small'):b?'grin':'smile',brow:'calm',eyes:blink(T,.3)?'closed':'open',tilt:.03*Math.sin(t*3),arms:{L:{to:[-.9,5.2]},R:{to:[.7,3.3],hand:'hold',ha:-.6}}})();KAVITA.sit('arjun',124,{look:[-1,0],mouth:b===1&&!sp?'talk':'smile',brow:'up',eyes:blink(T,1.7)?'closed':'open',arms:{L:{to:[-.7,3.3],hand:'hold',ha:-2.4},R:{to:[1.1,5.2]}}},'#8b94a6')();
+  for(const[x,q]of[[-62,'#f1c04f'],[76,'#e58fa6']]){seed(2240);obj([[x-17,505],[x+17,505],[x+13,550],[x-13,550]],{straight:true,fill:q,w:4});for(const d of[-6,6])pen([0,1,2,3].map(i=>[x+d+Math.sin(i*1.6-t*3)*5,496-i*15]),{w:4,p:.6})}})}
+ // each window's sentence, on a card
+ SAY.forEach(([f,q,n,L,a,b,out],i)=>{if(t<a-.12||t>out+.12)return;const g=LY.graph,cx=ST[i][0],top=f<0?704:HOOK.cell(f,q)[1]-60;g.font='27px CB';const w=g.measureText(L).width+44,x=cx-w/2;seed(2500+i);const R=rrect(x,top,w,46,9);occ(R);blob(R,'#fdf8ee',{over:true,dx:2,dy:2,a:1});pen(R,{w:2.4,closed:true});g.font='22px CB';const tw=g.measureText(n).width+24,G=rrect(x+10,top-32,tw,29,7);occ(G);blob(G,C.mustard,{over:true,dx:0,dy:0,a:1});text(n,x+22,top-10,22,{rot:0});
+  const u=lin(t,a-.05,lerp(a,b,.85));text(L.slice(0,Math.ceil(L.length*u)),x+22,top+30,27,{rot:0});const v=lin(t,b-.15,b+.3);if(v>.02)pen([[x+20,top+38],[lerp(x+20,x+w-20,v),top+37]],{layer:'coral',w:3.4,ta:.03,tb:.1})});
+ const g=sm(t,21,25.6);if(g>.02){for(const[P,o]of[[LV,0],[RV,3]]){seed(2300+o);vineOn(P,{gap:8,w:14,k:g});const Q=resample(spline(P,3),4);for(let i=0;i<15;i++){const u=(i+.6)/15.4,at=21+4.6*(.15+u*.85),h=sm(t,at,at+.5);if(h>.05){const p=Q[Math.floor(u*(Q.length-1))];seed(2320+i+o*20);FLOWER[(i+o)%6](p[0]+(i%2?9:-9),p[1],(i%2?17:23)*h*(1+.15*Math.sin(Math.PI*h)),i*.7)}}}}
+ TAG.forEach(([n,f,q],i)=>{const at=22.3+i*.28,h=lin(t,at,at+.2);if(h<=0)return;const[,y]=HOOK.cell(f,q),g=LY.graph;g.font='40px CB';const w=g.measureText(n).width+44,x=q?1512:408-w,yy=y+84;seed(2400+i);blob(rrect(x+w/2*(1-h),yy-40*h,w*h,56*h,14),C.mustard,{dx:0,dy:0,over:true,a:1});if(h>.9)text(n,x+22,yy,40,{rot:0})});
+ if(t>30.2){const L='Which window is yours?',g=LY.graph;g.font='132px CB';const w=g.measureText(L).width,x=960-w/2,n=Math.ceil(L.length*lin(t,31.1,32.1));seed(2450);if(n>0)text(L.slice(0,n),x,-96,132,{rot:0});const u=lin(t,32,32.6);if(u>.02)pen([[x,-58],[lerp(x,960,u),-64],[lerp(x,x+w,u),-59]],{layer:'coral',w:10,ta:.03,tb:.08})}}
+function chipAt(ctx,t){const q=CAPS.find(c=>t>=c[0]&&t<c[1]);if(q){ctx.font='48px CB';const w=ctx.measureText(q[2]).width+72,x=90,y=966;ctx.fillStyle='#8a7a68';ctx.fillRect(x+8,y+8,w,72);ctx.fillStyle='#fdf8ee';ctx.fillRect(x,y,w,72);ctx.fillStyle='#43362e';ctx.textAlign='left';ctx.fillText(q[2],x+36,y+51)}}
+function draw(ctx,t){const T=Math.floor(t*12+1e-6)/12;setCam(...cam(t));seed(3);clearAll();home(T,T);compositeCam(ctx);chipAt(ctx,t)}
+return{dur:DUR,V,CAPS,SRT,FLT:[],RW:[],draw}})();

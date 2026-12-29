@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+# rendered video and audio: rebuild with build_hook.sh, build_divya.sh, build_part.sh, then score.py
+*.mp4
+its-okay/out/*
+!its-okay/out/its-okay.srt
+!its-okay/out/thumbnail.jpg
+its-okay/check/
+# decoded from the mp3 beside it: ffmpeg -i theme.mp3 -ar 48000 theme.wav
+its-okay/music/*.wav

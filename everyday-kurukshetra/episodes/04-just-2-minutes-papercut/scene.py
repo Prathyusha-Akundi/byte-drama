@@ -347,7 +347,20 @@ SHOTS = [(AT[n], f) for n, f in dict(hook=hook, plea=plea, ask=ask, doubt=doubt,
 SHOTS += [(L['team'].a - .1, doubt2), (L['send'].a - .1, answer2), (L['four'].a - .1, answer3)]
 
 
-def thumb():                                              # the polite smile, and who is asking
-    s = near('dusk', lens=136, up=-.085, side=.045, fstop=6); her = s['her']; s['flash'] = 1.2; now.n = 0
-    act(her, 'forced', yaw=-25, pitch=3, roll=5, hands=typing(), gaze=(1, -1)); ring(s, True); s['blue'].data.energy = 0; k = .235; p = spot(825, 1285, 2.3); d = p - sc.camera.location
-    c = card(M.Translation(p) @ M.Rotation(-math.atan2(d.x, d.y), 4, 'Z') @ M.Rotation(math.atan2(d.z, d.y), 4, 'X') @ M.Rotation(R(5), 4, 'Y') @ M.Translation((0, 0, -.655 * k)) @ M.Scale(k, 4)); act(c.who, 'sly', yaw=4, roll=-3); c.stand(1)
+def thumb():                                              # worried: the calls don't stop, the report is at 20% and the day is over
+    s = near('dusk', lens=108, up=.052, side=-.004, fstop=8); her = s['her']; now.n = 0; cam = sc.camera; X, Y, Z = (cam.matrix_world.to_3x3().col[i].copy() for i in range(3))
+    act(her, 'plead', yaw=-34, pitch=5, roll=-6, hands=typing(), brow='hurt', mouth='sad', gaze=(1, 0))
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.data.energy *= .07 if o.name.startswith('on the wall') else .22
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value = .10
+    c = her.at('head', (0, -.13, .74)); only = bpy.data.collections.new('only her')
+    for o in her.parts: only.objects.link(o)
+    for l in (area('alarm', spot(1500, 1250, 2.62), c, (.25, .4), 2.6, (1, .10, .05)), area('alarm behind', spot(60, 900, 3.1), c, (.3, .5), 4, (1, .06, .03)), area('key', spot(100, 700, 1.9), c, (.35, .35), 3.2, (1, .84, .70))): l.light_linking.receiver_collection = only
+    facing = lambda x, y, depth, turn=0: M.Translation(spot(x, y, depth)) @ M.Rotation(-math.atan2(*(spot(x, y, depth) - cam.location).xy), 4, 'Z') @ M.Rotation(math.atan2((d := spot(x, y, depth) - cam.location).z, d.y), 4, 'X') @ M.Rotation(R(turn), 4, 'Y')
+    for x, y, depth, k, turn, face, more in ((20, 1130, 2.55, .27, -10, 'glee', dict(mouth='talk3')), (1020, 1290, 2.45, .25, 8, 'plead', dict(mouth='talk3')), (935, 1690, 2.2, .245, -5, 'sly', {})):
+        w = card(facing(x, y, depth, turn) @ M.Translation((0, 0, -.655 * k)) @ M.Scale(k, 4)); act(w.who, face, yaw=4 if x > 540 else -4, roll=-3, **more); w.stand(1)
+    rep = Thing('prop_report', facing(365, 1850, 2.1, -4) @ M.Scale(.42, 4) @ M.Translation((0, 0, -.55))); rep.done(20)
+    p, r = spot(905, 915, 2.75), .062; disc = lambda q: [(q * sin(a * pi / 12), q * cos(a * pi / 12)) for a in range(24)]      # the clock: seven in the evening
+    hand = lambda a, l, w: [(w * cos(a) + u * sin(a), -w * sin(a) + u * cos(a)) for w, u in ((-w, -.008), (w, -.008), (w * .6, l), (-w * .6, l))]
+    for name, pts, lift, mat in (('rim', disc(r * 1.14), 0, 'black'), ('dial', disc(r), .003, 'white'), ('hour', hand(7 * pi / 6, r * .55, .0050), .007, 'black'), ('minute', hand(0, r * .82, .0036), .010, 'black')): cutout(name, pts, (p + Z * lift, X, Y, Z), 0, mat, .002)
+    area('on the cards', spot(540, 200, 1.6), spot(700, 1300, 2.5), (.6, .6), 8, (1, .93, .85))

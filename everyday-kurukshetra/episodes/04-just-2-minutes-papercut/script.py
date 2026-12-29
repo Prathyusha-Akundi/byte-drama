@@ -6,6 +6,7 @@ from pathlib import Path
 FIRST = "04-just-2-minutes"
 globals().update({k: v for k, v in runpy.run_path(Path(__file__).parent.parent / FIRST / "script.py").items() if not k.startswith("__")})
 STYLE = "papercut"
+THUMB = [("SHE'S", 200, 640, "#ffffff"), ("BUSY.", 860, 640, "#ffd628")]  # words, top, size, colour
 LINES = [(*l[:3], l[3] and (f"../{FIRST}/{l[3][0]}", *l[3][1:]), *l[4:]) for l in LINES]
 LINES.insert(0, ("hook", "ring", "", None, 1.15, []))
 first_beats = beats

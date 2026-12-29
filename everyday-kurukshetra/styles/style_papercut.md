@@ -1,7 +1,7 @@
 # Style: papercut
 
-The `origami` look, built from reusable Blender assets instead of one-off code. **Not ready for an episode:** no assets
-are built yet. This file repeats what it needs from `styles/style_origami.md`, so there is no need to read that one too.
+The `origami` look, built from reusable Blender assets instead of one-off code. First used for episode 4; the assets are
+listed in `assets/papercut/INDEX.md`. This file repeats what it needs from `styles/style_origami.md`, so there is no need to read that one too.
 
 Paths here start from the project folder, `everyday-kurukshetra/`.
 
@@ -38,8 +38,8 @@ Reference stills, approved for origami: `../style-test/origami/out/approved/`.
   calm-firm, relaxed smile, blink, and 4 talking mouths.
 - New characters start from char_base: change the face, hair,
   skin tone, body size and clothes.
-- Poses, lighting presets and render settings: list them here
-  once they're approved.
+- Poses, lighting presets and render settings: see "Approved with
+  episode 4" below.
 
 ## Approved: sage colours and light
 
@@ -67,8 +67,6 @@ in `../style-test/papercut/`, palette `sage`, fill `.6`.
 - **Camera in these stills:** 86 mm lens (36 mm sensor height), f/1.5.
 - **Render:** Cycles, 1080x1920, 192 samples, denoised, AgX Medium High Contrast, exposure .25.
 
-Not approved yet: poses, expressions and the curly hair. The stills use the origami lead as a stand-in.
-
 ## What origami taught us
 
 **Paper**
@@ -94,20 +92,47 @@ Not approved yet: poses, expressions and the curly hair. The stills use the orig
 3. **Previs:** the whole shot, small and rough, with sound. I review the motion here.
 4. **Full render** only after I approve the motion.
 
-## Code to start from
+## Making an episode
 
-`../style-test/origami/`, Blender 5.3 and an Apple GPU. `paper.py` has the paper material and folding tools; `scene.py`
-has the colours, room, light, camera and the lead. Leave that folder unchanged; it is the origami test.
+`episodes/04-just-2-minutes-papercut/` is the example. Like any episode it has `script.py` (with `STYLE = "papercut"`) and
+`sound.py`; its shots are in `scene.py`, which Blender runs. Needs Blender 5.3 in `/Applications` and an Apple GPU.
+
+```bash
+python engine/film.py stills $E 0 4.5              # 48 samples, half size: about 1 second a picture
+python engine/film.py previs $E                    # previs.mp4, small and rough, with sound: about 10 minutes for 60 seconds
+python engine/film.py render $E                    # final.mp4: about 2 hours for 60 seconds
+```
+
+- **Run Blender once at a time.** Three at once left 461 of 711 pictures blank. `film.py` finds blank pictures and draws them again.
+- Don't put `caffeinate` in front of the command: Sanskrit text then fails. Run it beside it: `caffeinate -i -w $$ &`.
+- The video is 24 fps. Pose `n` is shown from `n / 12` seconds.
+
+| File | What it does |
+|---|---|
+| `engine/papercut/materials.py` | the shared papers |
+| `engine/papercut/people.py` | people: faces, hair, clothes, hands. Add a person in `PEOPLE` |
+| `engine/papercut/things.py` | the office and props |
+| `engine/papercut/rig.py` | `Actor` and `Thing` to place and pose them, `FACES`, `LIGHT`, camera, render settings |
+| `engine/papercut/play.py` | runs an episode's `scene.py`: talking mouths, blinks, pop-up cards, held-pose variations |
+
+These use `paper.py` in `../style-test/origami/`. Leave that folder unchanged; it is the origami test.
+
+**A shot** is a function that builds its set once and returns `pose(t)`. `act()` sets the pose and face together. The places in
+the example (`near`, `desk`, `report`, `call`, `over`) can be copied into a new episode.
+
+## Approved with episode 4
+
+- **Expressions:** neutral, worried, forced, tired, hurt, firm, smile, blink, startled, glee, sly, plead; talking mouths 1 to 4.
+- **Light:** morning, afternoon, dusk (`LIGHT` in `rig.py`). At dusk the laptop lights her face so it stays readable.
+- **Calls** are cards that stand up from their bottom edge like a pop-up book, and fold away the same way.
+- **Her tea** is in her far hand, so the cup is seen.
+- **The phone's light** must stay soft, or her skin turns pale. In the opening it falls only on her.
+- Text on a lit phone screen is dark; on a dark screen it is white.
 
 ## Not built yet
 
-- **Shared paper materials:** save the material from `paper.py` as a .blend in `assets/papercut/materials`. It needs
-  each mesh to have the `paper` UV map that `finish()` in `paper.py` makes.
-- **char_base with a skeleton.** The origami lead has none: her code folds her afresh from numbers for every pose. Papercut
-  needs her rebuilt as rigid parts on a skeleton, with an expression set and curly hair. Check early that no gaps show
-  at the elbows, shoulders and neck when they bend.
-- Everything else in the library: rooms, props, other people.
-- **Connection to the episode tools:** captions, voices, verse, thumbnail and final render.
+- Anyone standing or walking; only sitting at the desk and head-and-shoulders are tried.
+- Any room but the office.
 
 ## LATER
 

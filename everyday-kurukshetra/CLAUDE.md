@@ -15,7 +15,7 @@ Each look has a name and its own file. I will name the style when I ask for an e
 | `webgl_og` | `styles/style_webgl_og.md` | The original 3D clay look, episodes 1-3 and Garam Garam | Yes |
 | `indian_anime` | `styles/style_anime.md` | Drawn 2D anime with Indian faces | Yes, from episode 4; see its "Not built yet" list |
 | `origami` | `styles/style_origami.md` | Folded paper in Blender, moved like stop motion | No, test only; lighter pastel colours still to explore |
-| `papercut` | `styles/style_papercut.md` | The origami look, built from reusable Blender assets | No, look is written but no assets are built yet |
+| `papercut` | `styles/style_papercut.md` | The origami look, built from reusable Blender assets | Yes, from episode 4 |
 
 - **Before writing a script or any scene code, read the file of the named style, and only that one.** Don't mix styles
   in one episode.
@@ -186,12 +186,13 @@ engine/            shared by every episode from 2 on; change it here, never copy
   sound.py         instruments, voice ducking, silences, final mix
   stage.js, people.js, props.js, page.html    draw the webgl_og style; see its file
   anime.js, anime.html     draw the indian_anime style; see its file
+  papercut/        draws the papercut style in Blender; see its file
 styles/            one file per look
 assets/<style>/    reusable assets for that look, listed in its INDEX.md
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices
-  scene.js         one function per shot, plus thumb()
+  scene.js         one function per shot, plus thumb() (papercut: scene.py)
   sound.py         score(): music and effects cues
 ```
 
@@ -202,10 +203,11 @@ E=episodes/02-dont-hit-send
 python engine/film.py voice $E                     # after any script change
 python engine/film.py stills $E                    # rule 18 times; or list seconds: stills $E 0 4.5
 python engine/film.py thumb $E                     # thumbnail.jpg, 2160x3840
+python engine/film.py previs $E                    # papercut only: small, rough, with sound; approve it before render
 python engine/film.py render $E                    # full render -> final.mp4
 ```
 
-- 1080x1920, 30 fps, H.264, about -14 LUFS.
+- 1080x1920, 30 fps (papercut 24), H.264, about -14 LUFS.
 - **New episode:** read the named style's file first. Make a folder with `script.py`, `scene.js` and `sound.py`; use the
   newest episode in that style as the example. Add a prop, set or instrument to `engine/` only when a story needs it.
 - **Line names:** every line in `script.py` has a name. Use `t["name"].a` / `.b` in Python and
@@ -245,7 +247,7 @@ python engine/film.py render $E                    # full render -> final.mp4
 | 1 | The Insult Only You Heard | webgl_og | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
 | 2 | You Won the Argument. You Lost the Day. | webgl_og | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
 | 3 | You Don't Mind, No? | webgl_og | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
-| 4 | Just 2 Minutes | indian_anime | 3.35 | 59s | 27s | | | Not published yet. Length and verse time waived. Call windows cover her report and close during the verse; ringtone becomes the music |
+| 4 | Just 2 Minutes | papercut | 3.35 | 60s | 28s | | | Not published yet. Length, verse time and rule 7 waived: she works, the phone rings, and the hook caption comes at 1.3s. Calls stand up like a pop-up book over her report and fold away during the verse; ringtone becomes the music. In `episodes/04-just-2-minutes-papercut`; the first version in indian_anime (59s) is kept as a backup in `episodes/04-just-2-minutes` |
 | later | Garam Garam | webgl_og | 3.21 | 55s | 13s | | | Finished but on hold after feedback, in `episodes/garam-garam`; gets its number when we return to it. Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
 
 ## Episode ideas

@@ -22,7 +22,7 @@ def typing(fx, a, b, gain):
 
 def score(music, fx, t, b, dur):
     # the first call: ring, pick up
-    ringtone(fx, 0, .3); add(fx, buzz(.7), 0, .12); add(fx, ping(False), b["pick1"], .1)
+    ringtone(fx, b["ring1"], .3); add(fx, buzz(.7), b["ring1"], .12); add(fx, ping(False), b["pick1"], .1)
     add(music, pad((1, 1.25, 1.5), t["life"].a - t["busy"].a + .3), t["busy"].a, .13); add(fx, thump(60, .5, .1), t["team"].a - .1, .25)
     add(fx, bell(SA * 8, .8, 5), t["life"].a, .06)
     # again and again: the tune loops under everything, faster and lower each time

@@ -12,3 +12,8 @@ episodes/*/hal[fv]*
 episodes/*/stills.jpg
 episodes/*/final.mp4
 episodes/*/preview.mp3
+episodes/*/poses/
+episodes/*/previs/
+episodes/*/previs.mp4
+episodes/*/previs_*.mp4
+*.blend1

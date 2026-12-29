@@ -11,3 +11,4 @@ __pycache__/
 episodes/*/hal[fv]*
 episodes/*/stills.jpg
 episodes/*/final.mp4
+episodes/*/preview.mp3

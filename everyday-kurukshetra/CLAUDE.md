@@ -6,6 +6,25 @@ as Krishna's literal advice on that situation.
 
 Playlist: *Everyday Kurukshetra | Bhagavad Gita in Real Life*
 
+## Styles
+
+Each look has a name and its own file. I will name the style when I ask for an episode.
+
+| Name | File | What it is | Ready for episodes |
+|---|---|---|---|
+| `webgl_og` | `styles/style_webgl_og.md` | The original 3D clay look, episodes 1-3 and Garam Garam | Yes |
+| `indian_anime` | `styles/style_anime.md` | Drawn 2D anime with Indian faces | Yes, from episode 4; see its "Not built yet" list |
+| `origami` | `styles/style_origami.md` | Folded paper in Blender, moved like stop motion | No, test only; lighter pastel colours still to explore |
+
+- **Before writing a script or any scene code, read the file of the named style, and only that one.** Don't mix styles
+  in one episode.
+- If I don't name one, use `webgl_og` and say so. If the name isn't in the table, show me the names and ask.
+- When changing an existing episode, keep the style it was made in.
+- Write the style's name at the top of the timed script (rule 17) and in the episode log.
+- This file holds what is true in every style: story, verse, text, sound, publishing. Looks, character drawing and
+  rendering code belong in the style file. If the two disagree, the numbered rules here win; tell me.
+- **New style:** add `styles/style_<name>.md` with the same sections, and a row here.
+
 ## Standing rules for every Short
 
 Check each new script and render against these. Refer to them by number.
@@ -110,8 +129,9 @@ This is one video, so treat the targets as starting points.
 
 ## Characters and look
 
-- Stylised 3D clay look, not realistic. Two young women, both with loose hair, no buns.
-- Lead: red dress, dark wavy hair. The other person: teal. Everyone else: muted colours.
+- The style file says how people are drawn. These hold in every style:
+- Two young women, both with loose hair, no buns.
+- Lead: red clothes, dark wavy hair. The other person: teal. Everyone else: muted colours.
 - Emotions show in the face: shock, hurt, anger, calm.
 - Phone: screen faces her, palms at the sides, fingers wrapped behind, thumbs on the screen.
   In close-ups the thumb presses each button as it is named.
@@ -125,8 +145,9 @@ This is one video, so treat the targets as starting points.
 - No pause inside or just before the closing line. Let the music carry through it.
 - Voices come from ElevenLabs (model `eleven_v4`): narrator **Prashant Nair** (`XWBnHn9U9jH8OYZ1nfdO`),
   the lead **Manisha** (`mMcCLwaDQUSVP7qt0uCP`). Episode 3 also uses **Alisha** (`OHY6EjdeHKeQymoihwfz`)
-  for the guest and **Sarvy** (`pjYNJJLEKsDtxxDvshjZ`) for the friend. Episode 4 also uses
-  **Dimple M** (`qKLkoitFoOXibMYCpPvL`) for the aunty and **Puneet** (`J6PG1todfcXriRLxBRCR`) for the husband. Record once per approved script, one take per voice
+  for the guest and **Sarvy** (`pjYNJJLEKsDtxxDvshjZ`) for the friend. Episode 4 uses Sarvy
+  for the colleague and **Puneet** (`J6PG1todfcXriRLxBRCR`) for the manager. Garam Garam uses **Dimple M**
+  (`qKLkoitFoOXibMYCpPvL`) for the aunty and Puneet for the husband. Record once per approved script, one take per voice
   with a pause between lines, and save as `narrator.mp3` and `her.mp3` in the episode folder (`her2.mp3` and so on for retakes).
   Recordings cost credits and rendering reuses them, so record again only when the words change or
   a line can't be heard. Ask for spoken lines, never a mutter or whisper: the music buries them.
@@ -145,11 +166,9 @@ This is one video, so treat the targets as starting points.
 engine/            shared by every episode from 2 on; change it here, never copy it
   film.py          all commands: voice, checks, text, stills, render, thumbnail
   sound.py         instruments, voice ducking, silences, final mix
-  stage.js         renderer, lights (portrait()), helpers; page.html loads it
-  people.js        the one character model: face, hair, arms, hands, two-handed phone grip; saree, kurta, watch, plaits,
-                   ponytail with flower band, moustache, child(); `swept: 1` or `-1` gives men short hair without a parting
-  props.js         phone, message bubble, stove, kitchen, bedroom, garden, dress, paper cup, dressing room, party,
-                   dining room, tawa, roti, rolling pin
+  stage.js, people.js, props.js, page.html    draw the webgl_og style; see its file
+  anime.js, anime.html     draw the indian_anime style; see its file
+styles/            one file per look
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices
@@ -168,8 +187,8 @@ python engine/film.py render $E                    # full render -> final.mp4
 ```
 
 - 1080x1920, 30 fps, H.264, about -14 LUFS.
-- **New episode:** make a folder with `script.py`, `scene.js` and `sound.py`; use the newest
-  episode as the example. Add a prop, set or instrument to `engine/` only when a story needs it.
+- **New episode:** read the named style's file first. Make a folder with `script.py`, `scene.js` and `sound.py`; use the
+  newest episode in that style as the example. Add a prop, set or instrument to `engine/` only when a story needs it.
 - **Line names:** every line in `script.py` has a name. Use `t["name"].a` / `.b` in Python and
   `L.name.a` / `.b` in JavaScript for its start and end. Put moments that both picture and sound
   need in `beats()`. A wrong or repeated name stops with an error.
@@ -181,16 +200,14 @@ python engine/film.py render $E                    # full render -> final.mp4
 - **Waived rules:** when I waive a rule the code checks, list the start of its message in `WAIVED` in
   that episode's `script.py`. It applies to that episode only.
 - **One-word verse:** put a single word in `SANSKRIT` to show it large instead of the full verse. The
-  full verse then goes in the episode's `youtube.md`. `GLOSS` puts its meaning under it.
-- **Rewind and fade:** a shot `{back: seconds}` plays the film backwards to that moment, and
-  `fade = [object, opacity]` makes one object see-through.
-- **Memory in a bubble:** a shot's `inset = {s, c, x, y, r, a}` shows a second scene in a circle.
+  full verse then goes in the episode's `youtube.md`. `ROMAN` puts the same word in English letters under it,
+  and `GLOSS` its meaning.
 - **Even voices:** `EVEN` (0 to 1) in `script.py` brings quiet and loud lines together.
 - `render` always starts from scratch, so it never reuses old pictures or timings.
 - Always look at a Sanskrit still.
 - Ask before deleting files or replacing a finished film.
-- If an episode needs a different rendering style or engine, make a new folder beside
-  `everyday-kurukshetra/` instead of changing this one.
+- Test a new rendering style or engine in a new folder beside `everyday-kurukshetra/` instead of changing this one. Its style file
+  says where its code is.
 - Episode 1 is frozen in its original form: self-contained, rendered with `build.sh`.
 
 ## Publishing
@@ -204,12 +221,13 @@ python engine/film.py render $E                    # full render -> final.mp4
 
 ## Episode log
 
-| # | Episode | Verse | Length | Verse at | Stayed | Avg viewed | Notes |
-|---|---|---|---|---|---|---|---|
-| 1 | The Insult Only You Heard | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
-| 2 | You Won the Argument. You Lost the Day. | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
-| 3 | You Don't Mind, No? | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
-| 4 | Garam Garam | 3.21 | 55s | 13s | | | Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
+| # | Episode | Style | Verse | Length | Verse at | Stayed | Avg viewed | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 1 | The Insult Only You Heard | webgl_og | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
+| 2 | You Won the Argument. You Lost the Day. | webgl_og | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
+| 3 | You Don't Mind, No? | webgl_og | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
+| 4 | Just 2 Minutes | indian_anime | 3.35 | 59s | 27s | | | Not published yet. Length and verse time waived. Call windows cover her report and close during the verse; ringtone becomes the music |
+| later | Garam Garam | webgl_og | 3.21 | 55s | 13s | | | Finished but on hold after feedback, in `episodes/garam-garam`; gets its number when we return to it. Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
 
 ## Episode ideas
 

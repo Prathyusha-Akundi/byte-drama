@@ -1,0 +1,10 @@
+impasto two stills 1.6s
+impasto clip 7.7s
+paper-popup two stills 0.8s
+paper-popup clip 6.3s
+threejs two stills 1.2s
+threejs clip 4.9s
+cel-anime-80s two stills 0.5s
+cel-anime-80s clip 3.3s
+cel-anime-80s two stills 0.5s
+cel-anime-80s clip 3.2s

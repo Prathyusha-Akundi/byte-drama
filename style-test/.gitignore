@@ -1,0 +1,9 @@
+out/*_silent.mp4
+out/*.wav
+out/board.png
+__pycache__/
+.DS_Store
+origami/out/frames/
+origami/out/previs/
+origami/out/drafts/
+origami/out/render.log

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Style test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+  // index.html?style=impasto ?style=paper-popup or ?style=cel-anime-80s
+  const {DUR} = await import('./shot.js'), style = new URLSearchParams(location.search).get('style');
+  window.render = await (await import(`./${style}/main.js`)).setup(document.getElementById('c'));
+  window.DUR = DUR; window.EV = []; window.READY = true;
+</script></body></html>

@@ -1,0 +1,310 @@
+{
+ "lines": {
+  "stuck": {
+   "a": 0.15,
+   "b": 1.95
+  },
+  "please": {
+   "a": 2.1,
+   "b": 3.98
+  },
+  "ask": {
+   "a": 4.13,
+   "b": 5.609999999999999
+  },
+  "busy": {
+   "a": 5.909999999999999,
+   "b": 7.51
+  },
+  "team": {
+   "a": 7.71,
+   "b": 8.97
+  },
+  "course": {
+   "a": 9.32,
+   "b": 10.200000000000001
+  },
+  "life": {
+   "a": 10.65,
+   "b": 12.31
+  },
+  "noon": {
+   "a": 12.51,
+   "b": 12.51
+  },
+  "more": {
+   "a": 13.959999999999999,
+   "b": 14.84
+  },
+  "late": {
+   "a": 15.24,
+   "b": 15.24
+  },
+  "last": {
+   "a": 16.740000000000002,
+   "b": 18.360000000000003
+  },
+  "update": {
+   "a": 18.960000000000004,
+   "b": 20.940000000000005
+  },
+  "fixed": {
+   "a": 21.140000000000004,
+   "b": 22.230000000000004
+  },
+  "report": {
+   "a": 22.730000000000004,
+   "b": 24.130000000000003
+  },
+  "fall": {
+   "a": 24.430000000000003,
+   "b": 24.430000000000003
+  },
+  "still": {
+   "a": 25.330000000000002,
+   "b": 26.310000000000002
+  },
+  "gita": {
+   "a": 26.810000000000002,
+   "b": 27.970000000000002
+  },
+  "duty": {
+   "a": 28.12,
+   "b": 30.85
+  },
+  "better": {
+   "a": 31.150000000000002,
+   "b": 33.870000000000005
+  },
+  "hot": {
+   "a": 34.42,
+   "b": 34.42
+  },
+  "help": {
+   "a": 35.72,
+   "b": 36.58
+  },
+  "drop": {
+   "a": 36.93,
+   "b": 38.31
+  },
+  "middle": {
+   "a": 38.81,
+   "b": 40.260000000000005
+  },
+  "send": {
+   "a": 40.510000000000005,
+   "b": 41.650000000000006
+  },
+  "four": {
+   "a": 41.900000000000006,
+   "b": 42.910000000000004
+  },
+  "hush": {
+   "a": 43.010000000000005,
+   "b": 43.010000000000005
+  },
+  "oh": {
+   "a": 44.010000000000005,
+   "b": 45.549979166666674
+  },
+  "work": {
+   "a": 45.99997916666668,
+   "b": 45.99997916666668
+  },
+  "sip": {
+   "a": 47.24997916666668,
+   "b": 47.24997916666668
+  },
+  "done": {
+   "a": 48.94997916666668,
+   "b": 48.94997916666668
+  },
+  "breathe": {
+   "a": 51.09997916666668,
+   "b": 51.09997916666668
+  },
+  "clock": {
+   "a": 52.49997916666668,
+   "b": 52.49997916666668
+  },
+  "now": {
+   "a": 53.799979166666674,
+   "b": 55.01997916666667
+  },
+  "yes": {
+   "a": 55.41997916666667,
+   "b": 55.98997916666667
+  },
+  "good": {
+   "a": 56.189979166666674,
+   "b": 56.91997916666667
+  }
+ },
+ "shots": [
+  {
+   "name": "hook",
+   "a": 0,
+   "b": 2.0625
+  },
+  {
+   "name": "plea",
+   "a": 2.0625,
+   "b": 4.0925
+  },
+  {
+   "name": "ask",
+   "a": 4.0925,
+   "b": 5.834999999999999
+  },
+  {
+   "name": "doubt",
+   "a": 5.834999999999999,
+   "b": 9.2325
+  },
+  {
+   "name": "yes",
+   "a": 9.2325,
+   "b": 10.537500000000001
+  },
+  {
+   "name": "life",
+   "a": 10.537500000000001,
+   "b": 12.46
+  },
+  {
+   "name": "noon",
+   "a": 12.46,
+   "b": 13.959999999999999
+  },
+  {
+   "name": "more",
+   "a": 13.959999999999999,
+   "b": 15.14
+  },
+  {
+   "name": "late",
+   "a": 15.14,
+   "b": 16.740000000000002
+  },
+  {
+   "name": "last",
+   "a": 16.740000000000002,
+   "b": 18.810000000000002
+  },
+  {
+   "name": "update",
+   "a": 18.810000000000002,
+   "b": 21.090000000000003
+  },
+  {
+   "name": "meet",
+   "a": 21.090000000000003,
+   "b": 22.605000000000004
+  },
+  {
+   "name": "boss",
+   "a": 22.605000000000004,
+   "b": 24.355000000000004
+  },
+  {
+   "name": "fall",
+   "a": 24.355000000000004,
+   "b": 26.685000000000002
+  },
+  {
+   "name": "verse",
+   "a": 26.685000000000002,
+   "b": 34.282500000000006
+  },
+  {
+   "name": "hot",
+   "a": 34.282500000000006,
+   "b": 35.72
+  },
+  {
+   "name": "reach",
+   "a": 35.72,
+   "b": 36.8425
+  },
+  {
+   "name": "choose",
+   "a": 36.8425,
+   "b": 38.685
+  },
+  {
+   "name": "answer",
+   "a": 38.685,
+   "b": 42.98500000000001
+  },
+  {
+   "name": "hush",
+   "a": 42.98500000000001,
+   "b": 45.88747916666667
+  },
+  {
+   "name": "work",
+   "a": 45.88747916666667,
+   "b": 47.24997916666668
+  },
+  {
+   "name": "sip",
+   "a": 47.24997916666668,
+   "b": 48.94997916666668
+  },
+  {
+   "name": "done",
+   "a": 48.94997916666668,
+   "b": 51.09997916666668
+  },
+  {
+   "name": "breathe",
+   "a": 51.09997916666668,
+   "b": 52.49997916666668
+  },
+  {
+   "name": "clock",
+   "a": 52.49997916666668,
+   "b": 53.799979166666674
+  },
+  {
+   "name": "now",
+   "a": 53.799979166666674,
+   "b": 55.31997916666667
+  },
+  {
+   "name": "good",
+   "a": 55.31997916666667,
+   "b": 59.21995833333334
+  }
+ ],
+ "beats": {
+  "ring1": 0,
+  "pick1": 2.0,
+  "ring2": 13.31,
+  "ring3": 15.94,
+  "shut1": 28.37,
+  "shut2": 29.950000000000003,
+  "shut3": 31.650000000000002,
+  "clear": 33.67,
+  "ring4": 35.22,
+  "pick4": 38.510000000000005,
+  "full": 50.44997916666668,
+  "close": 50.89997916666668,
+  "ring5": 53.19997916666668
+ },
+ "silences": [
+  [
+   42.96,
+   43.99
+  ]
+ ],
+ "thoughts": {
+  "busy": 1,
+  "team": 1,
+  "help": 0.6,
+  "drop": 0.5
+ },
+ "dur": 59.21995833333334,
+ "source": "# Episode 4: Just 2 Minutes. Bhagavad Gita 3.35. Style: indian_anime.\nSTYLE = \"indian_anime\"\nREF = \"3.35\"\nSANSKRIT = [\"\u0938\u094d\u0935\u0927\u0930\u094d\u092e\u0903\"]  # one word on screen; the full verse is in youtube.md\nROMAN = \"Svadharmah\"  # the same word in English letters\nGLOSS = \"your own duty\"\nTHUMB = [(\"SHE'S BUSY.\", 3130, 453, \"#ffd628\")]  # words, top, size, colour\nTHOUGHTS = dict(busy=1, team=1, help=.6, drop=.5)  # inside her head: echo strength. Her firm thoughts need less\nEVEN = .7\nWAIVED = (\"rule 1:\", \"rule 4: the verse starts\")  # approved: 59 seconds, verse at 27 seconds\n\n# shot, name, spoken words, clip (file, from, to), pause after, caption (* marks the highlight; a list shows in turn)\n# No clip = an acted moment that lasts for the pause.\nLINES = [\n    (\"hook\", \"stuck\", \"I'm stuck on this task!\", (\"friend3\", .06, 1.86), .15, \"I'm *stuck* on this task!\"),\n    (\"plea\", \"please\", \"Can you please help me fix it?\", (\"friend3\", 2.02, 3.9), .15, \"Can you please\\nhelp me *fix it?*\"),\n    (\"ask\", \"ask\", \"Just 2 minutes?\", (\"friend3\", 4.44, 5.92), .3, \"Just *2 minutes?*\"),\n    (\"doubt\", \"busy\", \"If I say I'm busy...\", (\"her\", .1, 1.7), .2, \"If I say I'm *busy...*\"),\n    (\"doubt\", \"team\", \"I'm not a team player.\", (\"her\", 2.14, 3.4), .35, \"I'm not a\\n*team player.*\"),\n    (\"yes\", \"course\", \"Of course!\", (\"her\", 4.39, 5.27), .45, \"*Of course!*\"),\n    (\"life\", \"life\", \"You're a lifesaver!\", (\"friend\", 4.04, 5.7), .2, \"You're a *lifesaver!*\"),\n    (\"noon\", \"noon\", \"\", None, 1.45, []),\n    (\"more\", \"more\", \"One more thing?\", (\"friend\", 6.52, 7.4), .4, \"One *more* thing?\"),\n    (\"late\", \"late\", \"\", None, 1.5, []),\n    (\"last\", \"last\", \"Last one, promise!\", (\"friend\", 8.4, 10.02), .6, \"*Last one,* promise!\"),\n    (\"update\", \"update\", \"So, updates from both of you?\", (\"manager2\", .14, 2.12), .2, \"So, updates\\nfrom *both* of you?\"),\n    (\"meet\", \"fixed\", \"I fixed it!\", (\"friend\", 10.96, 12.05), .5, \"*I* fixed it!\"),\n    (\"boss\", \"report\", \"And your report?\", (\"manager\", .1, 1.5), .3, \"And *your* report?\"),\n    (\"fall\", \"fall\", \"\", None, .9, []),\n    (\"fall\", \"still\", \"...Still working on it.\", (\"her2\", 3.88, 4.86), .5, \"...Still working on it.\"),\n    (\"verse\", \"gita\", \"The Gita says:\", (\"narrator\", .06, 1.22), .15, \"The Gita says\"),\n    (\"verse\", \"duty\", \"your own duty, done imperfectly,\", (\"narrator\", 1.84, 4.57), .3, [\"*your own* duty,\", \"done imperfectly,\"]),\n    (\"verse\", \"better\", \"is better than another's, done perfectly.\", (\"narrator\", 5.0, 7.72), .55, [\"is better than\\nanother's,\", \"done perfectly.\"]),\n    (\"hot\", \"hot\", \"\", None, 1.3, []),\n    (\"reach\", \"help\", \"I can help...\", (\"her\", 8.6, 9.46), .35, \"I can *help...*\"),\n    (\"choose\", \"drop\", \"without dropping everything.\", (\"her\", 9.67, 11.05), .5, \"without dropping\\n*everything.*\"),\n    (\"answer\", \"middle\", \"I'm in the middle of something.\", (\"her\", 12.09, 13.54), .25, \"I'm in the *middle*\\nof something.\"),\n    (\"answer\", \"send\", \"Send me what you've tried.\", (\"her\", 13.99, 15.13), .25, \"Send me what\\n*you've* tried.\"),\n    (\"answer\", \"four\", \"I'll call you at 4.\", (\"her\", 15.53, 16.54), .1, \"I'll call you *at 4.*\"),\n    (\"hush\", \"hush\", \"\", None, 1.0, []),\n    (\"hush\", \"oh\", \"Oh... okay.\", (\"friend2\", .78, 2.32), .45, \"Oh... okay.\"),\n    (\"work\", \"work\", \"\", None, 1.25, []),\n    (\"sip\", \"sip\", \"\", None, 1.7, []),\n    (\"done\", \"done\", \"\", None, 2.15, []),\n    (\"breathe\", \"breathe\", \"\", None, 1.4, []),\n    (\"clock\", \"clock\", \"\", None, 1.3, []),\n    (\"now\", \"now\", \"Is now a good time?\", (\"friend\", 15.28, 16.5), .4, \"Is *now* a good time?\"),\n    (\"good\", \"yes\", \"Yes.\", (\"her\", 17.36, 17.93), .2, \"Yes.\"),\n    (\"good\", \"good\", \"Now is good.\", (\"her\", 18.12, 18.85), 2.3, \"*Now* is good.\"),\n]\n\n\ndef beats(t):\n    \"\"\"Moments that both the picture and the sound need.\"\"\"\n    return dict(\n        ring1=0, pick1=t[\"please\"].a - .1,\n        ring2=t[\"noon\"].a + .8, ring3=t[\"late\"].a + .7,\n        shut1=t[\"duty\"].a + .25, shut2=t[\"duty\"].b - .9, shut3=t[\"better\"].a + .5,   # the call windows close, one by one\n        clear=t[\"better\"].b - .2,                                                    # only her report is left\n        ring4=t[\"hot\"].a + .8, pick4=t[\"drop\"].b + .2,\n        full=t[\"done\"].a + 1.5, close=t[\"done\"].a + 1.95,                            # 100%, then she closes the report\n        ring5=t[\"clock\"].a + .7,\n    )\n\n\ndef silences(t, b):\n    return [(t[\"four\"].b + .05, t[\"oh\"].a - .02)]\n"
+}

@@ -139,7 +139,9 @@ def overlays(script, d):
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
     if len(script["SANSKRIT"]) == 1:  # only the key word, large
         show(verse[0].a + .2, verse[-1].b + .1, script["SANSKRIT"], "tiro.ttf", 150, 430, 0, colours=(GOLD, ORANGE), lang="sa")
-        if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", 64, 530, 0)
+        roman = script.get("ROMAN")  # the same word in English letters
+        if roman: show(verse[0].a + .2, verse[-1].b + .1, [roman], "cg700.ttf", 76, 524, 0, colours=(GOLD, ORANGE))
+        if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", 54 if roman else 64, 592 if roman else 530, 0)
     else:
         a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
         show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
@@ -154,16 +156,20 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
+def is_anime(ep): return runpy.run_path(ep / "script.py").get("STYLE") == "indian_anime"
+
+
 def open_page(p, ep):
     """Loads the episode in Chromium. Returns js(call); any JavaScript error stops the run."""
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+    root, page_file = (ROOT.parent, "anime.html") if is_anime(ep) else (ROOT, "page.html")  # indian_anime draws with ../style-test
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=root))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     gl = ["--use-angle=metal"] if sys.platform == "darwin" else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
     page = p.chromium.launch(args=[*gl, "--ignore-gpu-blocklist"]).new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "favicon" not in m.location.get("url", "") else None)
-    page.goto(f"http://127.0.0.1:{srv.server_port}/engine/page.html?ep=/{ep.relative_to(ROOT)}")
+    page.goto(f"http://127.0.0.1:{srv.server_port}/{(ROOT / "engine" / page_file).relative_to(root)}?ep=/{ep.relative_to(root)}")
     try: page.wait_for_function("window.ready", timeout=30000)
     except Exception as e: sys.exit("\n".join(errors) or str(e))
     def js(call):
@@ -175,6 +181,7 @@ def open_page(p, ep):
 
 def grab(js, call):
     im = cv2.imdecode(np.frombuffer(base64.b64decode(js(call).split(",")[1]), "u1"), 1)[..., ::-1]
+    if js("!!window.ownGlow"): return im.copy()  # indian_anime adds its own glow
     small = cv2.subtract(cv2.resize(im, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (150, 150, 150, 0))
     bloom = cv2.add(cv2.GaussianBlur(small, (0, 0), 4), cv2.GaussianBlur(small, (0, 0), 14))
     return cv2.add(im, cv2.resize(cv2.convertScaleAbs(bloom, alpha=.32), im.shape[1::-1]))

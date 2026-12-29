@@ -1,0 +1,4 @@
+RENDERED neutral 11.2s
+RENDERED smile 10.8s
+RENDERED folded 11.4s
+RENDERED sad 11.6s

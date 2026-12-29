@@ -5,7 +5,7 @@ listed in `assets/papercut/INDEX.md`. This file repeats what it needs from `styl
 
 Paths here start from the project folder, `everyday-kurukshetra/`.
 
-The rules in `CLAUDE.md` still apply. This file only covers the look and how it is made.
+The rules in `shorts_rules.md` and `CLAUDE.md` still apply, and for Shorts `shorts_rules.md` wins. This file only covers the look and how it is made.
 
 ## Look
 
@@ -13,7 +13,8 @@ The rules in `CLAUDE.md` still apply. This file only covers the look and how it 
 - **Real paper:** visible fibres, slight thickness, folds rubbed paler as if handled, a barely uneven surface.
 - **Large soft window light** from the left, real shadows, and enough cool fill that **both eyes are clearly readable**.
   Shallow focus on the lead's near eye.
-- **Colour:** muted pastels for the wall, desk and props. The lead's top stays a strong blue.
+- **Colour:** muted pastels for the wall, desk and props. The lead's top stays a strong blue. If results call for stronger
+  colours (`shorts_rules.md` section 9), show me stills first.
 - **Background:** simple folded-paper shapes, well out of focus. Few props.
 - **Movement:** 12 poses a second, each held for two frames of a 24 fps video. No motion blur.
 - **When a pose holds,** loop 3 tiny variations of it. Don't make a new one for every pose.
@@ -87,15 +88,19 @@ in `../style-test/papercut/`, palette `sage`, fill `.6`.
 
 ## How to work
 
-1. **Asset list:** REUSE, VARIANT or NEW, as in `CLAUDE.md`. Wait for my approval.
+1. **Plan** (`shorts_rules.md` step 1), with the asset list: REUSE, VARIANT or NEW, as in `CLAUDE.md`. Wait for my approval.
 2. **Stills:** the key expressions, one picture each. Wait for my approval.
-3. **Previs:** the whole shot, small and rough, with sound. I review the motion here.
-4. **Full render** only after I approve the motion.
+3. **Frame 1** at phone size, 360 x 640. Wait for my approval.
+4. **Previs:** this is the rough cut. The whole film, small, with captions and sound, plus the filled-in check table. I review
+   the motion here.
+5. **Full render** only after I approve the previs and every failure is fixed or waived.
 
 ## Making an episode
 
-`episodes/04-just-2-minutes-papercut/` is the example. Like any episode it has `script.py` (with `STYLE = "papercut"`) and
-`sound.py`; its shots are in `scene.py`, which Blender runs. Needs Blender 5.3 in `/Applications` and an Apple GPU.
+`episodes/04-just-2-minutes-papercut/` is the example for the code only. Don't copy its
+opening (she works quietly) or its length (60s); `shorts_rules.md` forbids both. Like any episode it has `script.py` (with `STYLE = "papercut"`) and
+`sound.py`; its shots are in `scene.py`, which Blender runs. New Shorts need one
+file per scene, which isn't built yet. Needs Blender 5.3 in `/Applications` and an Apple GPU.
 
 ```bash
 python engine/film.py stills $E 0 4.5              # 48 samples, half size: about 1 second a picture

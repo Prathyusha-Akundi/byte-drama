@@ -1,6 +1,6 @@
 """Makes one episode. Run from the project folder with .venv active:
   python engine/film.py voice  episodes/NN-name            cuts the recorded voices to the timeline, with rule checks
-  python engine/film.py stills episodes/NN-name [seconds]  stills.jpg (default 0, 1, 2, then every 3s)
+  python engine/film.py stills episodes/NN-name [seconds]  stills.jpg (default 0, .5, 1, 2, then every 2s)
   python engine/film.py render episodes/NN-name            final.mp4, always from scratch
   python engine/film.py thumb  episodes/NN-name            thumbnail.jpg
   python engine/film.py previs episodes/NN-name            previs.mp4: small and rough, with sound (papercut only)
@@ -21,20 +21,31 @@ LEAD = .15       # silence before the first word
 SHOT_END = .75   # a shot ends this far into the pause after its last line
 
 
+# made before shorts_rules.md, so its checks skip them
+FINISHED = {"02-dont-hit-send", "03-you-dont-mind", "04-just-2-minutes", "04-just-2-minutes-papercut", "garam-garam"}
+
+
 def caption_parts(caption):
     return caption if isinstance(caption, list) else [caption]
 
 
 def check(script, t, dur):
-    """Rules 1, 4 and 13. Returns a list of problems, without the ones the script has WAIVED."""
-    bad = []
-    if dur > 45: bad.append(f"rule 1: {dur:.1f}s is over 45s")
+    """Numbers are sections of shorts_rules.md. Returns a list of problems, without the ones the script has WAIVED."""
+    bad, lines = [], script["LINES"]
+    if dur > 58: bad.append(f"shorts 2.1: {dur:.1f}s is over 58s")
+    elif not 40 <= dur <= 50: print(f"note: {dur:.1f}s is outside the 40-50s target")
+    if not any(caption_parts(lines[0][5])): bad.append("shorts 1.3: no caption in frame 1")
+    first = next(l for l in lines if l[3])
+    if t[first[1]].a > .3: bad.append("shorts 1.3: the voice starts after 0.3s")
+    if len(first[2].split()) > 8: bad.append("shorts 1.4: the first line is over 8 words")
+    if len(script["SANSKRIT"]) != 1 or len(script["SANSKRIT"][0].split()) != 1: bad.append("shorts 4.1: show one Sanskrit word")
+    verse = [t[l[1]] for l in lines if l[0] == "verse"]
+    if verse and verse[-1].b - verse[0].a > 5: bad.append(f"shorts 4.2: the verse stays {verse[-1].b - verse[0].a:.1f}s, over 5s")
     key = [l[1] for l in script["LINES"] if l[0] == "verse" and any("*" in p for p in caption_parts(l[5]))]
     if not key: bad.append("rule 4: no highlighted phrase in the verse")
-    elif t[key[0]].a > 15: bad.append("rule 4: the verse starts after 15s")
     for _, name, _, _, _, caption in script["LINES"]:
         for part in caption_parts(caption):
-            if part.count("\n") > 1 or len(part.split()) > 8: bad.append(f"rule 13: caption too long in '{name}'")
+            if part.count("\n") > 1 or len(part.split()) > 5: bad.append(f"shorts 5.2: caption too long in '{name}'")
     return [b for b in bad if not b.startswith(script.get("WAIVED", ()))]
 
 
@@ -79,7 +90,7 @@ def voice(ep):
     print("words", sum(len(l[2].split()) for l in lines), " seconds", round(now, 1))
     print("shots", [(s["name"], round(s["a"], 1)) for s in shots])
     print("silences", [(round(a, 2), round(b, 2)) for a, b in data["silences"]])
-    bad = check(script, t, now)
+    bad = [] if ep.name in FINISHED else check(script, t, now)
     if bad: sys.exit("\n".join(bad))
 
 
@@ -143,6 +154,7 @@ def overlays(script, d):
         roman = script.get("ROMAN")  # the same word in English letters
         if roman: show(verse[0].a + .2, verse[-1].b + .1, [roman], "cg700.ttf", 76, 524, 0, colours=(GOLD, ORANGE))
         if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", 54 if roman else 64, 592 if roman else 530, 0)
+        if not script["finished"]: show(verse[0].a + .5, verse[-1].b + .1, [f"Bhagavad Gita {script['REF']}"], "cg600.ttf", 40, 656 if roman else 594, 0)
     else:
         a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
         show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
@@ -237,7 +249,7 @@ def load(ep):
     assert features.check("raqm"), "Sanskrit letters would join wrongly: activate .venv, or rerun setup.sh"
     d = json.loads((ep / "t.json").read_text())
     assert d["source"] == (ep / "script.py").read_text(), "script.py changed: run voice again first"
-    return runpy.run_path(ep / "script.py"), d
+    return {**runpy.run_path(ep / "script.py"), "finished": ep.name in FINISHED}, d
 
 
 @contextlib.contextmanager
@@ -249,7 +261,7 @@ def picture(ep, script, d, folder="poses"):
 
 def stills(ep, *seconds):
     script, d = load(ep)
-    times = [float(s) for s in seconds] or [0, 1, *range(2, int(d["dur"]), 3)]
+    times = [float(s) for s in seconds] or [0, .5, 1, *range(2, int(d["dur"]), 2)]
     if style(ep) == "papercut": poses(ep, ep / "poses", .5, 48, {int(t * FPS) // 2 for t in times})
     with picture(ep, script, d) as frame:
         shots = [cv2.resize(frame(int(t * FPS)), (432, 768), interpolation=cv2.INTER_AREA) for t in times]

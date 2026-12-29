@@ -6,6 +6,11 @@ as Krishna's literal advice on that situation.
 
 Playlist: *Everyday Kurukshetra | Bhagavad Gita in Real Life*
 
+Before any script, shot plan or render for a Short, read shorts_rules.md.
+
+For Shorts, `shorts_rules.md` wins over this file and the style files. The clashes found on 29 December 2026 are settled
+below. If you find a new one, stop and show me both rules.
+
 ## Styles
 
 Each look has a name and its own file. I will name the style when I ask for an episode.
@@ -23,7 +28,7 @@ Each look has a name and its own file. I will name the style when I ask for an e
 - When changing an existing episode, keep the style it was made in.
 - Write the style's name at the top of the timed script (rule 17) and in the episode log.
 - This file holds what is true in every style: story, verse, text, sound, publishing. Looks, character drawing and
-  rendering code belong in the style file. If the two disagree, the numbered rules here win; tell me.
+  rendering code belong in the style file. If the two disagree, stop and show me both rules.
 - **New style:** add `styles/style_<name>.md` with the same sections, and a row here.
 
 ## ASSETS
@@ -59,16 +64,17 @@ This is one video, so treat the targets as starting points.
 - Average percentage viewed: 70%+
 
 ### Story
-1. Length 45s at most. Guideline: up to about 95 spoken words, verse included. Use the room
+1. Length 40-50s, never over 58s. Guideline: up to about 95 spoken words, verse included. Use the room
    for lines that hit, not for more explaining.
-2. One situation, one verse, exactly one action. Save other lessons for another episode.
-3. Structure:
-   - 0-2s: the conflict, already happening
-   - 2-12s: it gets worse
-   - 12-20s: the verse and its plain meaning
-   - 20s to near the end: the same moment, handled differently
-   - end: one short closing line
-4. Verse starts by 15s. Highlight one key phrase.
+2. One situation, one verse, one turn: a physical action or one short sentence. Save other lessons for another episode.
+3. Every story needs these parts, but don't tell them in the same shape each time. Say in the plan what differs from the
+   last two episodes.
+   - the conflict, already happening in frame 1
+   - it gets worse, and we see what it costs
+   - the verse
+   - the turn
+   - the end: a look, an action or a repeated line whose meaning has changed. Don't state the moral.
+4. The verse comes after the cost lands and stays 5s or less. Highlight one key phrase.
 5. Act it out. The story should be clear on mute with captions hidden. Only the verse's own
    words are exempt.
 6. Don't replay a setup shot. On return, cut straight to what changes.
@@ -76,7 +82,8 @@ This is one video, so treat the targets as starting points.
 ### First 2 seconds
 7. Frame 1 shows a large, well-lit face with strong emotion, plus the hook caption.
    No fade-in, empty screen or object-only shot. The caption is fully visible on frame 1.
-8. The hook names a feeling or situation the viewer knows.
+8. The hook names a feeling or situation the viewer knows. Someone is already asking her for something or doing something
+   to her, and the voice starts within 0.3s.
 
 ### Picture
 9. Faces must read on a phone at low brightness. Use a key light plus a rim light behind
@@ -87,8 +94,8 @@ This is one video, so treat the targets as starting points.
     skin tone. No stump arms or spiky hair.
 
 ### Text
-13. Max 2 lines and about 7 words per caption. One exception: the Sanskrit block (verse number
-    plus 4 short lines). While it is up, only its English meaning may show with it.
+13. Captions are 1-5 words at a time, on 2 lines at most. The verse is one Sanskrit word, its meaning and a small verse
+    number, never the full verse. While it is up, only its English meaning may show with it.
 14. Captions never overlap other text, chat bubbles, buttons or counters.
 15. All text, end credit included, stays inside **x 48-888, y 288-1248** at 1080x1920. This is
     Google's vertical safe area (services.google.com/fh/files/misc/universalsafezones-youtube.pdf).
@@ -96,32 +103,32 @@ This is one video, so treat the targets as starting points.
 16. One on-screen device per episode at most (e.g. a counter).
 
 ### Before the final render
-17. Show me the timed script first and wait for approval.
-18. Then show stills at 0s, 1s, 2s and every 3s, list any rule that fails, and wait again. No
-    final render with a failing rule unless I waive it.
+17. Show me the plan first (first line, timed shot table, most important second) and wait for approval.
+18. Then follow `shorts_rules.md` section 7: frame 1 at phone size, a rough cut, and the filled-in check table with stills at
+    0, 0.5, 1 and 2s, then every 2s. Wait for approval of frame 1 and of the rough cut. Fix every failure before the final
+    render, unless I waive that one explicitly.
 19. Vary setting, hook and visual idea each episode so the series doesn't look templated.
 
 ### After publishing
-20. Log length, verse time, stayed-to-watch % and average % viewed (table below), always
-    7 days after publishing. Change these rules only when 3+ videos agree.
+20. Log the results in `results.md`, always 7 days after publishing. `shorts_rules.md` section 9 says when to change the
+    opening or the style.
 
 ## What worked in episode 2 (approved by me; reuse the craft, not the same scene)
 
-- **Open inside her head.** The first line is the lead's own thought, in her voice, and it is what
-  the viewer would think too: "This is the perfect reply." Then the short-lived win: "I win!"
-- **Two voices, two jobs.** She thinks and speaks. The narrator arrives only to name the cost, and
+- **Get inside her head early,** but not before someone asks her or does something to her (rule 8). Her thought is what the
+  viewer would think too: "This is the perfect reply." Then the short-lived win: "I win!"
+- **Two voices, two jobs.** She thinks and speaks. The narrator arrives only once we have seen the cost, and
   his first line answers hers: "I win!" becomes "You lost the whole day."
-- **Say what was lost, never what was gained**, in a number people feel: "Eighty-six thousand
-  seconds... gone."
+- **Show what was lost, never what was gained**: an object, a moment or a person. A number people feel can add to it:
+  "Eighty-six thousand seconds... gone."
 - **Complete, emotional sentences** when she replays it: "Why didn't I say that?", not fragments.
 - **Time must be visible.** When hours pass, the light, window and room change smoothly with them.
 - **Put her where people really do it.** Replaying an argument happens in bed, not in the kitchen.
 - **Only people the viewer needs.** Cutting to an unexplained second person confused the story.
 - **One object carries the feeling** (the milk rises as the anger does), and the ending makes the
   viewer smile by turning a serious line into an ordinary one.
-- **Allowed when the story needs it:** the second chance starting by about 25s, one second of the
-  opening shot again so viewers recognise the moment, one silence of up to 2.5s at the decision,
-  and a 1s pause before the last word lands. Mention them with the stills.
+- **Allowed when the story needs it:** one second of the opening shot again so viewers recognise the moment. Mention it
+  with the stills.
 - **No cliche "Indian" background music** (sitar, tanpura, flute). The music should come from the story.
 
 ## Tone and message
@@ -138,8 +145,8 @@ This is one video, so treat the targets as starting points.
 
 ## The verse
 
-- Before scripting, check the Sanskrit and meaning against at least two published sources, and
-  tell me which. Never quote a verse from memory.
+- I choose the verse; if I haven't given you one, ask. Before scripting, still check its Sanskrit and meaning against at least
+  two published sources, and tell me which. Never quote a verse from memory.
 - Translate plainly. The spoken meaning uses only what the verse says; anything the published
   translations don't say is interpretation and belongs outside the verse lines. Tell me which
   is which.
@@ -158,8 +165,8 @@ This is one video, so treat the targets as starting points.
 
 ## Sound
 
-- Cut all sound at the moments that matter, such as when she stops or decides. Plan each
-  silence in the timed script. Aim for about 0.8s or less each.
+- One silence of 1-2s, at the most important moment, such as when she stops or decides. The music drops out, and she keeps
+  a small movement, such as a blink or a breath. Plan it in the timed script.
 - No pause inside or just before the closing line. Let the music carry through it.
 - Voices come from ElevenLabs (model `eleven_v4`): narrator **Prashant Nair** (`XWBnHn9U9jH8OYZ1nfdO`),
   the lead **Manisha** (`mMcCLwaDQUSVP7qt0uCP`). Episode 3 also uses **Alisha** (`OHY6EjdeHKeQymoihwfz`)
@@ -170,7 +177,7 @@ This is one video, so treat the targets as starting points.
   Recordings cost credits and rendering reuses them, so record again only when the words change or
   a line can't be heard. Ask for spoken lines, never a mutter or whisper: the music buries them.
 - The lead's own thoughts and words are always in her voice. The narrator speaks to the viewer: the
-  cost, the verse and the turn.
+  verse and the turn, and the cost only after we have seen it.
 - Her thoughts get a soft echo and her spoken lines get none, so viewers can tell them apart: name the thoughts and
   their echo strength in `THOUGHTS`. Firm lines need about half, or they sound like two voices.
 - When she speaks to someone, she calls them first ("Dear!") and we see them react.
@@ -188,11 +195,13 @@ engine/            shared by every episode from 2 on; change it here, never copy
   anime.js, anime.html     draw the indian_anime style; see its file
   papercut/        draws the papercut style in Blender; see its file
 styles/            one file per look
+shorts_rules.md    what keeps people watching; read it before any Short
+results.md         how each episode did after publishing
 assets/<style>/    reusable assets for that look, listed in its INDEX.md
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices
-  scene.js         one function per shot, plus thumb() (papercut: scene.py)
+  scene.js         one function per shot, plus thumb() (papercut: scene.py). New Shorts: one file per scene; see "Not built yet"
   sound.py         score(): music and effects cues
 ```
 
@@ -203,7 +212,7 @@ E=episodes/02-dont-hit-send
 python engine/film.py voice $E                     # after any script change
 python engine/film.py stills $E                    # rule 18 times; or list seconds: stills $E 0 4.5
 python engine/film.py thumb $E                     # thumbnail.jpg, 2160x3840
-python engine/film.py previs $E                    # papercut only: small, rough, with sound; approve it before render
+python engine/film.py previs $E                    # rough cut, papercut only: small, with sound; approve it before render
 python engine/film.py render $E                    # full render -> final.mp4
 ```
 
@@ -215,13 +224,17 @@ python engine/film.py render $E                    # full render -> final.mp4
   need in `beats()`. A wrong or repeated name stops with an error.
 - **Voice clips:** each line names its recording and the seconds to cut out of it. A line with no
   clip is an acted moment without speech; it lasts as long as its pause.
-- **Checked by code:** spoken lines too quiet to hear, rule 1 (length), 4 (verse time, highlight), 13 (caption size), 15 (safe
-  area) and 14 for text over text. Check the rest on the stills, including text over bubbles,
+- **Checked by code:** spoken lines too quiet to hear, 15 (safe area), 14 for text over text, and these from
+  `shorts_rules.md`: length, first line and when the voice starts, one-word verse and its 5s, caption size. Check the rest on the stills, including text over bubbles,
   hands and phone buttons, which the code cannot see.
+- **Finished episodes** (`FINISHED` in `film.py`) were made under older rules, so the new checks skip them. If we rework one, take
+  it off that list.
+- **Not built yet** (`shorts_rules.md` sections 7 and 8): a rough cut outside papercut, one file per scene, a version without
+  captions, and separate voice, music and effects tracks. Build them with the next Short.
 - **Waived rules:** when I waive a rule the code checks, list the start of its message in `WAIVED` in
   that episode's `script.py`. It applies to that episode only.
-- **One-word verse:** put a single word in `SANSKRIT` to show it large instead of the full verse. The
-  full verse then goes in the episode's `youtube.md`. `ROMAN` puts the same word in English letters under it,
+- **One-word verse:** put a single word in `SANSKRIT` to show it large, with a small verse number under it. The
+  full verse goes in the episode's `youtube.md`. `ROMAN` puts the same word in English letters under it,
   and `GLOSS` its meaning.
 - **Even voices:** `EVEN` (0 to 1) in `script.py` brings quiet and loud lines together.
 - `render` always starts from scratch, so it never reuses old pictures or timings.
@@ -233,8 +246,7 @@ python engine/film.py render $E                    # full render -> final.mp4
 
 ## Publishing
 
-- Title: hook + common search phrase, e.g. "You Won the Argument. You Lost the Day. | How to
-  Control Anger".
+- Title: give me 3 options that name the situation in plain words people would say or search for.
 - Thumbnail: one big emotional face and 2-4 huge words that add to the title, not repeat it.
   Must read at 100px wide.
 - Description: tease, don't reveal the turn or the last line. Name the verse at the end, with
@@ -242,13 +254,15 @@ python engine/film.py render $E                    # full render -> final.mp4
 
 ## Episode log
 
-| # | Episode | Style | Verse | Length | Verse at | Stayed | Avg viewed | Notes |
-|---|---|---|---|---|---|---|---|---|
-| 1 | The Insult Only You Heard | webgl_og | 12.15 | 67s | ~33s | 59.6% | ~24% (16s of 67s) | First-day numbers, 1.3K views |
-| 2 | You Won the Argument. You Lost the Day. | webgl_og | 5.23 | 43s | 15s | | | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
-| 3 | You Don't Mind, No? | webgl_og | 17.21 | 54s | 21s | | | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
-| 4 | Just 2 Minutes | papercut | 3.35 | 60s | 28s | | | Not published yet. Length, verse time and rule 7 waived: she works, the phone rings, and the hook caption comes at 1.3s. Calls stand up like a pop-up book over her report and fold away during the verse; ringtone becomes the music. In `episodes/04-just-2-minutes-papercut`; the first version in indian_anime (59s) is kept as a backup in `episodes/04-just-2-minutes` |
-| later | Garam Garam | webgl_og | 3.21 | 55s | 13s | | | Finished but on hold after feedback, in `episodes/garam-garam`; gets its number when we return to it. Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
+How each one did after publishing is in `results.md`.
+
+| # | Episode | Style | Verse | Length | Verse at | Notes |
+|---|---|---|---|---|---|---|
+| 1 | The Insult Only You Heard | webgl_og | 12.15 | 67s | ~33s | |
+| 2 | You Won the Argument. You Lost the Day. | webgl_og | 5.23 | 43s | 15s | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
+| 3 | You Don't Mind, No? | webgl_og | 17.21 | 54s | 21s | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
+| 4 | Just 2 Minutes | papercut | 3.35 | 60s | 28s | Length, verse time and rule 7 waived: she works, the phone rings, and the hook caption comes at 1.3s. Calls stand up like a pop-up book over her report and fold away during the verse; ringtone becomes the music. In `episodes/04-just-2-minutes-papercut`; the first version in indian_anime (59s) is kept as a backup in `episodes/04-just-2-minutes` |
+| later | Garam Garam | webgl_og | 3.21 | 55s | 13s | Finished but on hold after feedback, in `episodes/garam-garam`; gets its number when we return to it. Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
 
 ## Episode ideas
 

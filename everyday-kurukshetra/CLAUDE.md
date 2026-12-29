@@ -15,6 +15,7 @@ Each look has a name and its own file. I will name the style when I ask for an e
 | `webgl_og` | `styles/style_webgl_og.md` | The original 3D clay look, episodes 1-3 and Garam Garam | Yes |
 | `indian_anime` | `styles/style_anime.md` | Drawn 2D anime with Indian faces | Yes, from episode 4; see its "Not built yet" list |
 | `origami` | `styles/style_origami.md` | Folded paper in Blender, moved like stop motion | No, test only; lighter pastel colours still to explore |
+| `papercut` | `styles/style_papercut.md` | The origami look, built from reusable Blender assets | No, look is written but no assets are built yet |
 
 - **Before writing a script or any scene code, read the file of the named style, and only that one.** Don't mix styles
   in one episode.
@@ -24,6 +25,23 @@ Each look has a name and its own file. I will name the style when I ask for an e
 - This file holds what is true in every style: story, verse, text, sound, publishing. Looks, character drawing and
   rendering code belong in the style file. If the two disagree, the numbered rules here win; tell me.
 - **New style:** add `styles/style_<name>.md` with the same sections, and a row here.
+
+## ASSETS
+Library: assets/<style>/   Index: assets/<style>/INDEX.md
+
+Before every episode:
+1. List every asset the script needs.
+2. Check INDEX.md. Mark each REUSE, VARIANT or NEW.
+3. Show me the list. Build only after I approve.
+4. Prefer a VARIANT over a NEW asset.
+
+Rules:
+- Link assets into episodes. Don't copy and edit them there.
+- Never change an asset an old episode uses. Save as _v2.
+- Build only what the script needs.
+- After building, add it to INDEX.md with a preview image, the
+  episode it's used in, and its licence if downloaded.
+- Read the style file for the current style before building.
 
 ## Standing rules for every Short
 
@@ -169,6 +187,7 @@ engine/            shared by every episode from 2 on; change it here, never copy
   stage.js, people.js, props.js, page.html    draw the webgl_og style; see its file
   anime.js, anime.html     draw the indian_anime style; see its file
 styles/            one file per look
+assets/<style>/    reusable assets for that look, listed in its INDEX.md
 episodes/NN-name/  only the story
   script.py        verse, thumbnail words, lines, voice clips, pauses, captions, beats, silences
   *.mp3            the recorded voices

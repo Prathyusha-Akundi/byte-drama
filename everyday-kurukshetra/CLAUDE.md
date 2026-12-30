@@ -160,7 +160,8 @@ This is one video, so treat the targets as starting points.
 - Emotions show in the face: shock, hurt, anger, calm.
 - Phone: screen faces her, palms at the sides, fingers wrapped behind, thumbs on the screen.
   In close-ups the thumb presses each button as it is named.
-- Captions: Cormorant Garamond bold, cream with one orange highlight. Sanskrit: Tiro
+- Captions: Anton with a dark outline, cream with one yellow highlight; a line that is all highlight is drawn larger (episodes
+  1-4: Cormorant Garamond bold, orange highlight). Sanskrit: Tiro
   Devanagari. Thumbnails and counters: Anton.
 
 ## Sound
@@ -214,6 +215,7 @@ python engine/film.py stills $E                    # rule 18 times; or list seco
 python engine/film.py thumb $E                     # thumbnail.jpg, 2160x3840
 python engine/film.py previs $E                    # rough cut, papercut only: small, with sound; approve it before render
 python engine/film.py render $E                    # full render -> final.mp4
+python engine/film.py long $E                      # after render, papercut only: shots without words, and voice, music and effects, in long/
 ```
 
 - 1080x1920, 30 fps (papercut 24), H.264, about -14 LUFS.
@@ -229,8 +231,8 @@ python engine/film.py render $E                    # full render -> final.mp4
   hands and phone buttons, which the code cannot see.
 - **Finished episodes** (`FINISHED` in `film.py`) were made under older rules, so the new checks skip them. If we rework one, take
   it off that list.
-- **Not built yet** (`shorts_rules.md` sections 7 and 8): a rough cut outside papercut, one file per scene, a version without
-  captions, and separate voice, music and effects tracks. Build them with the next Short.
+- **Not built yet** (`shorts_rules.md` sections 7 and 8): outside papercut, a rough cut, and the scenes, captions and sound kept apart for the long
+  film. In papercut, `long` makes them after the render.
 - **Waived rules:** when I waive a rule the code checks, list the start of its message in `WAIVED` in
   that episode's `script.py`. It applies to that episode only.
 - **One-word verse:** put a single word in `SANSKRIT` to show it large, with a small verse number under it. The
@@ -262,6 +264,7 @@ How each one did after publishing is in `results.md`.
 | 2 | You Won the Argument. You Lost the Day. | webgl_og | 5.23 | 43s | 15s | Kitchen and bed version with ElevenLabs voices; earlier versions were never published |
 | 3 | You Don't Mind, No? | webgl_og | 17.21 | 54s | 21s | Longer inner thoughts, one-word verse, rewind. Length and verse time waived as a test. First 12 hours: about 12K views, almost 400 likes, good retention |
 | 4 | Just 2 Minutes | papercut | 3.35 | 60s | 28s | Length, verse time and rule 7 waived: she works, the phone rings, and the hook caption comes at 1.3s. Calls stand up like a pop-up book over her report and fold away during the verse; ringtone becomes the music. In `episodes/04-just-2-minutes-papercut`; the first version in indian_anime (59s) is kept as a backup in `episodes/04-just-2-minutes` |
+| 5 | Two Seconds | papercut | 17.16 | 43s | 22s | She says no, can't bear the silence, and explains until she gives in. The film rewinds and she stays quiet. Blue light means her thoughts, plus a light tint under the verse. Rewind is the series signature: earlier shots run backwards, faded, with ⏪ and a tape scrub. Lead in baby pink. In `episodes/05-two-seconds` |
 | later | Garam Garam | webgl_og | 3.21 | 55s | 13s | Finished but on hold after feedback, in `episodes/garam-garam`; gets its number when we return to it. Length waived. Same pose passed from mother to daughter; one-word verse with its meaning; echo on thoughts |
 
 ## Episode ideas

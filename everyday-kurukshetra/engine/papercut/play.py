@@ -39,9 +39,9 @@ def blink(t, lid=None, every=2.9, first=1.2):
     x = (t - first) % every * STEP; return 'half' if x < 1 or 2 <= x < 3 else 'shut' if x < 2 else lid
 
 
-def act(who, face, yaw=0, pitch=2, roll=0, lean=3, twist=0, tip=0, hands=None, **pieces):
-    """Pose and face together, with the tiny changes that keep a held pose alive."""
-    w = (-.2, .05, .2)[now.n % 3]; who.pose(lean + w, twist, tip, yaw - w, pitch + w * .7, roll + w, **(hands or {})); who.face(face, **pieces)
+def act(who, face, yaw=0, pitch=2, roll=0, lean=3, twist=0, tip=0, hands=None, still=False, **pieces):
+    """Pose and face together, with the tiny changes that keep a held pose alive. still = without them: on a big face they look like shaking."""
+    w = -.2 if still else (-.2, .05, .2)[now.n % 3]; who.pose(lean + w, twist, tip, yaw - w, pitch + w * .7, roll + w, **(hands or {})); who.face(face, **pieces)
 
 
 def fold(m, u, foot=.336):

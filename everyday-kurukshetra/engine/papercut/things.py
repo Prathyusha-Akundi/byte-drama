@@ -130,7 +130,97 @@ def prop_call_card():
     at = (V((0, y, 0)), *FACE[1:]); c = tag(cutout('hang up', disc(w - .030, z1 - .032, .040, 12), at, .002, 'red', .006), button=1); handset(w - .030, z1 - .032, .024, at, .010, 1)
 
 
-ALL = dict(room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card)
+def room_cafe():
+    """A quiet corner: panelled wall, window on the left, a shelf of cups and jars, a hanging lamp."""
+    n = 25; sheet('wall', [(-3 + i * .25, 1.45 + (.05 if i % 2 else 0), z) for i in range(n) for z in (-.6, 2.6)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'cafe_wall')
+    sheet('floor', [(-4, -4, -.47), (4, -4, -.47), (4, 4, -.47), (-4, 4, -.47)], [(0, 1, 2, 3)], 'floor'); at = (V((0, 1.43, 0)), *FACE[1:])
+    for i in range(20): cutout('panel', rect(-2 + i * .2, -.47, -1.808 + i * .2, .46), at, .004 + .004 * (i % 2), 'cafe_low', .008)
+    cutout('rail', rect(-2, .46, 2, .50), at, .016, 'wood', .02)
+    x0, x1, z0, z1 = -.92, -.36, .62, 1.50; cutout('sky', rect(x0, z0, x1, z1), at, .002, 'sky_afternoon', .004)
+    for i, (x, w, h) in enumerate(((0, .13, .22), (.12, .10, .36), (.21, .14, .18), (.34, .10, .30), (.43, .13, .24))): cutout('building', rect(x0 + x, z0, x0 + x + w, z0 + h), at, .008 + .004 * (i % 2), 'city', .003)
+    for r in (rect(x0 - .04, z0 - .04, x0, z1 + .04), rect(x1, z0 - .04, x1 + .04, z1 + .04), rect(x0, z1, x1, z1 + .04), rect(x0 - .05, z0 - .05, x1 + .05, z0), rect((x0 + x1) / 2 - .012, z0, (x0 + x1) / 2 + .012, z1)): cutout('window frame', r, at, .020, 'white', .020)
+    box('shelf', (.34, 1.24, .98), (1.0, 1.42, 1.005), 'wood')
+    for i, (x, m, r, h) in enumerate(((.42, 'pot', .042, .13), (.54, 'note', .034, .10), (.64, 'cup', .036, .07), (.74, 'leaf', .040, .14), (.86, 'cup', .036, .07), (.94, 'pot', .034, .11))): hull('jar', [(x + r * k * cos(a * pi / 3), 1.33 + r * k * sin(a * pi / 3), z) for z, k in ((1.005, .8), (1.005 + h, 1)) for a in range(6)], m)
+    hull('lamp', [(.62 + r * cos(a * pi / 4), .95 + r * sin(a * pi / 4), z) for r, z in ((.17, 1.40), (.05, 1.56)) for a in range(8)], 'cafe_low'); box('cord', (.617, .947, 1.55), (.623, .953, 2.6), 'black')
+
+
+def prop_table():
+    """A small cafe table; its top is at 0, so it can stand at any height."""
+    ring = lambda r, z, n=12: [(r * 1.5 * cos(i * 2 * pi / n), r * .72 * sin(i * 2 * pi / n), z) for i in range(n)]
+    hull('top', ring(.40, 0) + ring(.40, -.020) , 'wood'); hull('leg', ring(.035, -.02, 6) + ring(.05, -.80, 6), 'black')
+
+
+def prop_clock():
+    """Wall clock, .30 across, centred on the origin. The hands point to 12; turn one by its angle with rotation about Y."""
+    for name, r, lift, m in (('rim', .150, 0, 'wood'), ('dial', .130, .006, 'white')): cutout(name, disc(0, 0, r, 24), FACE, lift, m, .006)
+    for i in range(12):
+        a, big = i * pi / 6, i % 3 == 0; w, l = (.007, .030) if big else (.0035, .017); u, s = V((sin(a), cos(a))), V((cos(a), -sin(a)))
+        cutout('mark', [tuple(u * q + s * p) for p, q in ((-w, .120 - l), (w, .120 - l), (w, .120), (-w, .120))], FACE, .013, 'black', .001)
+    for name, w, l, tail, lift, m in (('hour', .0085, .070, .016, .016, 'black'), ('minute', .0062, .104, .018, .021, 'black'), ('second', .0030, .112, .028, .026, 'red')):
+        tag(cutout(name, [(-w, -tail), (w, -tail), (w * .6, l), (-w * .6, l)], FACE, lift, m, .0025), hand=name)
+    cutout('pin', disc(0, 0, .010, 8), FACE, .031, 'red', .002)
+
+
+def prop_envelope():
+    """An envelope of money, standing on its long edge and facing us. money: fat, half, thin (one note left) or none (limp)."""
+    w, h = .105, .120
+    for n, d in (('fat', .034), ('half', .018), ('thin', .018), ('none', .004)):
+        s = lambda ob: tag(ob, swap=f'money:{n}'); b = d if n != 'none' else .002
+        s(sheet('front', [(-w, 0, 0), (w, 0, 0), (w, 0, h), (-w, 0, h), (0, -b, h * .5)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], 'envelope', thick=.0018)); s(sheet('back', [(-w, .006, 0), (w, .006, 0), (w, .006 + b * .5, h), (-w, .006 + b * .5, h)], [(0, 1, 2, 3)], 'envelope', thick=.0018))
+        s(sheet('flap', [(-w, .008 + b * .5, h), (w, .008 + b * .5, h), (0, .022 + b, h + (.062 if n != 'none' else .030))], [(0, 1, 2)], 'envelope', thick=.0018))
+        if n == 'thin': s(cutout('note', rect(-.052, .02, .040, h + .010), (V((0, .002, 0)), *FACE[1:]), 0, 'money', .0012))
+        for i in range(dict(fat=5, half=2, thin=0, none=0)[n]): s(cutout('note', rect(-.086 + i * .005, .02, .078 + i * .004, h + .024 + .007 * (i % 3)), (V((0, .001 + i * .004, 0)), *FACE[1:]), 0, 'money', .0012))
+
+
+def prop_notes():
+    """A small fan of notes, held at the origin."""
+    for i in range(4):
+        a = R(-24 + i * 14); at = (V((0, .002 * i, 0)), V((cos(a), 0, sin(a))), V((-sin(a), 0, cos(a))), V((0, -1, 0)))
+        cutout('note', rect(-.032, -.01, .032, .125), at, 0, 'money', .0012); cutout('panel', rect(-.020, .025, .020, .090), at, .0014, 'white', .0008); words('500', 0, .046, .026, 'ink', at, .0026, 'anton.ttf', thick=.0006)
+
+
+def folded(mat, icon, toy):
+    """One slip of paper in four steps, all centred on the origin. fold: 0 = open with its picture, 1 and 2 = half folded, 3 = the toy."""
+    w, h = .056, .070; was = set(bpy.data.objects)
+    def step(k, make):
+        make(); new = [o for o in bpy.data.objects if o not in was]; was.update(new)
+        for o in new: o['swap'] = f'fold:{k}'
+    step(0, lambda: (cutout('slip', rect(-w, -h, w, h), FACE, 0, mat, .0016), icon()))
+    step(1, lambda: sheet('half', [(-w, 0, -h * .5), (w, 0, -h * .5), (w, -.004, h * .5), (-w, -.004, h * .5), (w, -.030, -h * .30), (-w, -.030, -h * .30)], [(0, 1, 2, 3), (3, 2, 4, 5)], mat, thick=.0016))
+    step(2, lambda: sheet('point', [(-w, 0, -h * .5), (w, 0, -h * .5), (0, -.004, h * .55), (0, -.018, -h * .5)], [(0, 3, 2), (3, 1, 2)], mat, thick=.0016))
+    step(3, toy)
+
+
+def prop_slip_boat():
+    def icon():                                           # a phone, crossed out
+        cutout('phone', rect(-.024, -.044, .024, .044), FACE, .002, 'black', .001); cutout('screen', rect(-.019, -.032, .019, .034), FACE, .0032, 'white', .0008)
+        for e in (-1, 1): cutout('cross', [(-.046, -e * .050), (-.036, -e * .057), (.046, e * .050), (.036, e * .057)][::e], FACE, .005 + .001 * e, 'red', .0012)
+    def toy():
+        L, S, C = .090, .048, -.006; v = [(-L, 0, .020), (L, 0, .020), (-S, 0, -.045), (S, 0, -.045), (0, -.034, C), (0, .034, C), (0, 0, .072), (-.044, 0, C), (.044, 0, C)]
+        sheet('boat', v, [(0, 2, 4), (2, 3, 4), (3, 1, 4), (0, 5, 2), (2, 5, 3), (3, 5, 1), (7, 8, 6)], 'blue', thick=.0018)
+    folded('blue', icon, toy)
+
+
+def prop_slip_plane():
+    def icon():                                           # a page of a calendar
+        cutout('page', rect(-.040, -.044, .040, .040), FACE, .002, 'white', .001); cutout('top', rect(-.040, .020, .040, .046), FACE, .0032, 'red', .001)
+        for i in range(3):
+            for j in range(2): cutout('day', rect(-.030 + i * .023, -.034 + j * .024, -.016 + i * .023, -.018 + j * .024), FACE, .0032, 'red' if (i, j) == (2, 0) else 'black', .001)
+    def toy(): sheet('plane', [(.095, 0, .012), (-.070, -.062, .030), (-.070, -.006, .022), (-.070, .006, .022), (-.070, .062, .030), (-.070, 0, -.040)], [(0, 1, 2), (0, 2, 5), (0, 5, 3), (0, 3, 4)], 'note', thick=.0018)
+    folded('note', icon, toy)
+
+
+def prop_slip_flower():
+    def toy():
+        for i in range(6):
+            a = i * pi / 3; d, s = V((sin(a), 0, cos(a))), V((cos(a), 0, -sin(a))); c = V((0, 0, .018))
+            sheet('petal', [c, c + d * .034 + s * .021 + V((0, -.012, 0)), c + d * .064 + V((0, -.004, 0)), c + d * .034 - s * .021 + V((0, -.012, 0)), c + d * .034 + V((0, .004, 0))], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], 'pot', thick=.0016)
+        cutout('heart', disc(0, .018, .015, 8), FACE, .014, 'note', .003); strip('stem', [V((0, .004, .010)), V((.004, .004, -.04)), V((0, .004, -.085))], [V((0, -1, 0))] * 3, [.007] * 3, 'leaf')
+    folded('pot', lambda: words('5', 0, -.052, .150, 'black', FACE, .002), toy)
+
+
+ALL = dict(room_cafe=room_cafe, prop_table=prop_table, prop_clock=prop_clock, prop_envelope=prop_envelope, prop_notes=prop_notes, prop_slip_boat=prop_slip_boat, prop_slip_plane=prop_slip_plane, prop_slip_flower=prop_slip_flower,
+           room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card)
 if __name__ == '__main__':
     for name in sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ALL:
         path = f'{LIB}/{name}.blend'; start(path); ALL[name]()

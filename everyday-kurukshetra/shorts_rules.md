@@ -57,12 +57,17 @@ Ep 3 is the benchmark. The styles also differed, so the opening is the likely ca
 ## 6. Originality
 
 1. Every script is written for this channel. Don't copy another creator's example, wording or structure.
-2. Don't repeat the same structure in every episode. In the plan, say what differs from the last two.
-3. Keep each episode's script, drafts and project files as proof of original work.
+2. **Our signature is the rewind:** time visibly runs backwards to the same moment, and she makes a different decision. The
+   viewer must see that it is the same moment, not a new day. Vary how time runs back, using that episode's own objects.
+3. Apart from the signature, don't repeat the same structure in every episode. In the plan, say what differs from the last two.
+4. Keep each episode's script, drafts and project files as proof of original work.
 
 ## 7. Work in this order
 
 **Step 1: Plan.** Show me the first line, a timed shot table and the most important second. Wait for approval.
+
+Before the plan is final, an independent agent reviews it. Fix what it finds and have it reviewed again, for at least two
+rounds. Don't finalise the plan until a review comes back clean, unless I overrule the reviewer.
 
 **Step 2: Frame 1.** Render only the first frame and show it at phone size (360 x 640). Wait for approval.
 
@@ -80,6 +85,9 @@ Ep 3 is the benchmark. The styles also differed, so the opening is the likely ca
 | Makes sense on mute | | |
 | Verse is one word, 5s or less | | |
 | Total length 58s or less | | |
+
+Then have the `shorts-agent` (`.claude/agents/shorts-agent.md`), who knows how Shorts hold attention, review the rough cut
+itself. Show me its findings with the rough cut.
 
 Fix every failure before the final render. If you can't check something, say so. Don't mark it as passed.
 

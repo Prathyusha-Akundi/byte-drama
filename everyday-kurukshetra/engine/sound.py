@@ -75,8 +75,9 @@ def echo(v, d):
 
 
 # ---------- final mix
-def mix(ep, d, score):
-    """Runs the episode's score(music, fx, t, beats), then ducks it under the voice and cuts it at the planned silences."""
+def mix(ep, d, score, tracks=None):
+    """Runs the episode's score(music, fx, t, beats), then ducks it under the voice and cuts it at the planned silences.
+    tracks = a folder for voice, music and effects as separate files; together they add up to mix.wav."""
     from types import SimpleNamespace
     n, dur = int(d["dur"] * R), d["dur"]
     tt = np.arange(n) / R
@@ -90,10 +91,15 @@ def mix(ep, d, score):
     duck = 1 - .5 * np.clip(level / .08, 0, 1)
     inside = echo(v, d)
     room = band(noise(2.2) * np.exp(-secs(2.2) * 2.8), 200, 5000); room /= np.sqrt((room ** 2).sum())
-    out = []
+    out, parts = [], dict(voice=[], music=[], effects=[])
     for side in (0, 331):  # slightly different room for each ear
         ir = np.roll(room, side); far = np.roll(inside, side * 3)
+        said = v * .85 + far * .85 + fftconvolve(v * .07, ir)[:n] * .5 + fftconvolve(far * .25, ir)[:n] * gate * .5
+        if tracks:
+            under = duck * gate * .62; parts["voice"].append(said)
+            parts["music"].append((music * .8 + fftconvolve(music, ir)[:n] * .35) * under); parts["effects"].append((fx + fftconvolve(.4 * fx, ir)[:n] * .35) * under)
         bed = music * .8 + fx + fftconvolve(music + .4 * fx, ir)[:n] * .35
-        out.append(bed * duck * gate * .62 + v * .85 + far * .85 + fftconvolve(v * .07, ir)[:n] * .5 + fftconvolve(far * .25, ir)[:n] * gate * .5)
-    out = np.stack(out, 1) * np.clip((dur - tt) / 1.2, 0, 1)[:, None]
-    sf.write(ep / "mix.wav", out / max(1, np.abs(out).max() / .95), R)
+        out.append(bed * duck * gate * .62 + said)
+    end = np.clip((dur - tt) / 1.2, 0, 1)[:, None]; out = np.stack(out, 1) * end; k = max(1, np.abs(out).max() / .95)
+    sf.write(ep / "mix.wav", out / k, R)
+    for name, sides in parts.items() if tracks else (): sf.write(tracks / f"{name}.wav", np.stack(sides, 1) * end / k, R)

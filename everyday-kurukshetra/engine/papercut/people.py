@@ -12,26 +12,31 @@ UP, FORE = .265, .235                                            # arm lengths
 PEOPLE = dict(
     char_base=dict(skin='base', top='plain', collar='plain', legs='trousers', hair='brown_hair', style='short', width=1, jaw=1, lip='man_lip', brow=1),
     char_lead=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),
+    char_lead_pink=dict(skin='lead', top='pink', collar='pink_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='pink_collar', puff=1),
+    char_friend=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='hair', style='bob', width=1, jaw=1.06, lip='lip', brow=.95, stud='orange'),
     char_colleague=dict(skin='colleague', top='mustard', collar='mustard_collar', legs='jeans', hair='brown_hair', style='waves', width=1, jaw=1.10, lip='lip', brow=.9, buttons=1),
     char_manager=dict(skin='manager', top='olive', collar='olive_collar', legs='trousers', hair='hair', style='swept', width=1.16, jaw=1.17, lip='man_lip', brow=1.35, buttons=1, flat=1, beard=1))
 # face pieces: brows (inner end up, outer end up, middle up); lids (how far down, how much the outer corner droops)
-BROWS = dict(neutral=(0, 0, 0), raised=(.009, .007, .003), worried=(.012, -.003, .001), hurt=(.014, -.007, .001), firm=(-.001, .001, .001), happy=(.005, .003, .003), sly=(-.002, .007, .002))
+BROWS = dict(neutral=(0, 0, 0), raised=(.009, .007, .003), worried=(.012, -.003, .001), hurt=(.014, -.007, .001), firm=(-.001, .001, .001), happy=(.005, .003, .003), sly=(-.002, .007, .002), trapped=(.0085, .0015, .002), vexed=(-.0020, .0004, .0006))
 LIDS = dict(wide=(.08, 0), open=(.22, 0), soft=(.34, .15), tired=(.55, .55), hurt=(.42, 1), half=(.70, .3), shut=(1.22, .2))
 MOUTHS = dict(  # where the lips meet, upper lip, lower lip, how far open
     flat=([(-.0245, 0), (-.011, .0010), (0, -.0004), (.011, .0010), (.0245, 0)], 1, 1, 0),
     worried=([(-.0240, -.0050), (-.012, .0004), (0, .0012), (.012, .0004), (.0240, -.0050)], .9, 1, 0),
     forced=([(-.0350, .0085), (-.018, .0020), (0, .0004), (.018, .0020), (.0350, .0085)], .8, .8, .52),
+    pressed=([(-.0235, -.0004), (-.012, 0), (0, 0), (.012, 0), (.0235, -.0004)], .62, .62, 0),
     sad=([(-.0265, -.0110), (-.013, -.0004), (0, .0026), (.013, -.0004), (.0265, -.0110)], .9, 1.1, 0),
     calm=([(-.0280, .0045), (-.014, .0008), (0, -.0010), (.014, .0008), (.0280, .0045)], .95, 1, 0),
     smile=([(-.0330, .0110), (-.017, .0008), (0, -.0022), (.017, .0008), (.0330, .0110)], .9, .95, 0),
     grin=([(-.0350, .0130), (-.018, .0040), (0, .0010), (.018, .0040), (.0350, .0130)], .8, .9, .95),
+    um=([(-.0150, .0002), (-.008, .0010), (0, .0004), (.008, .0010), (.0150, .0002)], .85, .9, .14),
+    uneasy=([(-.0185, -.0024), (-.010, .0006), (0, .0012), (.010, .0006), (.0185, -.0024)], .9, .95, .46),
     talk1=([(-.0235, .0010), (-.012, .0016), (0, .0008), (.012, .0016), (.0235, .0010)], .95, 1, .30),
     talk2=([(-.0225, .0010), (-.011, .0020), (0, .0012), (.011, .0020), (.0225, .0010)], .95, 1, .62),
     talk3=([(-.0230, .0014), (-.012, .0030), (0, .0024), (.012, .0030), (.0230, .0014)], .95, 1, 1.0),
     talk4=([(-.0145, .0010), (-.008, .0026), (0, .0022), (.008, .0026), (.0145, .0010)], 1.1, 1.1, .72))
-GAZE = [(x, y) for x in (-2, -1, 0, 1, 2) for y in (-2, -1, 0, 1)]
+GAZE = [(x, y) for x in (-2, -1, 0, 1, 2) for y in (-3, -2, -1, 0, 1)]
 HAIRLINE = [(e * x, y, z) for e in (-1, 1) for x, y, z in ((.054, -.0640, .100), (.074, -.0585, .070), (.084, -.034, .030))]      # closes the gap between forehead and hair
-HANDS = dict(type_a=(.30, 0), type_b=(.30, 2), rest=(.16, None), hold=(.62, None), tap=(.75, None))       # finger curl, lifted finger
+HANDS = dict(type_a=(.30, 0), type_b=(.30, 2), rest=(.16, None), hold=(.62, None), tap=(.75, None), grip=(.69, None))       # finger curl, lifted finger
 
 
 def skeleton(name, w):
@@ -118,7 +123,7 @@ class Person:
             if shape == 'tap' and (i if thumb > 0 else 3 - i) == 3: c1, c2 = .05, .12                      # only the pointing finger is straight
             f = x_ * sin(a) + d * cos(a); p0 = at(x, .060, .002); p1 = p0 + (f * cos(c1) - b * sin(c1)) * l * .52 * k; p2 = p1 + (f * cos(c2) - b * sin(c2)) * l * .5 * k
             strip('finger', [p0, p1, p2], [b] * 3, [.0165 * k, .0152 * k, .008 * k], s.skin, .30, .005)
-        under = -.034 if shape == 'hold' else -.012
+        under = -.034 if shape == 'hold' else -.052 if shape == 'grip' else -.012
         strip('thumb', [at(thumb * .018, .010, -.002), at(thumb * .042, .042, under * .8), at(thumb * .038, .072, under * 1.5)], [b] * 3, [.021 * k, .017 * k, .008 * k], s.skin, .30, .005)
 
     def legs(s):
@@ -176,6 +181,7 @@ class Person:
             s.on('head', both(brow), f'brow:{name}', join=True)
         for name, m in MOUTHS.items(): s.on('head', lambda: s.mouth(*m), f'mouth:{name}')
         if s.k.get('beard'): s.on('head', s.beard)
+        if s.k.get('puff'): s.on('head', s.puff, 'mouth:puff')
 
     @staticmethod
     def at(x, z, lift): return V((x, -.0870 + (-.036 - z) * (.0020 / .072) + max(0, abs(x) - .0165) * .47 - lift, z))     # on the skin round the mouth, which folds back at the sides
@@ -192,6 +198,13 @@ class Person:
         top = [(x, y + .0012 * w) for (x, y), w in zip(line, (0, 1, 1, 1, 0))]; low = off(line, [gap * .0145 * w for w in (0, .82, 1, .82, 0)], -1)
         s.bent('open', top, low, .0010, 'black', .0008); s.bent('teeth', top, off(top, [min(.0062, gap * .0110) * w for w in (0, .9, 1, .9, 0)], -1), .0020, 'white', .0008)
         s.bent('lower lip', low, off(low, D, -1), .0026, lip, .0020); s.bent('upper lip', off(top, U, 1), top, .0032, lip, .0024)
+
+    def puff(s):
+        """Lips pressed shut and both cheeks full."""
+        s.mouth([(-.0150, -.0010), (-.007, .0006), (0, 0), (.007, .0006), (.0150, -.0010)], 1.1, 1.1, 0)
+        for e in (-1, 1):
+            c, out = V((e * .040, -.0700, -.047)), V((e * .5, -.86, 0)); across = V((e * .86, .5, 0))
+            hull('cheek', [c + out * q + across * (r * cos(a * pi / 4)) + V((0, 0, r * sin(a * pi / 4))) for r, q in ((.027, -.006), (.022, .006), (.011, .011)) for a in range(8)], s.skin, HEAD)
 
     def beard(s):
         for e in (-1, 1): s.bent('moustache', [(e * .001, .0225), (e * .013, .0215), (e * .026, .0165), (e * .034, .0095)], [(e * .001, .0125), (e * .013, .0118), (e * .025, .0088), (e * .034, .0080)], .0034, s.k['hair'], .003)
@@ -247,6 +260,17 @@ class Person:
                     s.lock([(e * .100, y * .6 - .010, z0 + .03), (e * (x + .006), y - .012, .66), (e * (x + .016), y - .018, .60), (e * (x - .004), y - .020, tip)], .050, .0100, 3, .35, i * 2.1)
             s.on('hair' + t, side)
         s.on('hairB', lambda: [s.lock([((i - 3) * .032, .098, z0 + .03), ((i - 3) * .036, .128, .65), ((i - 3) * .038, .120, .53 + .012 * (i % 2))], .052, .011, 3, .4, i * 1.9) for i in range(7)])
+
+    def bob(s):
+        """Straight and loose, cut just above the shoulders."""
+        s.cap(HAIRLINE); s.crown(-.03); z0 = .735
+        for t, e in (('R', -1), ('L', 1)):
+            def side():
+                for i, (x, y) in enumerate(((.106, -.040), (.114, -.014), (.115, .016), (.110, .046))):
+                    q = [(e * .100, y * .7 - .008, z0 + .035), (e * (x + .006), y - .010, .675), (e * (x + .008), y - .014, .620), (e * (x - .010), y - .022, .572 + .006 * (i % 2))]
+                    strip('bob', [V(p) for p in q], [V((e, -.35 + i * .25, 0))] * 4, (.040, .050, .050, .040), s.k['hair'], .20, .0026)
+            s.on('hair' + t, side)
+        s.on('hairB', lambda: [strip('bob', [V(((i - 3) * .030, .098, z0 + .03)), V(((i - 3) * .036, .126, .67)), V(((i - 3) * .036, .112, .575))], [V(((i - 3) * .1, 1, 0))] * 3, (.046, .050, .040), s.k['hair'], .20, .0026) for i in range(7)])
 
     def swept(s):
         """Combed up and over from a low side parting, with a little grey above the ears."""

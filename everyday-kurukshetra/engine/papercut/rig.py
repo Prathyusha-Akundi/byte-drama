@@ -44,8 +44,8 @@ class Actor:
         b, l, m, g = FACES[name]; g = gaze or g
         s.swap('brow', brow or b); s.swap('lid', lid or l); s.swap('mouth', mouth or m); s.swap('gaze', f'{g[0]},{g[1]}')
 
-    def pose(s, lean=3, twist=0, tip=0, yaw=0, pitch=2, roll=0, R_=None, L_=None):
-        """Degrees. lean = forward, twist = turn of the chest, tip = sideways. R_, L_ = (place, aim, back of hand, elbow, shape)."""
+    def pose(s, lean=3, twist=0, tip=0, yaw=0, pitch=2, roll=0, R_=None, L_=None, shrug=0):
+        """Degrees; shrug = shoulders up, in metres. lean = forward, twist = turn of the chest, tip = sideways. R_, L_ = (place, aim, back of hand, elbow, shape)."""
         rot = lambda d, ax: M.Rotation(R(d), 4, ax); about = lambda p, m: M.Translation(p) @ m @ M.Translation(-V(p)); D = {'hips': M()}
         D['chest'] = about((0, 0, .03), rot(twist, 'Z') @ rot(lean, 'X') @ rot(tip, 'Y')); k = V((0, -.012, .622))
         turn = lambda f: rot(yaw * f, 'Z') @ rot(pitch * f, 'X') @ rot(roll * f, 'Y')
@@ -54,7 +54,7 @@ class Actor:
             p = s.rest['hair' + h].translation; q = D['head'].to_quaternion().slerp(D['chest'].to_quaternion(), .75)
             D['hair' + h] = M.Translation(D['head'] @ p) @ q.to_matrix().to_4x4() @ M.Translation(-p)
         for t, e, spot in (('R', -1, R_), ('L', 1, L_)):
-            S0, E0, W0 = (s.rest[b + t].translation for b in ('up', 'fore', 'hand')); S = D['chest'] @ S0; c3 = D['chest'].to_3x3()
+            S0, E0, W0 = (s.rest[b + t].translation for b in ('up', 'fore', 'hand')); S = D['chest'] @ (S0 + V((0, 0, shrug))); c3 = D['chest'].to_3x3()
             at, aim, back, pole, shape = spot or (S + c3 @ V((e * .035, -.02, -.49)), (0, -.1, -1), (0, -1, 0), (e * .3, 1, 0), 'rest')
             E, W = ik(S, V(at), .265, .235, V(pole)); u, f = (E - S).normalized(), (W - E).normalized(); x = -u.cross(f)
             x = x.normalized() if x.length > .02 else c3 @ V((1, 0, 0)); x = -x if x.x < 0 and abs(x.x) > .2 else x

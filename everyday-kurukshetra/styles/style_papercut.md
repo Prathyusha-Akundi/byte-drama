@@ -13,7 +13,8 @@ The rules in `shorts_rules.md` and `CLAUDE.md` still apply, and for Shorts `shor
 - **Real paper:** visible fibres, slight thickness, folds rubbed paler as if handled, a barely uneven surface.
 - **Large soft window light** from the left, real shadows, and enough cool fill that **both eyes are clearly readable**.
   Shallow focus on the lead's near eye.
-- **Colour:** muted pastels for the wall, desk and props. The lead's top stays a strong blue. If results call for stronger
+- **Colour:** muted pastels for the wall, desk and props. The lead's top can change by episode (blue in 4, baby pink in 5); her face,
+  curls and skin stay the same. If results call for stronger
   colours (`shorts_rules.md` section 9), show me stills first.
 - **Background:** simple folded-paper shapes, well out of focus. Few props.
 - **Movement:** 12 poses a second, each held for two frames of a 24 fps video. No motion blur.
@@ -59,7 +60,7 @@ in `../style-test/papercut/`, palette `sage`, fill `.6`.
 | Cup | `#f2e9da` | `#cfc1a9` |
 | Lead's skin | `#a26f4d` | `#dcb18d` |
 | Lead's hair | `#17141a` | `#8a7d84` |
-| Lead's top (strong blue) | `#1f4f9e` | `#a9c3e6` |
+| Lead's top (strong blue, episode 4) | `#1f4f9e` | `#a9c3e6` |
 | Lead's jeans | `#4e6680` | `#c2cedb` |
 
 - **Light:** warm window from the left at 92 W, warm light on the back wall at 22 W, cool rim at 12 W, cool fill at .6.
@@ -137,7 +138,7 @@ the example (`near`, `desk`, `report`, `call`, `over`) can be copied into a new 
 ## Not built yet
 
 - Anyone standing or walking; only sitting at the desk and head-and-shoulders are tried.
-- Any room but the office.
+- Any room but the office and the café.
 
 ## LATER
 

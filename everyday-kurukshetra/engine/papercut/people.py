@@ -12,6 +12,7 @@ UP, FORE = .265, .235                                            # arm lengths
 PEOPLE = dict(
     char_base=dict(skin='base', top='plain', collar='plain', legs='trousers', hair='brown_hair', style='short', width=1, jaw=1, lip='man_lip', brow=1),
     char_lead=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),
+    char_lead_v2=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),      # char_lead with the faces made for episode 5
     char_lead_pink=dict(skin='lead', top='pink', collar='pink_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='pink_collar', puff=1),
     char_friend=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='hair', style='bob', width=1, jaw=1.06, lip='lip', brow=.95, stud='orange'),
     char_colleague=dict(skin='colleague', top='mustard', collar='mustard_collar', legs='jeans', hair='brown_hair', style='waves', width=1, jaw=1.10, lip='lip', brow=.9, buttons=1),

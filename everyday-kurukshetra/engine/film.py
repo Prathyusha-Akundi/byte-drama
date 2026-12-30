@@ -154,10 +154,10 @@ def overlays(script, d):
             if p.a < b and a < p.b and max(p.box[0], o.box[0]) < min(p.box[2], o.box[2]) and max(p.box[1], o.box[1]) < min(p.box[3], o.box[3]):
                 raise AssertionError(f"rule 14: {args[0]} overlaps other text")
         out.append(o)
-    def caption(a, b, part):
+    def caption(a, b, part, up=0):
         lines = part.split("\n")
         if script["finished"]: show(a, b, lines, "cg700.ttf", 84, 1212 - 92 * (len(lines) - 1), 92)
-        else: show(a, b, lines, "anton.ttf", 84, 1218 - 122 * (len(lines) - 1), 122, colours=(CREAM, YELLOW), outline=7, big=1.35); out[-1].at_once = True
+        else: show(a, b, lines, "anton.ttf", 84, 1218 - up - 122 * (len(lines) - 1), 122, colours=(CREAM, YELLOW), outline=7, big=1.35); out[-1].at_once = True
 
     names = [l[1] for l in script["LINES"]]
     for i, (_, name, _, _, _, cap) in enumerate(script["LINES"]):
@@ -167,7 +167,7 @@ def overlays(script, d):
         speech, total = t[name].b - t[name].a, sum(map(len, parts))
         for j, part in enumerate(parts):  # parts share the line's time by length
             b = end if j == len(parts) - 1 else t[name].a + speech * sum(map(len, parts[:j + 1])) / total
-            caption(a, b, part)
+            caption(a, b, part, script.get("RAISE", {}).get(name, 0))  # RAISE: captions that stand higher, in pixels
             a = b
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
     mid = script.get("VERSE_X", MID)  # the middle of the verse words, when they stand beside her
@@ -176,14 +176,14 @@ def overlays(script, d):
         show(verse[0].a + .2, verse[-1].b + .1, script["SANSKRIT"], "tiro.ttf", 150, 430 + down, 0, colours=(GOLD, ORANGE), lang="sa", mid=mid)
         roman = script.get("ROMAN")  # the same word in English letters
         if roman: show(verse[0].a + .2, verse[-1].b + .1, [roman], "cg700.ttf", 76, 524 + 2 * down, 0, colours=(GOLD, ORANGE), mid=mid)
-        if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", 54 if script["finished"] and roman else 64 if script["finished"] else 86, (592 if roman else 530) + 3 * down, 0, mid=mid)
+        if "GLOSS" in script: show(verse[0].a + .5, verse[-1].b + .1, [script["GLOSS"]], "cg600.ttf", script.get("GLOSS_SIZE", 54 if script["finished"] and roman else 64 if script["finished"] else 86), (592 if roman else 530) + 3 * down, 0, mid=mid)
         if not script["finished"]: show(verse[0].a + .5, verse[-1].b + .1, ["Bhagavad Gita", script["REF"]], "cg700.ttf", 82, (710 if roman else 648) + 3 * down, 78, mid=mid)
     else:
         a, b = verse[1].a, verse[-1].b + .4  # after the spoken lead-in
         show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
         for i, line in enumerate(script["SANSKRIT"]):
             show(a + .3 + i * .4, b, [line], "tiro.ttf", 60, 408 + i * 86, 0, colours=(GOLD, ORANGE), lang="sa")
-    show(t[names[-1]].b + (.1 if script["finished"] else 1.1), dur, ["A modern reflection, inspired by", f"Bhagavad Gita {script['REF']}"], "cg600.ttf", 44, 336, 54)
+    show(script.get("CREDIT", t[names[-1]].b + (.1 if script["finished"] else 1.1)), dur, ["A modern reflection, inspired by", f"Bhagavad Gita {script['REF']}"], "cg600.ttf", 44, 336, 54)
     return out
 
 
@@ -343,7 +343,7 @@ def render(ep, folder="poses", film="final.mp4", size=1, samples=192, fresh=True
     import sound
     voice(ep)  # so the audio can never be older than the script
     sound.mix(ep, load(ep)[1], runpy.run_path(ep / "sound.py")["score"])
-    if style(ep) == "papercut": poses(ep, ep / folder, size, samples, [n for n in range(int(load(ep)[1]["dur"] * FPS) // 2 + 1) if not (rewound(*load(ep), n / 12) and rewound(*load(ep), n / 12 + 1 / 24))], fresh)
+    if style(ep) == "papercut": script, d = load(ep); poses(ep, ep / folder, size, samples, {int((rewound(script, d, n / FPS) or [n / FPS])[0] * FPS + 1e-6) // 2 for n in range(round(d["dur"] * FPS))}, fresh)
     jobs = [subprocess.Popen([sys.executable, __file__, "half", ep, i, folder]) for i in "01"]
     if any([j.wait() for j in jobs]): sys.exit("render failed")
     (ep / "halves.txt").write_text("file half0.mp4\nfile half1.mp4\n")
@@ -370,7 +370,7 @@ def long(ep):
             enc.stdin.close(); assert enc.wait() == 0, "ffmpeg failed"
 
 
-def previs(ep): render(ep, "previs", "previs.mp4", .45, 24)
+def previs(ep): render(ep, "previs", "previs.mp4", .25, 4)  # as rough as faces and captions can take: quick to draw and review
 
 
 def thumb(ep):

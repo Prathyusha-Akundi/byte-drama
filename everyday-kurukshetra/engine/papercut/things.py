@@ -130,6 +130,19 @@ def prop_call_card():
     at = (V((0, y, 0)), *FACE[1:]); c = tag(cutout('hang up', disc(w - .030, z1 - .032, .040, 12), at, .002, 'red', .006), button=1); handset(w - .030, z1 - .032, .024, at, .010, 1)
 
 
+def prop_call_card_v2():
+    """prop_call_card as a dark screen, with a bar on top: microphone, camera, hang up."""
+    w, z0, z1, f, back, bar = .272, .362, .955, .022, .19, .092; y = -.215; top = z1 + bar
+    for n in ('colleague', 'manager', 'lead'): tag(box('back', (-w - f, back, z0 - f - .035), (w + f, back + .01, top + f), 'wall' if n == 'lead' else f'call_{n}'), swap=f'wall:{n}')
+    for lo, hi in (((-w - f, y, z0 - f), (-w, y + .03, top + f)), ((w, y, z0 - f), (w + f, y + .03, top + f)), ((-w, y, z1), (w, y + .03, top + f)), ((-w, y, z0 - f), (w, y + .03, z0))): box('frame', lo, hi, 'phone')
+    at, z = (V((0, y, 0)), *FACE[1:]), z1 + bar / 2 + .004; put = lambda name, pts, lift, mat, thick=.001: tag(cutout(name, pts, at, lift, mat, thick), button=1)
+    a, b, c, r = -.116, -.042, .032, .029                     # a little left of the middle, so the picture's edge doesn't cut the red one
+    for x, mat in ((a, 'keys'), (b, 'keys'), (c, 'hang_up')): put('round', disc(x, z, r, 16), .002, mat, .005)
+    put('mic', [(a + p, z + q) for p, q in ((-.007, -.003), (-.005, -.008), (.005, -.008), (.007, -.003), (.007, .015), (.004, .019), (-.004, .019), (-.007, .015))], .008, 'white'); put('stand', rect(a - .002, z - .020, a + .002, z - .009), .008, 'white'); put('foot', rect(a - .009, z - .022, a + .009, z - .018), .008, 'white')
+    put('camera', rect(b - .017, z - .011, b + .006, z + .011), .008, 'white'); put('lens', [(b + .008, z - .003), (b + .018, z - .010), (b + .018, z + .010), (b + .008, z + .003)], .008, 'white')
+    handset(c, z, .020, at, .008, 1)
+
+
 def room_cafe():
     """A quiet corner: panelled wall, window on the left, a shelf of cups and jars, a hanging lamp."""
     n = 25; sheet('wall', [(-3 + i * .25, 1.45 + (.05 if i % 2 else 0), z) for i in range(n) for z in (-.6, 2.6)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'cafe_wall')
@@ -220,7 +233,7 @@ def prop_slip_flower():
 
 
 ALL = dict(room_cafe=room_cafe, prop_table=prop_table, prop_clock=prop_clock, prop_envelope=prop_envelope, prop_notes=prop_notes, prop_slip_boat=prop_slip_boat, prop_slip_plane=prop_slip_plane, prop_slip_flower=prop_slip_flower,
-           room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card)
+           room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card, prop_call_card_v2=prop_call_card_v2)
 if __name__ == '__main__':
     for name in sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ALL:
         path = f'{LIB}/{name}.blend'; start(path); ALL[name]()

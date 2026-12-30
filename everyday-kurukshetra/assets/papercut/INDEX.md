@@ -7,6 +7,7 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | shared papers | `materials/paper.blend` | | all | |
 | char_base (plain starting point for new people) | `char_base.blend` | ![char_base](previews/char_base.jpg) |  | |
 | char_lead (blue top, curls) | `char_lead.blend` | ![char_lead](previews/char_lead.jpg) | episode 4 | |
+| char_lead_v2 (char_lead with episode 5's extra faces) | `char_lead_v2.blend` | ![char_lead_v2](previews/char_lead_v2.jpg) | episode 4 rebuilt | |
 | char_lead_pink (variant of char_lead: baby pink top, puffed cheeks) | `char_lead_pink.blend` | ![char_lead_pink](previews/char_lead_pink.jpg) | episode 5 | |
 | char_friend (variant of char_base: teal top, straight loose hair) | `char_friend.blend` | ![char_friend](previews/char_friend.jpg) | episode 5 | |
 | char_colleague (mustard shirt, waves) | `char_colleague.blend` | ![char_colleague](previews/char_colleague.jpg) | episode 4 | |
@@ -18,6 +19,7 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | prop_phone (call on or off, 10:00 or 4:00) | `prop_phone.blend` | ![prop_phone](previews/prop_phone.jpg) | episode 4 | |
 | prop_report (20% to 100%) | `prop_report.blend` | ![prop_report](previews/prop_report.jpg) | episode 4 | |
 | prop_call_card (holds one person) | `prop_call_card.blend` | ![prop_call_card](previews/prop_call_card.jpg) | episode 4 | |
+| prop_call_card_v2 (variant of prop_call_card: dark screen with call buttons) | `prop_call_card_v2.blend` | ![prop_call_card_v2](previews/prop_call_card_v2.jpg) | episode 4 rebuilt | |
 | room_cafe (window, shelf, lamp) | `room_cafe.blend` | ![room_cafe](previews/room_cafe.jpg) | episode 5 | |
 | prop_table (variant of prop_desk: café table) | `prop_table.blend` | ![prop_table](previews/prop_table.jpg) | episode 5 | |
 | prop_clock (hour, minute and second hands turn) | `prop_clock.blend` | ![prop_clock](previews/prop_clock.jpg) | episode 5 | |

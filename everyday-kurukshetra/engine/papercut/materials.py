@@ -26,6 +26,7 @@ PAPERS = dict(
     blue=('#7fb0cf', '#cfe3ee', .2), call_colleague=('#ecd7b8', '#cdb48f', .24), call_manager=('#cfd5c6', '#aab39f', .24),
     # cafe
     cafe_wall=('#ead9b8', '#cdb88f', .24), cafe_low=('#c98f78', '#a56f5a', .24), wood=('#9a6b4a', '#c79a78', .24), money=('#8f8d86', '#d6d3ca', .22), envelope=('#d9b98c', '#f0dcbb', .24),
+    hang_up=('#b5140f', '#d8584f', .15),
     # out of the window
     sky_morning=('#cfdfea', '#b3c6d4', .2), sky_afternoon=('#f3d9a0', '#d8bb7c', .2), sky_dusk=('#b0647c', '#8c4a64', .2), sky_night=('#28284a', '#50507c', .2), city=('#a9b7b4', '#8a9a97', .2))
 SMALL = {'white', 'iris', 'black', 'lip', 'man_lip'}      # tiny pieces: hardly any wear

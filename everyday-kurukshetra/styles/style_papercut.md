@@ -105,7 +105,7 @@ file per scene, which isn't built yet. Needs Blender 5.3 in `/Applications` and 
 
 ```bash
 python engine/film.py stills $E 0 4.5              # 48 samples, half size: about 1 second a picture
-python engine/film.py previs $E                    # previs.mp4, small and rough, with sound: about 10 minutes for 60 seconds
+python engine/film.py previs $E                    # previs.mp4, small and rough, with sound: about 3 minutes for 50 seconds
 python engine/film.py render $E                    # final.mp4: about 2 hours for 60 seconds
 ```
 

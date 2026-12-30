@@ -138,9 +138,9 @@ def light(when):
     b = bpy.context.scene.world.node_tree.nodes['Background']; b.inputs[0].default_value = (*fill, 1); b.inputs[1].default_value = much
 
 
-def office(when='morning'):
+def office(when='morning', who='char_lead'):
     """The whole set with her in it. Returns the pieces by name."""
     on = lambda x, y, turn=0: BODY @ M.Translation((x, y, DESK)) @ M.Rotation(R(turn), 4, 'Z')
     s = dict(room=Thing('room_office', sky=when), desk=Thing('prop_desk', BODY), laptop=Thing('prop_laptop', on(.02, -.50, 2)), cup=Thing('prop_cup_tea', on(-.205, -.735, 200), steam='0'),
-             phone=Thing('prop_phone', on(-.02, -.755, 200), call='off', time=''), her=Actor('char_lead', BODY))
+             phone=Thing('prop_phone', on(-.02, -.755, 200), call='off', time=''), her=Actor(who, BODY))
     light(when); return s

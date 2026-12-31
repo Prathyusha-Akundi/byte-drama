@@ -4,7 +4,7 @@ REF = "3.35"
 SANSKRIT = ["स्वधर्मः"]  # one word on screen; the full verse is in youtube.md
 ROMAN = "Svadharmah"  # the same word in English letters
 GLOSS = "your own duty"
-THUMB = [("SHE'S BUSY.", 3130, 453, "#ffd628")]  # words, top, size, colour
+THUMB = [("SHE'S BUSY.", 3030, 440, "#ffd628")]  # words, top, size, colour
 THOUGHTS = dict(busy=1, team=1, help=.6, drop=.5)  # inside her head: echo strength. Her firm thoughts need less
 EVEN = .7
 WAIVED = ("rule 1:", "rule 4: the verse starts")  # approved: 59 seconds, verse at 27 seconds

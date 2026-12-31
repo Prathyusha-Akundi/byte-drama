@@ -384,6 +384,7 @@ def thumb(ep):
         f = ImageFont.truetype(str(ROOT / "assets/fonts/anton.ttf"), size)
         at, look = (im.width // 2, top), dict(font=f, anchor="mt", stroke_width=16)
         assert f.getlength(words) < im.width - 120, f"thumbnail text too wide: {words}"
+        box = ImageDraw.Draw(im).textbbox(at, words, **look); assert 340 <= box[1] and box[3] <= 3500, f"the channel page cuts off the top and bottom 300 px: move '{words}' inside 340-3500 (now {box[1]}-{box[3]})"
         shade = Image.new("L", im.size); ImageDraw.Draw(shade).text((at[0] + 10, at[1] + 18), words, fill=230, **look)
         if "₹" in words:
             ink = Image.new("L", im.size); pen = ImageDraw.Draw(ink); wide = write(pen, 0, -9999, words, f); write(pen, (im.width - wide) / 2, top - f.getbbox("1", anchor="ls")[1], words, f)

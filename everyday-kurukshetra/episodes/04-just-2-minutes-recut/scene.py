@@ -312,7 +312,7 @@ def boss2(): return asks(False)
 
 
 def thumb():                                              # the day is over, the calls crowd her, her own report has not moved
-    s = near('dusk', lens=129, up=-.008, side=-.030, pct=20, low=1286, px=540, size=.46)
+    s = near('dusk', lens=129, up=-.008, side=-.030, pct=20, low=1262, px=540, size=.46)
     act(s.her, 'plead', yaw=-28, pitch=5, roll=-6, hands=typing(), brow='hurt', mouth='sad', gaze=(2, 0))
     for o in bpy.data.objects:
         if o.type == 'LIGHT' and o.name != 'on the report': o.data.energy *= .22
@@ -324,6 +324,7 @@ def thumb():                                              # the day is over, the
     g.inputs['Color'].default_value = (.62, .62, .66, 1); g.inputs['Roughness'].default_value = .22; g.inputs['IOR'].default_value = 1.1; m.node_tree.links.new(g.outputs[0], o.inputs[0])
     q = bpy.data.meshes.new('frosted'); q.from_pydata([spot(x, y, 3.25) for x, y in ((-300, -300), (1380, -300), (1380, 2220), (-300, 2220))], [], [(0, 1, 2, 3)]); q.materials.append(m)
     w = bpy.data.objects.new('frosted', q); sc.collection.objects.link(w); w.visible_shadow = False
+    sc.camera.data.shift_y += .034                                # the whole picture lower, so the words fit above her hair on the channel page
 
 SHOTS = [(0, open_), (B.doubt, doubt), (B.team, team), (B.yes, yes), (B.life, life), (B.noon, more), (B.tired, tired), (B.last, last_), (B.update, update), (B.meet, meet), (B.boss, boss), (B.fall, fall), (B.reveal, reveal), (B.verse, verse),
          (B.spin, spin), (B.again, again), (B.stop, stop), (B.answer, answer), (B.answer2, answer2), (B.answer3, answer3), (B.hush, hush), (B.done, done), (B.four, four), (B.meet2, meet2), (B.boss2, boss2), (B.end, end)]

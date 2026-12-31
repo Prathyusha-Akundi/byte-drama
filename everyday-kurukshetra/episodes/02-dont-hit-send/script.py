@@ -1,7 +1,7 @@
 # Episode 2: You Won the Argument. You Lost the Day. Bhagavad Gita 5.23.
 REF = "5.23"
 SANSKRIT = ["शक्नोतीहैव यः सोढुं", "प्राक्शरीरविमोक्षणात् ।", "कामक्रोधोद्भवं *वेगं*", "स युक्तः स सुखी नरः ॥"]
-THUMB = [("DON'T", 200, 640, "#ffffff"), ("HIT SEND", 860, 540, "#ffd628")]  # words, top, size, colour
+THUMB = [("DON'T", 390, 530, "#ffffff"), ("HIT SEND", 890, 520, "#ffd628")]  # words, top, size, colour
 
 # shot, name, spoken words, clip (file, from, to), pause after, caption (* marks the highlight; a list shows in turn)
 # No clip = an acted moment that lasts for the pause.

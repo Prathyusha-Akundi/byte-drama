@@ -86,4 +86,4 @@ export const shots = {
   now: (b, f, t) => portrait(b, f, 'colleague', face(t, SINCERE, 'now'), {light: 'afternoon', her: {...HAPPY, smile: .7}}),
   good: (b, f, t) => close(b, f, 'afternoon', t < L.good.b + .1 ? face(t, {...HAPPY, smile: .8}, 'yes', 'good') : {...HAPPY, open: HAPPY.open * blink(t, 2.9, .9)}, {s: 2.02, top: 442, dy: breathe(t), cam: {zoom: [1.02, 1.08]}}),
 };
-export const thumb = (b, f) => { const o = close(b, f, 'dusk', {...POLITE_, look: [-.7, .8], worry: 1.1, open: .95, polite: POLITE[3]}, {s: 2.75, top: 60, cx: 520, blue: .5}); phoneTop(f.g, f.e, {x: 880, y: 1230, time: '', ring: 1, tilt: .16, face: SLY}); return o; };
+export const thumb = (b, f) => { const o = close(b, f, 'dusk', {...POLITE_, look: [-.7, .8], worry: 1.1, open: .95, polite: POLITE[3]}, {s: 2.6, top: 160, cx: 520, blue: .5}); phoneTop(f.g, f.e, {x: 880, y: 1200, time: '', ring: 1, tilt: .16, face: SLY}); return o; };

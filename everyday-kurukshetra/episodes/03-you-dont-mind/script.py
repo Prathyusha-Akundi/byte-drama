@@ -1,7 +1,7 @@
 # Episode 3: You Don't Mind, No? Bhagavad Gita 17.21.
 REF = "17.21"
 SANSKRIT = ["परिक्लिष्टं"]  # one word on screen; the full verse is in youtube.md
-THUMB = [("SHE", 200, 640, "#ffffff"), ("MINDS.", 860, 640, "#ffd628")]  # words, top, size, colour
+THUMB = [("SHE", 390, 520, "#ffffff"), ("MINDS.", 880, 590, "#ffd628")]  # words, top, size, colour
 WAIVED = ("rule 1:", "rule 4: the verse starts")  # approved: her thoughts matter more than the length here
 
 # shot, name, spoken words, clip (file, from, to), pause after, caption (* marks the highlight; a list shows in turn)

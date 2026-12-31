@@ -251,6 +251,8 @@ python engine/film.py long $E                      # after render, papercut only
 - Title: give me 3 options that name the situation in plain words people would say or search for.
 - Thumbnail: one big emotional face and 2-4 huge words that add to the title, not repeat it.
   Must read at 100px wide.
+  The channel page shows only the middle 2:3 and cuts 300 px off the top and bottom of 2160x3840: keep every
+  word between 340 and 3500 (`thumb` checks this) and look at the cropped version before showing me.
 - Description: tease, don't reveal the turn or the last line. Name the verse at the end, with
   3 hashtags. Say so if a keyword's search volume hasn't been checked.
 

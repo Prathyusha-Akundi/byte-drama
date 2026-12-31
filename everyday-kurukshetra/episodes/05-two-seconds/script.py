@@ -5,7 +5,7 @@ SANSKRIT = ["मौनम्"]  # one word on screen; the full verse goes in you
 ROMAN = "Maunam"  # the same word in English letters
 GLOSS = "silence"
 VERSE_X = 288  # the verse words stand to her left, so her face and the caption stay clear
-THUMB = [("LEND ME", 230, 470, "#ffffff"), ("₹10,000?", 740, 560, "#ffd628")]
+THUMB = [("LEND ME", 380, 390, "#ffffff"), ("₹10,000?", 770, 520, "#ffd628")]
 THOUGHTS = dict(upset=1, say=1, say2=1, answered=.6, that=.7)  # inside her head: echo strength
 EVEN = 1
 LEAD = 0  # the friend is already speaking in frame 1

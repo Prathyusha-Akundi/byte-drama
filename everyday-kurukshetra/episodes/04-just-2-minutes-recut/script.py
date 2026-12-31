@@ -7,7 +7,7 @@ ROMAN = "Svadharmah"  # the same word in English letters
 GLOSS = "your own duty"
 GLOSS_SIZE = 72
 VERSE_X = 304  # the verse words stand to her left
-THUMB = [("JUST", 80, 450, "#ffffff"), ("2 MINUTES?", 508, 440, "#ffd628")]  # words, top, size, colour
+THUMB = [("JUST", 380, 340, "#ffffff"), ("2 MINUTES?", 714, 430, "#ffd628")]  # words, top, size, colour
 THOUGHTS = dict(busy=1, team=1)  # inside her head: echo strength
 EVEN = 1
 LEAD = 0  # the colleague is already speaking in frame 1

@@ -2,7 +2,7 @@
 REF = "3.21"
 SANSKRIT = ["प्रमाणं"]  # one word on screen; the full verse is in youtube.md
 GLOSS = "the standard"
-THUMB = [("ONE MORE!", 180, 500, "#ffffff"), ("ALONE.", 3000, 640, "#ffd628")]  # words, top, size, colour
+THUMB = [("ONE MORE!", 390, 500, "#ffffff"), ("ALONE.", 2920, 600, "#ffd628")]  # words, top, size, colour
 # inside her head: these lines get an echo of this strength, spoken lines don't. Her firm lines need less, or they sound doubled
 THOUGHTS = dict(amma=1, alone=1, me=.7, fear=.8, his=.5, stop=.5)
 EVEN = .75  # her softest lines carry the story, so bring them up

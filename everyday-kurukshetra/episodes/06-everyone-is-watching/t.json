@@ -1,0 +1,298 @@
+{
+ "lines": {
+  "ask": {
+   "a": 0,
+   "b": 1.765
+  },
+  "no": {
+   "a": 1.7999999999999998,
+   "b": 2.2699999999999996
+  },
+  "you": {
+   "a": 2.3599999999999994,
+   "b": 2.9499999999999993
+  },
+  "stare": {
+   "a": 2.9699999999999993,
+   "b": 4.209999999999999
+  },
+  "present": {
+   "a": 4.899999999999999,
+   "b": 7.8599999999999985
+  },
+  "in1": {
+   "a": 8.916999999999998,
+   "b": 9.356999999999998
+  },
+  "every": {
+   "a": 9.356999999999998,
+   "b": 10.416999999999998
+  },
+  "gulp1": {
+   "a": 10.416999999999998,
+   "b": 11.216979166666665
+  },
+  "broke": {
+   "a": 11.216979166666665,
+   "b": 12.986999999999998
+  },
+  "watching": {
+   "a": 13.249999999999998,
+   "b": 14.189999999999998
+  },
+  "what": {
+   "a": 14.299999999999997,
+   "b": 15.079999999999997
+  },
+  "thanks": {
+   "a": 15.499999999999996,
+   "b": 16.299999999999997
+  },
+  "twenty": {
+   "a": 18.549999999999997,
+   "b": 20.83002083333333
+  },
+  "who": {
+   "a": 20.95002083333333,
+   "b": 21.99002083333333
+  },
+  "mind": {
+   "a": 22.870020833333328,
+   "b": 24.690020833333328
+  },
+  "practise": {
+   "a": 24.800020833333328,
+   "b": 27.240041666666663
+  },
+  "ask2": {
+   "a": 28.584041666666664,
+   "b": 30.349041666666665
+  },
+  "okay": {
+   "a": 30.883041666666664,
+   "b": 31.323041666666665
+  },
+  "first": {
+   "a": 31.433041666666664,
+   "b": 32.453062499999994
+  },
+  "broke2": {
+   "a": 32.75006249999999,
+   "b": 34.53006249999999
+  },
+  "again1": {
+   "a": 34.800062499999996,
+   "b": 35.7600625
+  },
+  "broke3": {
+   "a": 36.17006249999999,
+   "b": 37.940062499999996
+  },
+  "sigh": {
+   "a": 38.020062499999995,
+   "b": 38.5400625
+  },
+  "whole": {
+   "a": 38.6000625,
+   "b": 41.410041666666665
+  },
+  "in2": {
+   "a": 42.25004166666667,
+   "b": 42.67004166666667
+  },
+  "every2": {
+   "a": 42.67004166666667,
+   "b": 43.330041666666666
+  },
+  "gulp2": {
+   "a": 43.330041666666666,
+   "b": 44.07004166666667
+  },
+  "broke4": {
+   "a": 44.07004166666667,
+   "b": 45.70004166666667
+  },
+  "what2": {
+   "a": 45.85004166666667,
+   "b": 46.63004166666667
+  },
+  "breathe": {
+   "a": 46.85004166666667,
+   "b": 49.10004166666667
+  },
+  "again": {
+   "a": 49.95004166666667,
+   "b": 50.33004166666667
+  },
+  "whole2": {
+   "a": 50.70004166666667,
+   "b": 53.80004166666667
+  }
+ },
+ "shots": [
+  {
+   "name": "door",
+   "a": 0,
+   "b": 2.3374999999999995
+  },
+  {
+   "name": "family",
+   "a": 2.3374999999999995,
+   "b": 2.9649999999999994
+  },
+  {
+   "name": "shut",
+   "a": 2.9649999999999994,
+   "b": 4.727499999999999
+  },
+  {
+   "name": "alone",
+   "a": 4.727499999999999,
+   "b": 8.65275
+  },
+  {
+   "name": "hall",
+   "a": 8.65275,
+   "b": 13.184249999999999
+  },
+  {
+   "name": "eyes",
+   "a": 13.184249999999999,
+   "b": 15.394999999999996
+  },
+  {
+   "name": "flee",
+   "a": 15.394999999999996,
+   "b": 17.987499999999997
+  },
+  {
+   "name": "steps",
+   "a": 17.987499999999997,
+   "b": 22.65002083333333
+  },
+  {
+   "name": "verse",
+   "a": 22.65002083333333,
+   "b": 28.248041666666662
+  },
+  {
+   "name": "open",
+   "a": 28.248041666666662,
+   "b": 32.67581249999999
+  },
+  {
+   "name": "try",
+   "a": 32.67581249999999,
+   "b": 34.73256249999999
+  },
+  {
+   "name": "block",
+   "a": 34.73256249999999,
+   "b": 36.067562499999994
+  },
+  {
+   "name": "dusk",
+   "a": 36.067562499999994,
+   "b": 42.04004166666667
+  },
+  {
+   "name": "hall2",
+   "a": 42.04004166666667,
+   "b": 45.81254166666667
+  },
+  {
+   "name": "eyes2",
+   "a": 45.81254166666667,
+   "b": 49.73754166666667
+  },
+  {
+   "name": "still",
+   "a": 49.73754166666667,
+   "b": 50.60754166666668
+  },
+  {
+   "name": "whole2",
+   "a": 50.60754166666668,
+   "b": 56.000041666666675
+  }
+ ],
+ "beats": {
+  "tug": 0.08,
+  "look": 0.75,
+  "push": 1.75,
+  "family": 2.3333333333333335,
+  "shut": 2.9166666666666665,
+  "slam": 3.72,
+  "closed": 4.12,
+  "alone": 4.583333333333333,
+  "hall": 7.916666666666667,
+  "stage": 8.916666666666666,
+  "eyes": 13.166666666666666,
+  "flee": 15.25,
+  "run": 16.166666666666668,
+  "gone": 16.5,
+  "turn": 17.166666666666668,
+  "steps": 18.333333333333332,
+  "realise": 22.083333333333332,
+  "verse": 22.666666666666668,
+  "way": 24.92002083333333,
+  "back": 27.333333333333332,
+  "open": 28.583333333333332,
+  "stop": 30.416666666666668,
+  "look2": 32.5,
+  "broke": 33.416666666666664,
+  "block": 34.666666666666664,
+  "dusk": 35.916666666666664,
+  "breath": 38.0,
+  "family2": 39.916666666666664,
+  "crowd": 41.5,
+  "hall2": 42.25,
+  "eyes2": 45.75,
+  "out": 48.1,
+  "still": 49.75,
+  "whole": 50.583333333333336,
+  "faces": 53.833333333333336,
+  "click": 54.416666666666664,
+  "click2": 55.08,
+  "end": 56.0
+ },
+ "silences": [],
+ "fine": [
+  [
+   8.916666666666666,
+   13.166666666666666
+  ],
+  [
+   15.25,
+   17.166666666666668
+  ],
+  [
+   33.416666666666664,
+   34.666666666666664
+  ],
+  [
+   35.916666666666664,
+   39.916666666666664
+  ],
+  [
+   42.25,
+   45.75
+  ],
+  [
+   49.75,
+   53.833333333333336
+  ],
+  [
+   54.416666666666664,
+   56.0
+  ]
+ ],
+ "thoughts": {
+  "watching": 1,
+  "what": 1,
+  "what2": 1,
+  "again": 0.6
+ },
+ "dur": 56.000041666666675,
+ "source": "# Episode 6: Again. Bhagavad Gita 6.35. Style: papercut. The Short; the full story is in master-script.md.\nSTYLE = \"papercut\"\nREF = \"6.35\"\nSANSKRIT = [\"\u0905\u092d\u094d\u092f\u093e\u0938\u0947\u0928\"]\nROMAN = \"Abhyasena\"\nGLOSS = \"by practice\"\nGLOSS_SIZE = 72\nBIG = 1.2  # a full highlighted line is a little smaller than usual, so \"your presentation!\" fits the safe area\nTHUMB = [(\"EVERYONE\", 380, 430, \"#ffffff\"), (\"IS WATCHING\", 830, 425, \"#ffd628\")]\nEVEN = 1\nRAW = (\"friday1\", \"home\", \"evening\", \"friday2\", \"thanks\", \"calm\")  # Meera's nervous takes keep their own loudness, so breaths stay quiet\nLEAD = 0  # Chintu is already speaking in frame 1\nEND = 56.0\nCREDIT_SIZE = 58\nCREDIT = 646 / 12  # the end credit, over the watching faces\nTHOUGHTS = dict(watching=1, what=1, what2=1, again=.6)\n\n# start, shot, name, spoken words, clip (file, from, to), caption (* marks the highlight)\nROWS = [\n    (0.00, \"door\", \"ask\", \"Didi, show us your presentation!\", (\"ask\", 0, 1.765), \"Didi, show us\\n*your presentation!*\"),\n    (1.80, \"door\", \"no\", \"No!\", (\"her\", .03, .50), \"*No!*\"),\n    (2.36, \"family\", \"you\", \"You'll\", (\"her\", .83, 1.42), \"You'll *all*\"),\n    (2.97, \"shut\", \"stare\", \"all stare at me.\", (\"her\", 1.66, 2.90), \"*stare at me.*\"),\n    (4.90, \"alone\", \"present\", \"Every summer, our street runs out of water.\", (\"her2\", .08, 3.04), [\"Every summer,\", \"our street\", \"runs *out of water.*\"]),\n    (8.917, \"hall\", \"in1\", \"\", (\"friday1\", 0, .44), []),  # a breath\n    (9.357, \"hall\", \"every\", \"Every...\", (\"friday1\", .44, 1.50), \"Every...\"),\n    (10.417, \"hall\", \"gulp1\", \"\", (\"friday1\", 1.50, 2.30), []),\n    (11.217, \"hall\", \"broke\", \"every summer, our...\", (\"friday1\", 2.30, 4.07), \"every summer, *our...*\"),\n    (13.25, \"eyes\", \"watching\", \"Everyone is watching.\", (\"her2\", 22.96, 23.90), \"Everyone\\n*is watching.*\"),\n    (14.30, \"eyes\", \"what\", \"What do I do?\", (\"her2\", 24.24, 25.02), \"What do I *do?*\"),\n    (15.50, \"flee\", \"thanks\", \"Thank you.\", (\"thanks\", .82, 1.62), \"*Thank you.*\"),\n    (18.55, \"steps\", \"twenty\", \"I practised twenty times!\", (\"her2\", 4.64, 6.92), \"I practised\\n*twenty times!*\"),\n    (20.95, \"steps\", \"who\", \"In front of who?\", (\"farah\", 3.04, 4.08), \"In front of *who?*\"),\n    (22.87, \"verse\", \"mind\", \"The mind is hard to control.\", (\"narrator\", .02, 1.84), [\"The mind\", \"is *hard to control.*\"]),\n    (24.80, \"verse\", \"practise\", \"Practise the right way, and it can be held.\", (\"narrator\", 2.30, 4.74), [\"Practise\", \"*the right way,*\", \"and it can be *held.*\"]),\n    (28.584, \"open\", \"ask2\", \"Didi, show us your presentation!\", (\"ask\", 0, 1.765), \"Didi, show us\\n*your presentation!*\"),\n    (30.883, \"open\", \"okay\", \"Okay.\", (\"her2\", 8.16, 8.60), \"Okay.\"),\n    (31.433, \"open\", \"first\", \"Only the first line.\", (\"her2\", 9.12, 10.14), \"Only the *first line.*\"),\n    (32.75, \"try\", \"broke2\", \"Every summer, our...\", (\"home\", 0, 1.78), \"Every summer, *our...*\"),\n    (34.80, \"block\", \"again1\", \"Again!\", (\"chintu2\", .08, 1.04), \"*Again!*\"),\n    (36.17, \"dusk\", \"broke3\", \"Every summer, our...\", (\"evening\", 0, 1.77), \"Every summer, *our...*\"),\n    (38.02, \"dusk\", \"sigh\", \"\", (\"evening\", 1.77, 2.29), []),\n    (38.60, \"dusk\", \"whole\", \"Every summer, our street runs out of water.\", (\"evening\", 2.29, 5.10), [\"Every summer,\", \"our street\", \"runs *out of water.*\"]),\n    (42.25, \"hall2\", \"in2\", \"\", (\"friday2\", 0, .42), []),\n    (42.67, \"hall2\", \"every2\", \"Every...\", (\"friday2\", .42, 1.08), \"Every...\"),\n    (43.33, \"hall2\", \"gulp2\", \"\", (\"friday2\", 1.08, 1.82), []),\n    (44.07, \"hall2\", \"broke4\", \"every summer, our...\", (\"friday2\", 1.82, 3.45), \"every summer, *our...*\"),\n    (45.85, \"eyes2\", \"what2\", \"What do I do?\", (\"her2\", 24.24, 25.02), \"What do I *do?*\"),\n    (46.85, \"eyes2\", \"breathe\", \"\", (\"calm\", 0, 2.25), []),  # one deep breath: in, held, out\n    (49.95, \"still\", \"again\", \"Again.\", (\"her2\", 26.54, 26.92), \"*Again.*\"),\n    (50.70, \"whole2\", \"whole2\", \"Every summer, our street runs out of water.\", (\"calm\", 2.40, 5.50), [\"Every summer,\", \"our street\", \"runs *out of water.*\"]),\n]\nCAPTION_AT = dict(whole2=(52.0, 52.65))  # her pause after \"summer,\" is long: when the second and third captions start\nNEXT = [r[0] for r in ROWS[1:]] + [END]\nLINES = [(shot, name, words, clip, round(after - at - (clip[2] - clip[1]), 3), cap) for (at, shot, name, words, clip, cap), after in zip(ROWS, NEXT)]\nRAISE = dict(ask=712, no=712, you=712, stare=712, ask2=712, okay=712, first=712, mind=248, practise=248)  # at the door every caption stands where frame 1 has it; at the verse, clear of her face\n\n# the rewind: frames on screen, then the earlier seconds it runs back over\nREWIND = [(7, 21.9, 20.5), (6, 16.9, 15.9), (6, 12.8, 11.4), (5, 7.2, 5.6), (6, 4.3, 2.4)]\nLABELS = [(\"hall\", 1.0, \"Presentation day\"), (\"dusk\", 1.5, \"That evening\"), (\"crowd\", 1.4, \"Presentation day\")]  # from which beat, how long, words\nWIPES = (\"steps\", \"dusk\")  # a paper sheet sweeps across these two cuts\n\n\ndef beats(t):\n    f = lambda n: n / 12  # shots change on a pose\n    return dict(tug=.08, look=f(9), push=f(21), family=f(28), shut=f(35), slam=3.72, closed=4.12, alone=f(55), hall=f(95), stage=f(107), eyes=f(158), flee=f(183), run=f(194), gone=16.5, turn=f(206), steps=f(220), realise=f(265), verse=f(272), way=t[\"practise\"].a + .12,\n                back=f(328), open=f(343), stop=f(365), look2=f(390), broke=f(401), block=f(416), dusk=f(431), breath=f(456), family2=f(479), crowd=f(498), hall2=f(507), eyes2=f(549), out=48.1, still=f(597), whole=f(607), faces=f(646), click=f(653), click2=55.08, end=END)\n\n\ndef silences(t, b): return []  # the breath is the quiet moment: only faint room and her breathing, see sound.py\n\n\ndef FINE(t, b):  # 24 poses a second wherever her notes tremble\n    return [(b[x], b[y]) for x, y in ((\"stage\", \"eyes\"), (\"flee\", \"turn\"), (\"broke\", \"block\"), (\"dusk\", \"family2\"), (\"hall2\", \"eyes2\"), (\"still\", \"faces\"), (\"click\", \"end\"))]\n"
+}

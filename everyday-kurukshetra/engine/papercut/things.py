@@ -232,7 +232,148 @@ def prop_slip_flower():
     folded('pot', lambda: words('5', 0, -.052, .150, 'black', FACE, .002), toy)
 
 
-ALL = dict(room_cafe=room_cafe, prop_table=prop_table, prop_clock=prop_clock, prop_envelope=prop_envelope, prop_notes=prop_notes, prop_slip_boat=prop_slip_boat, prop_slip_plane=prop_slip_plane, prop_slip_flower=prop_slip_flower,
+def room_home():
+    """Meera's bedroom seen from the terrace: the doorway is at y = 0, from x = -.58 to .175, and the room is behind it. The door is prop_door."""
+    a, b, top, low, y1 = -.58, .175, 1.38, -.75, 2.6
+    for x0, x1, z0, z1 in ((-3, a - .05, low, 2.4), (b + .05, 3, low, 2.4), (a - .05, b + .05, top + .05, 2.4)): box('outer wall', (x0, -.02, z0), (x1, .10, z1), 'cafe_wall')
+    for x0, x1, z0, z1 in ((a - .06, a, low, top + .06), (b, b + .06, low, top + .06), (a, b, top, top + .06)): box('door frame', (x0, -.045, z0), (x1, .11, z1), 'wood')
+    n = 17; sheet('room wall', [(-2.4 + i * .3, y1 + (.06 if i % 2 else 0), z) for i in range(n) for z in (low, 2.4)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'wall')
+    sheet('floor', [(-4, -4, low), (4, -4, low), (4, 4, low), (-4, 4, low)], [(0, 1, 2, 3)], 'floor')
+    box('cupboard', (-.10, 2.05, low), (.72, 2.5, 1.12), 'laptop')                       # the steel cupboard she presents to
+    for x in (-.075, .325): box('cupboard door', (x, 2.03, low + .06), (x + .37, 2.05, 1.07), 'laptop')
+    for x in (.270, .335): box('handle', (x, 2.005, .16), (x + .015, 2.03, .34), 'keys')
+
+
+def prop_door():
+    """Hinged at the origin, .75 wide along +x when shut, opening towards +y. Turn it about Z."""
+    w, lo, hi, d = .75, -.74, 1.37, .035; box('leaf', (0, 0, lo), (w, d, hi), 'blue')
+    for y, s in ((-.008, 0), (d, 1)):
+        for z0, z1 in ((-.62, .10), (.24, 1.25)): box('panel', (.11, y, z0), (w - .11, y + .008, z1), 'blue')
+    box('bolt', (w - .075, -.020, .155), (w - .045, 0, .205), 'laptop')
+
+
+def prop_pages():
+    """Her notes: a few loose pages, .15 x .21, standing on the origin and facing us."""
+    rnd = random.Random(6)
+    for i in range(3):
+        a = R(-5 + i * 5); at = (V((0, .004 * i, 0)), V((cos(a), 0, sin(a))), V((-sin(a), 0, cos(a))), V((0, -1, 0))); cutout('page', rect(-.075, 0, .075, .21), at, 0, 'white', .0012)
+        if i: continue
+        for k in range(8): cutout('line', rect(-.058, .176 - k * .021, rnd.uniform(.015, .058), .181 - k * .021), at, .0016, 'faint', .0006)
+
+
+def room_terrace():
+    """The terrace opposite her door, in the afternoon: a low bench at the origin's height, the parapet, plants and the houses beyond."""
+    sheet('floor', [(-4, -4, -.47), (4, -4, -.47), (4, 4, -.47), (-4, 4, -.47)], [(0, 1, 2, 3)], 'floor')
+    box('bench', (-1.3, -.24, -.06), (1.3, .24, -.012), 'wood'); [box('bench leg', (x - .03, -.18, -.47), (x + .03, .18, -.06), 'wood') for x in (-1.1, 1.1)]
+    box('parapet', (-4, 1.0, -.47), (4, 1.14, .50), 'cafe_wall'); box('coping', (-4, .97, .50), (4, 1.17, .54), 'cafe_low')
+    at = (V((0, 4.0, 0)), *FACE[1:]); cutout('sky', rect(-5, -1, 5, 5), at, 0, 'sky_afternoon', .004)
+    for i, (x, w, h) in enumerate(((-1.9, .6, 1.05), (-1.25, .5, 1.45), (-.70, .62, .95), (-.02, .46, 1.30), (.50, .60, 1.0), (1.15, .5, 1.5), (1.7, .7, 1.1))):
+        cutout('house', rect(x, -1, x + w, h), at, .10 + .06 * (i % 2), 'city', .01)
+        for k in range(4): cutout('window', rect(x + .10 + .22 * (k % 2), h - .30 - .30 * (k // 2), x + .20 + .22 * (k % 2), h - .15 - .30 * (k // 2)), at, .12 + .06 * (i % 2), 'cup', .004)
+    rnd = random.Random(4)
+    for x in (-.62, .60):
+        P = M.Translation((x, 1.07, .54)); hull('pot', [P @ V((r * cos(a * pi / 3), r * sin(a * pi / 3), z)) for r, z in ((.060, 0), (.085, .13)) for a in range(6)], 'pot')
+        for i in range(9):
+            a = i * 2.4; l = rnd.uniform(.16, .26); d = V((cos(a), sin(a), 0)); strip('leaf', [P @ (V((0, 0, .12)) + d * l * .6 * q ** 1.5 + V((0, 0, l * q))) for q in (0, .35, .7, 1)], [V((0, 0, 1)) - d * .4] * 4, (.014, .06, .06, .004), 'leaf', -.22)
+
+
+def prop_peas():
+    """A wide steel plate, .36 across, with pea pods and shelled peas. Stands on the origin."""
+    ring = lambda r, z, n=16: [(r * cos(a * 2 * pi / n), r * sin(a * 2 * pi / n), z) for a in range(n)]; n = 16; rnd = random.Random(9)
+    sheet('plate', ring(.14, 0) + ring(.18, .032), [tuple(range(n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], 'laptop', thick=.003)
+    for i in range(16): a, r = rnd.uniform(0, 6.3), rnd.uniform(.02, .10); pod(M.Translation((r * cos(a) + .03, r * sin(a), .012 + .004 * i)) @ M.Rotation(rnd.uniform(0, 6.3), 4, 'Z') @ M.Rotation(R(rnd.uniform(-14, 14)), 4, 'Y'))
+    for i in range(26): a, r = rnd.uniform(0, 6.3), rnd.uniform(0, .045); c = V((r * cos(a) - .10, r * sin(a) - .04, .014 + rnd.uniform(0, .022))); hull('pea', [c + V(d) * .0085 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1), (.6, .6, .5), (-.6, .6, .5), (.6, -.6, .5), (-.6, -.6, .5))], 'green')
+
+
+def pod(at=M()): strip('pod', [at @ V((x, 0, z)) for x, z in ((-.045, .004), (-.02, 0), (.02, 0), (.045, .004))], [at.to_3x3() @ V((0, 0, 1))] * 4, [.004, .019, .019, .004], 'green', .30, .004)
+def prop_pod(): pod()
+
+
+def prop_cupboard():
+    """The steel cupboard in her room, facing us. Its base is at 0, 1.75 high."""
+    box('body', (-.46, .02, 0), (.46, .50, 1.75), 'laptop'); at = (V((0, .02, 0)), *FACE[1:])
+    for x in (-.45, .005): box('leaf', (x, 0, .05), (x + .445, .02, 1.71), 'laptop')
+    for x in (-.40, .055):
+        for z in (.12, .98): cutout('panel', rect(x, z, x + .345, z + .64), at, .026, 'laptop', .006)
+    for x in (-.045, .025): box('handle', (x, -.035, .80), (x + .020, 0, .98), 'keys')
+
+
+def room_bedroom():
+    """Inside Meera's room: pleated wall, a window with a curtain, the end of her bed and a study shelf. The floor is .75 below 0, like room_home."""
+    low, y1, n = -.75, 1.5, 17; sheet('wall', [(-2.4 + i * .3, y1 + (.06 if i % 2 else 0), z) for i in range(n) for z in (low, 2.4)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'wall')
+    sheet('floor', [(-4, -4, low), (4, -4, low), (4, 4, low), (-4, 4, low)], [(0, 1, 2, 3)], 'floor'); at = (V((0, 1.48, 0)), *FACE[1:]); x0, x1, z0, z1 = -.95, -.35, .35, 1.25
+    cutout('sky', rect(x0, z0, x1, z1), at, 0, 'sky_afternoon', .004)
+    for r in (rect(x0 - .04, z0 - .04, x0, z1 + .04), rect(x1, z0 - .04, x1 + .04, z1 + .04), rect(x0, z1, x1, z1 + .04), rect(x0, z0 - .04, x1, z0), rect(-.66, z0, -.64, z1)): cutout('window frame', r, at, .02, 'white', .02)
+    k = 9; sheet('curtain', [(x0 - .12 + i * .035, 1.40 - (.03 if i % 2 else 0), z) for i in range(k) for z in (.18, 1.36)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(k - 1)], 'pot', thick=.003)
+    box('shelf', (.62, 1.24, .72), (1.5, 1.46, .75), 'wood')
+    for i, (m, h) in enumerate((('blue', .22), ('note', .19), ('cafe_low', .24), ('leaf', .20), ('faint', .23))): box('book', (.68 + i * .055, 1.28, .75), (.725 + i * .055, 1.42, .75 + h), m)
+
+
+def room_hall():
+    """The college hall seen from the seats: a stage wall, a slide screen (slide: 1 or 2) and a lectern on the right. Standing people have their hips at 0."""
+    low, y1, n = -.95, 1.6, 21; sheet('wall', [(-3 + i * .3, y1 + (.05 if i % 2 else 0), z) for i in range(n) for z in (low, 2.6)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'cafe_wall')
+    sheet('floor', [(-5, -8, low), (5, -8, low), (5, 4, low), (-5, 4, low)], [(0, 1, 2, 3)], 'wood'); at = (V((0, 1.55, 0)), *FACE[1:])
+    cutout('wainscot', rect(-3, low, 3, .12), at, 0, 'cafe_low', .02)
+    cutout('screen edge', rect(-1.20, .42, .98, 1.66), at, .01, 'trousers', .02); cutout('screen', rect(-1.16, .46, .94, 1.62), at, .034, 'white', .004)
+    def slide(k, make):
+        was = set(bpy.data.objects); make(); [tag(o, swap=f'slide:{k}') for o in bpy.data.objects if o not in was]
+    def tap():                                            # slide 1: a dry tap over an empty bucket
+        words('OUR STREET, EVERY SUMMER', -.11, 1.46, .085, 'faint', at, .04); c = -.75
+        for r in (rect(c - .10, 1.18, c + .22, 1.26), rect(c - .10, 1.06, c - .03, 1.20), rect(c + .02, 1.26, c + .06, 1.33), rect(c - .03, 1.33, c + .11, 1.355)): cutout('tap', r, at, .042, 'keys', .004)
+        cutout('drop', [(c - .065, 1.02), (c - .042, .965), (c - .065, .94), (c - .088, .965)], at, .042, 'blue', .003); cutout('bucket', [(c - .20, .56), (c + .07, .56), (c + .11, .80), (c - .24, .80)], at, .042, 'blue', .004)
+        for i, h in enumerate((.52, .40, .27, .12)): cutout('bar', rect(.05 + i * .20, .58, .19 + i * .20, .58 + h), at, .042, 'blue', .004)
+    def rain():                                           # slide 2: a roof, rain and a full tank
+        words('WHAT WE TRIED', -.11, 1.46, .085, 'faint', at, .04); cutout('roof', [(-.95, .98), (-.15, .98), (-.55, 1.30)], at, .042, 'cafe_low', .004); cutout('house', rect(-.85, .56, -.25, .98), at, .040, 'note', .004); cutout('tank', rect(.20, .56, .66, 1.02), at, .042, 'green', .004); cutout('water', rect(.24, .60, .62, .92), at, .047, 'blue', .003)
+        cutout('pipe', [(-.17, .96), (.20, .92), (.20, .88), (-.17, .92)], at, .044, 'keys', .003)
+        for i in range(9): x, z = -.95 + i * .19, 1.36 - .05 * (i % 2); cutout('rain', [(x, z), (x + .012, z - .045), (x, z - .06), (x - .012, z - .045)], at, .043, 'blue', .003)
+    slide(1, tap); slide(2, rain)
+
+
+def prop_lectern():
+    """A wooden lectern; its top is at 0, tilted towards the speaker behind it."""
+    hull('top', [(x, y, z) for x, y, z in ((-.24, -.15, -.03), (.24, -.15, -.03), (-.24, .15, -.05), (.24, .15, -.05), (-.24, -.15, .04), (.24, -.15, .04), (-.24, .15, 0), (.24, .15, 0))], 'wood'); box('front', (-.20, -.12, -1.0), (.20, .10, -.03), 'wood'); box('panel', (-.15, -.13, -.60), (.15, -.12, -.12), 'cafe_low')
+
+
+def room_seats():
+    """The hall seen from the stage: the back wall, a door, and stepped rows of chair backs. Row k is at y = -k * .62, its seats at z = k * .13. People are placed by the episode."""
+    low, n = -.47, 27; sheet('back wall', [(-4 + i * .3, -4.9 - (.05 if i % 2 else 0), z) for i in range(n) for z in (low, 3.4)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n - 1)], 'cafe_wall')
+    box('wainscot', (-4, -4.86, low), (4, -4.80, 1.2), 'cafe_low'); sheet('floor', [(-5, -5, low), (5, -5, low), (5, 5, low), (-5, 5, low)], [(0, 1, 2, 3)], 'floor')
+    for k in range(6):
+        y, z = -k * .62, k * .13
+        if k: box('step', (-4, y - .40, low), (4, y + .22, z + low), 'floor')
+        for i in range(8): x = (i - 3.5) * .56; box('chair back', (x - .20, y - .20, z + .10), (x + .20, y - .17, z + .44), 'blue')
+
+
+def prop_eye():
+    """A huge cut-paper eye, 1 across, centred on the origin and facing us. Move its middle with the parts tagged iris."""
+    up = lambda k, n=9: [(-.5 + i / (n - 1), k * (1 - (2 * i / (n - 1) - 1) ** 2)) for i in range(n)]; lids = up(-.24)[::1] + up(.27)[::-1][1:-1]
+    cutout('white', lids, FACE, 0, 'white', .012)
+    for r, l, m in ((.205, .016, 'iris'), (.110, .030, 'black')): tag(cutout('iris', disc(0, .01, r, 14), FACE, l, m, .008), iris=1)
+    tag(cutout('glint', disc(.06, .08, .035, 6), FACE, .040, 'white', .004), iris=1)
+    a, b = up(.27), up(.36); cutout('lid', [(x * 1.08, y) for x, y in a] + [(x * 1.08, y) for x, y in b[::-1]], FACE, .055, 'black', .012)
+
+
+def room_steps():
+    """College steps outside the hall, in the afternoon. People sit at 0; the wall and a notice board are behind."""
+    for k in range(5): box('step', (-3, -.55 + k * .36, -.95), (3, 1.6, -.36 + k * .17), 'cafe_wall' if k % 2 else 'floor')
+    sheet('ground', [(-5, -5, -.55), (5, -5, -.55), (5, 5, -.55), (-5, 5, -.55)], [(0, 1, 2, 3)], 'floor'); box('wall', (-4, 1.60, -.5), (4, 1.7, 3), 'cafe_low'); at = (V((0, 1.59, 0)), *FACE[1:])
+    for x in (-1.45, 1.05): box('pillar', (x, 1.10, .3), (x + .26, 1.40, 3), 'cafe_wall')
+    cutout('doorway', rect(-.75, .30, .55, 1.75), at, 0, 'wood', .02); cutout('gap', rect(-.115, .30, -.085, 1.75), at, .022, 'trousers', .003)
+    cutout('board', rect(.66, .62, 1.02, 1.10), at, 0, 'leaf', .02); [cutout('notice', rect(.69 + .11 * i, .72 + .05 * (i % 2), .77 + .11 * i, .92 + .05 * (i % 2)), at, .024, m, .002) for i, m in enumerate(('white', 'note', 'white'))]
+
+
+def prop_bottle():
+    """A steel water bottle, .22 high, standing on the origin."""
+    ring = lambda r, z, n=10: [(r * cos(i * 2 * pi / n), r * sin(i * 2 * pi / n), z) for i in range(n)]; hull('bottle', ring(.030, 0) + ring(.032, .15) + ring(.020, .178), 'blue'); hull('cap', ring(.021, .176) + ring(.020, .215), 'keys')
+
+
+def prop_clicker():
+    """The slide clicker: held upright at the origin, its button towards us."""
+    box('clicker', (-.011, -.007, -.050), (.011, .007, .050), 'phone'); box('button', (-.0065, -.010, .016), (.0065, -.007, .032), 'red'); box('button', (-.0065, -.009, -.004), (.0065, -.007, .008), 'keys')
+
+
+ALL = dict(prop_cupboard=prop_cupboard, room_bedroom=room_bedroom, room_hall=room_hall, prop_lectern=prop_lectern, room_seats=room_seats, prop_eye=prop_eye, room_steps=room_steps, prop_bottle=prop_bottle, prop_clicker=prop_clicker,
+           room_terrace=room_terrace, prop_peas=prop_peas, prop_pod=prop_pod, room_home=room_home, prop_door=prop_door, prop_pages=prop_pages, room_cafe=room_cafe, prop_table=prop_table, prop_clock=prop_clock, prop_envelope=prop_envelope, prop_notes=prop_notes, prop_slip_boat=prop_slip_boat, prop_slip_plane=prop_slip_plane, prop_slip_flower=prop_slip_flower,
            room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card, prop_call_card_v2=prop_call_card_v2)
 if __name__ == '__main__':
     for name in sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ALL:

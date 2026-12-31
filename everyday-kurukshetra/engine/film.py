@@ -56,6 +56,14 @@ def recording(path):
     return a * .1 / np.sqrt(np.mean(a[np.abs(a) > .02] ** 2))
 
 
+def pose_at(d, t):
+    """papercut: the pose shown at t. 12 a second, and the half poses between them during the script's FINE spans."""
+    n = int(t * FPS + 1e-6); return n / 2 if any(a <= t < b for a, b in d.get("fine", [])) else n // 2
+
+
+def png(n): return f"{int(n):04d}{'h' if n % 1 else ''}.png"
+
+
 def voice(ep):
     """Cuts the recorded lines out of the episode's mp3 files and lays them on the timeline."""
     import soundfile as sf
@@ -72,8 +80,9 @@ def voice(ep):
         if clip:
             assert clip[2] * rate <= len(files[clip[0]]), f"the clip for '{name}' runs past the end of {clip[0]}.mp3"
             a = files[clip[0]][int(clip[1] * rate):int(clip[2] * rate)]
-            a = a * (.1 / np.sqrt(np.mean(a ** 2))) ** script.get("EVEN", 0)  # EVEN 0..1 brings quiet and loud lines together
-            assert np.sqrt(np.mean(a ** 2)) > .04, f"'{name}' is too quiet to hear over the music: record it again"
+            raw = clip[0] in script.get("RAW", ())  # recordings used exactly as loud as they are: breaths stay quiet
+            if not raw: a = a * (.1 / np.sqrt(np.mean(a ** 2))) ** script.get("EVEN", 0)  # EVEN 0..1 brings quiet and loud lines together
+            assert raw or np.sqrt(np.mean(a ** 2)) > .04, f"'{name}' is too quiet to hear over the music: record it again"
             a = a * np.minimum(1, np.minimum(np.arange(len(a)), np.arange(len(a))[::-1]) / 480)
         t[name] = SimpleNamespace(a=now, b=now + len(a) / rate)
         out += [a.astype("f4"), np.zeros(int(pause * rate), "f4")]
@@ -84,7 +93,7 @@ def voice(ep):
     shots[-1]["b"] = now
     beats = script["beats"](t)
     data = dict(lines={n: vars(x) for n, x in t.items()}, shots=shots, beats=beats,
-                silences=script["silences"](t, beats), thoughts=script.get("THOUGHTS", {}), dur=now, source=(ep / "script.py").read_text())
+                silences=script["silences"](t, beats), fine=script["FINE"](t, beats) if "FINE" in script else [], thoughts=script.get("THOUGHTS", {}), dur=now, source=(ep / "script.py").read_text())
     sf.write(ep / "vo.wav", np.concatenate(out), rate)
     (ep / "t.json").write_text(json.dumps(data, indent=1))
     for shot, name, text, *_ in lines: print(f"{t[name].a:6.2f} {t[name].b:6.2f}  {shot:6} {text}")
@@ -122,7 +131,7 @@ def write(pen, x, y, s, f, lang=None):
     return x
 
 
-def text(lines, font, size, baseline, gap, colours=(CREAM, ORANGE), lang=None, outline=0, big=1, mid=MID):
+def text(lines, font, size, baseline, gap, colours=(CREAM, ORANGE), lang=None, outline=0, big=1, mid=MID, tag=False):
     """Centred lines with a soft shadow; *words* take the second colour. Fails outside the safe area.
     outline = width of a dark edge. A line that is all highlight is big times larger."""
     fonts = [ImageFont.truetype(str(ROOT / "assets/fonts" / font), round(size * (big if l[0] == l[-1] == "*" and l.count("*") == 2 else 1))) for l in lines]
@@ -135,12 +144,14 @@ def text(lines, font, size, baseline, gap, colours=(CREAM, ORANGE), lang=None, o
             x = write(pens[j % 2], x, baseline + i * gap, p, f, lang)
     plain, bright = map(np.array, masks)
     ink = cv2.max(plain, bright)
+    if tag: x, y, w, h = cv2.boundingRect(ink); ink = ink * 0; cv2.fillConvexPoly(ink, np.array([(x - 30, y - 18), (x + w + 26, y - 22), (x + w + 30, y + h + 18), (x - 26, y + h + 22)]), 255, cv2.LINE_AA)  # a small paper tag behind the words
     if outline: ink = cv2.dilate(ink, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * outline + 1,) * 2))
     x, y, w, h = cv2.boundingRect(ink)
     box = (x, y, x + w, y + h)
     assert SAFE[0] <= x and SAFE[1] <= y and box[2] <= SAFE[2] and box[3] <= SAFE[3], f"rule 15: {lines} is outside the safe area: {box}"
     top, bottom = max(0, y - 60), y + h + 60
     shadow = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.dilate(ink, np.ones((11, 11))), (0, 0), 12), alpha=.9)
+    if tag: rgb = (ink[..., None] / 255 * (np.array((244, 232, 208)) * (1 - plain[..., None] / 255.) + np.array(colours[0]) * (plain[..., None] / 255.))).astype("u1"); return SimpleNamespace(box=box, top=top, rgb=rgb[top:bottom], cover=cv2.max(ink, shadow)[top:bottom])
     return SimpleNamespace(box=box, top=top, rgb=cv2.add(paint(plain, colours[0]), paint(bright, colours[1]))[top:bottom], cover=cv2.max(ink, shadow)[top:bottom])
 
 
@@ -157,19 +168,22 @@ def overlays(script, d):
     def caption(a, b, part, up=0):
         lines = part.split("\n")
         if script["finished"]: show(a, b, lines, "cg700.ttf", 84, 1212 - 92 * (len(lines) - 1), 92)
-        else: show(a, b, lines, "anton.ttf", 84, 1218 - up - 122 * (len(lines) - 1), 122, colours=(CREAM, YELLOW), outline=7, big=1.35); out[-1].at_once = True
+        else: show(a, b, lines, "anton.ttf", 84, 1218 - up - 122 * (len(lines) - 1), 122, colours=(CREAM, YELLOW), outline=7, big=script.get("BIG", 1.35)); out[-1].at_once = True
 
     names = [l[1] for l in script["LINES"]]
     for i, (_, name, _, _, _, cap) in enumerate(script["LINES"]):
         parts, a = caption_parts(cap), t[name].a if i else 0
         end = min(t[names[i + 1]].a, t[name].b + .5) if i + 1 < len(names) else dur
-        if not script["finished"]: end = min([end, t[name].b + 1] + [x for x in d["beats"].values() if x > t[name].b])  # never left over the next shot
+        if not script["finished"]: end = min([end, t[name].b + 1] + [x for x in [*d["beats"].values(), *(d["beats"][k] - WIPE / 2 for k in script.get("WIPES", ()))] if x > t[name].b])  # never left over the next shot
         speech, total = t[name].b - t[name].a, sum(map(len, parts))
-        for j, part in enumerate(parts):  # parts share the line's time by length
-            b = end if j == len(parts) - 1 else t[name].a + speech * sum(map(len, parts[:j + 1])) / total
+        for j, part in enumerate(parts):  # parts share the line's time by length, unless CAPTION_AT gives their starts
+            b = end if j == len(parts) - 1 else at[j] if (at := script.get("CAPTION_AT", {}).get(name)) else t[name].a + speech * sum(map(len, parts[:j + 1])) / total
             caption(a, b, part, script.get("RAISE", {}).get(name, 0))  # RAISE: captions that stand higher, in pixels
             a = b
+    for beat, long_, words in script.get("LABELS", []):  # a small "Friday", from a beat
+        a = d["beats"][beat] + (.15 if beat in script.get("WIPES", ()) else 0); show(a, a + long_, [words], "anton.ttf", 66, 372, 0, colours=((58, 44, 36), YELLOW), tag=True); out[-1].at_once = True
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
+    if not verse: return out  # only part of a film so far: no verse, no end credit
     mid = script.get("VERSE_X", MID)  # the middle of the verse words, when they stand beside her
     down = 0 if script["finished"] else 12  # room for tall vowel signs inside the safe area
     if len(script["SANSKRIT"]) == 1:  # only the key word, large
@@ -183,7 +197,8 @@ def overlays(script, d):
         show(a, b, [f"BHAGAVAD GITA  {script['REF']}"], "cg600.ttf", 40, 330, 0)
         for i, line in enumerate(script["SANSKRIT"]):
             show(a + .3 + i * .4, b, [line], "tiro.ttf", 60, 408 + i * 86, 0, colours=(GOLD, ORANGE), lang="sa")
-    show(script.get("CREDIT", t[names[-1]].b + (.1 if script["finished"] else 1.1)), dur, ["A modern reflection, inspired by", f"Bhagavad Gita {script['REF']}"], "cg600.ttf", 44, 336, 54)
+    show(script.get("CREDIT", t[names[-1]].b + (.1 if script["finished"] else 1.1)), dur, ["A modern reflection, inspired by", f"Bhagavad Gita {script['REF']}"], "cg700.ttf" if "CREDIT_SIZE" in script else "cg600.ttf", size := script.get("CREDIT_SIZE", 44), 336 + size - 44, size + 10, outline=5 if "CREDIT_SIZE" in script else 0)
+    out[-1].at_once = "CREDIT_SIZE" in script  # the larger credit: dark outline, no fade
     return out
 
 
@@ -205,7 +220,7 @@ def poses(ep, out, size, samples, wanted, fresh=True):
     """papercut: Blender draws the poses, 12 a second, as pictures in the folder out. One Blender at a time: several at once
     fight over the graphics chip and leave blank pictures. Blank ones are drawn again; fresh=False draws only those."""
     out.mkdir(exist_ok=True)
-    blank = lambda n: not (f := out / f"{n:04d}.png").exists() or (im := cv2.imread(str(f), 0)) is None or im.std() < 3
+    blank = lambda n: not (f := out / png(n)).exists() or (im := cv2.imread(str(f), 0)) is None or im.std() < 3
     if fresh:
         for f in out.glob("*.png"): f.unlink()
     for _ in range(3):
@@ -273,14 +288,26 @@ def rewind_sign():
     im = np.asarray(im.resize((W, H), Image.LANCZOS)).astype("f4"); return im[..., :3], im[..., 3:] / 255
 
 
+WIPE = .3
+def wipe(im, u, sheet):
+    """A sheet of paper sweeps from right to left. u: 0 to 1; at .5, on the cut, it covers everything."""
+    x = np.arange(W)[None] + .10 * np.arange(H)[:, None]; w = 1.45 * W; left = 1.12 * W - u * 2.68 * W; inside = np.clip((x - left) / 2, 0, 1) * np.clip((left + w - x) / 2, 0, 1)
+    dark = np.clip(1 - np.maximum(left - x, x - left - w) / 70, 0, 1) ** 2 * .45; im = im * (1 - dark[..., None]); return (im * (1 - inside[..., None]) + sheet * inside[..., None]).astype("u1")
+
+
+def paper_sheet():
+    rng = np.random.default_rng(9); fibre = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype("f4"), (0, 0), 1.2) * 9 + cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype("f4"), (0, 0), 28) * 110
+    x = np.arange(W)[None] + .10 * np.arange(H)[:, None]; crease = -26 * np.exp(-((x - 420) / 3) ** 2) + 10 * np.exp(-((x - 428) / 5) ** 2) - 7 * (x > 424); return np.clip(np.array([240, 229, 208])[None, None] + (fibre + crease)[..., None], 0, 255)
+
+
 def frames(js, script, d, paper=None, words=True):
     """Returns frame(n): the finished picture, with vignette, text, grain and end fade. paper = the folder of papercut poses."""
     texts, dur = overlays(script, d) if words else [], d["dur"]
     grain = np.random.default_rng(5).integers(0, 7, (6, H, W, 1), "u1").repeat(3, 3)
     y, x = np.mgrid[0:H, 0:W]
     vignette = np.clip(255 * (1 - .3 * (((x - W / 2) / (W * .78)) ** 2 + ((y - H / 2) / (H * .7)) ** 2) ** 1.5), 0, 255).astype("u1")[..., None].repeat(3, 2)
-    drawn = lambda t: cv2.resize(cv2.imread(str(paper / f"{int(t * FPS + 1e-6) // 2:04d}.png")), (W, H), interpolation=cv2.INTER_CUBIC)[..., ::-1].copy()
-    sign = rewind_sign() if script.get("REWIND") else None
+    drawn = lambda t: cv2.resize(cv2.imread(str(paper / png(pose_at(d, t)))), (W, H), interpolation=cv2.INTER_CUBIC)[..., ::-1].copy()
+    sign = rewind_sign() if script.get("REWIND") else None; cuts = [d["beats"][k] for k in script.get("WIPES", ())] if words else []; sheet = paper_sheet() if cuts else None
     def frame(n):
         t = n / FPS; past = rewound(script, d, t)
         if past:
@@ -296,6 +323,8 @@ def frames(js, script, d, paper=None, words=True):
                 band = slice(o.top, o.top + len(o.cover))
                 keep = 255 - cv2.convertScaleAbs(o.cover, alpha=k)
                 im[band] = cv2.add(cv2.multiply(im[band], keep[..., None].repeat(3, 2), scale=1 / 255), cv2.convertScaleAbs(o.rgb, alpha=k))
+        for c in cuts:  # script's WIPES
+            if abs(t - c) < WIPE / 2: im = wipe(im, .5 + (t - c) / WIPE, sheet)
         if not paper: im = cv2.add(im, grain[n % 6])  # paper has its own
         return cv2.convertScaleAbs(im, alpha=min(1, (dur - t) / .4) if script["finished"] else 1)  # new Shorts end on the picture, so they loop
     return frame
@@ -318,7 +347,7 @@ def picture(ep, script, d, folder="poses", words=True):
 def stills(ep, *seconds):
     script, d = load(ep)
     times = [float(s) for s in seconds] or [0, .5, 1, *range(2, int(d["dur"]), 2)]
-    if style(ep) == "papercut": poses(ep, ep / "poses", .5, 48, {int(t * FPS) // 2 for t in times})
+    if style(ep) == "papercut": poses(ep, ep / "poses", .5, 48, {pose_at(d, t) for t in times})
     with picture(ep, script, d) as frame:
         shots = [cv2.resize(frame(int(t * FPS)), (432, 768), interpolation=cv2.INTER_AREA) for t in times]
     shots += [np.zeros_like(shots[0])] * (-len(shots) % 5)
@@ -343,7 +372,7 @@ def render(ep, folder="poses", film="final.mp4", size=1, samples=192, fresh=True
     import sound
     voice(ep)  # so the audio can never be older than the script
     sound.mix(ep, load(ep)[1], runpy.run_path(ep / "sound.py")["score"])
-    if style(ep) == "papercut": script, d = load(ep); poses(ep, ep / folder, size, samples, {int((rewound(script, d, n / FPS) or [n / FPS])[0] * FPS + 1e-6) // 2 for n in range(round(d["dur"] * FPS))}, fresh)
+    if style(ep) == "papercut": script, d = load(ep); poses(ep, ep / folder, size, samples, {pose_at(d, (rewound(script, d, n / FPS) or [n / FPS])[0]) for n in range(round(d["dur"] * FPS))}, fresh)
     jobs = [subprocess.Popen([sys.executable, __file__, "half", ep, i, folder]) for i in "01"]
     if any([j.wait() for j in jobs]): sys.exit("render failed")
     (ep / "halves.txt").write_text("file half0.mp4\nfile half1.mp4\n")

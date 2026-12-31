@@ -11,10 +11,10 @@ import things
 from things import words, cutout
 
 args = sys.argv[sys.argv.index('--') + 1:]
-EP, SIZE, SAMPLES, OUT, POSES = args[0], float(args[1]), int(args[2]), args[3], [] if args[4] == 'thumb' else sorted(map(int, args[4:]))
+EP, SIZE, SAMPLES, OUT, POSES = args[0], float(args[1]), int(args[2]), args[3], [] if args[4] == 'thumb' else sorted(map(float, args[4:]))
 D = json.load(open(f'{EP}/t.json')); STEP = 12
 L = {k: SimpleNamespace(**v) for k, v in D['lines'].items()}; B = SimpleNamespace(**D['beats']); AT = {s['name']: s['a'] for s in D['shots']}
-now = SimpleNamespace(n=0)                                # the pose being drawn
+now = SimpleNamespace(n=0, t=0)                           # the pose being drawn; t also counts the half poses between them, for things that tremble
 
 ss = lambda a, b, t: (lambda x: x * x * (3 - 2 * x))(min(1, max(0, (t - a) / (b - a))))
 mix = lambda a, b, u: a + (b - a) * u
@@ -66,5 +66,6 @@ scene = runpy.run_path(f'{EP}/scene.py', init_globals=globals()); SHOTS = sorted
 if args[4] == 'thumb': clear(); scene['thumb'](); sc.render.filepath = f'{OUT}/thumb.png'; bpy.ops.render.render(write_still=True)
 for n in POSES:
     shot = max((s for s in SHOTS if s[0] <= n), key=lambda s: s[0])
-    if shot != last: clear(); now.n = n; pose = shot[1](); last = shot
-    now.n = n; pose(n / STEP); sc.render.filepath = f'{OUT}/{n:04d}.png'; bpy.ops.render.render(write_still=True)
+    now.n, now.t = int(n), n / STEP
+    if shot != last: clear(); pose = shot[1](); last = shot
+    pose(now.n / STEP); sc.render.filepath = f"{OUT}/{now.n:04d}{'h' if n % 1 else ''}.png"; bpy.ops.render.render(write_still=True)

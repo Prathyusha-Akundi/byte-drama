@@ -14,7 +14,17 @@ PEOPLE = dict(
     char_lead=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),
     char_lead_v2=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),      # char_lead with the faces made for episode 5
     char_lead_pink=dict(skin='lead', top='pink', collar='pink_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='pink_collar', puff=1),
+    char_lead_red=dict(skin='lead', top='red', collar='red', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', puff=1, fill=1),
+    char_brother=dict(skin='lead', top='mustard', collar='mustard_collar', legs='jeans', hair='hair', style='boy', width=.86, jaw=1.06, lip='man_lip', brow=.9, flat=1, head=(1.44, .757)),      # a child: place him at about .74 size
+    char_amma=dict(skin='lead', top='olive', collar='olive_collar', legs='cafe_low', hair='hair', style='plait', width=1.06, jaw=1.08, lip='man_lip', brow=.9, stud='mustard', sari=('cafe_low', 'mustard'), bindi=1),
+    char_dadi=dict(skin='friend', top='faint', collar='faint', legs='cup', hair='grey_hair', style='bun', width=1.02, jaw=1.10, lip='man_lip', brow=.8, stud='mustard', sari=('cup', 'olive'), glasses=1),
     char_friend=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='hair', style='bob', width=1, jaw=1.06, lip='lip', brow=.95, stud='orange'),
+    char_farah=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='brown_hair', style='waves', width=1, jaw=1.04, lip='lip', brow=.9, stud='mustard'),
+    # students for the hall, in muted colours
+    char_student_a=dict(skin='base', top='plain', collar='plain', legs='trousers', hair='hair', style='boy', width=1.08, jaw=1.08, lip='man_lip', brow=1.1, flat=1),
+    char_student_b=dict(skin='colleague', top='faint', collar='faint', legs='jeans', hair='hair', style='plait', width=1, jaw=1.03, lip='lip', brow=.9, stud='mustard'),
+    char_student_c=dict(skin='manager', top='cafe_low', collar='cafe_low', legs='trousers', hair='brown_hair', style='swept', width=1.1, jaw=1.12, lip='man_lip', brow=1.2, flat=1),
+    char_student_d=dict(skin='lead', top='wall', collar='wall', legs='jeans', hair='hair', style='bob', width=1, jaw=1.05, lip='lip', brow=1),
     char_colleague=dict(skin='colleague', top='mustard', collar='mustard_collar', legs='jeans', hair='brown_hair', style='waves', width=1, jaw=1.10, lip='lip', brow=.9, buttons=1),
     char_manager=dict(skin='manager', top='olive', collar='olive_collar', legs='trousers', hair='hair', style='swept', width=1.16, jaw=1.17, lip='man_lip', brow=1.35, buttons=1, flat=1, beard=1))
 # face pieces: brows (inner end up, outer end up, middle up); lids (how far down, how much the outer corner droops)
@@ -57,6 +67,8 @@ def skeleton(name, w):
 
 class Person:
     def __init__(s, name, look):
+        global HEAD
+        size, up = look.get('head', (1.14, .740)); HEAD = M.Translation((0, -.034, up)) @ M.Scale(size, 4)      # a child's head is larger for the body
         s.k, s.arm = look, skeleton(name, look['width']); s.skin, s.lid = 'skin_' + look['skin'], 'lid_' + look['skin']
         s.body(); s.arms(); s.legs(); s.face(); getattr(s, look['style'])()
 
@@ -89,7 +101,9 @@ class Person:
         ns, vn = vs['NSl'], vs['Vn']; mir = lambda v: V((-v.x, v.y, v.z)); up = V((0, .012, 0))
         def trim():
             sheet('skin at the collar', [ns + up, mir(ns) + up, vn + up * 1.5, V((.03, .03, ns.z + .01)), V((-.03, .03, ns.z + .01))], [(0, 2, 1), (0, 1, 4, 3)], s.skin)
-            for e, t in ((-1, 'r'), (1, 'l')):
+            if 'head' in s.k: hull('chest skin', [(x, y, z) for x, y, z in ((-.056, .03, .60), (.056, .03, .60), (-.056, -.022, .585), (.056, -.022, .585), (-.05, .02, .47), (.05, .02, .47), (0, -.096, .486))], s.skin)      # a child's collar shows more
+            if 'fill' in s.k: hull('chest skin', [(e * x, y, z) for e in (-1, 1) for x, y, z in ((.060, .03, .600), (.0615, -.025, .588), (.045, .02, .47))] + [(0, -.1015, .485)], s.skin)      # no gap inside the collar from the side
+            for e, t in () if s.k.get('sari') else ((-1, 'r'), (1, 'l')):          # a sari blouse has no collar
                 n, b = vs['NS' + t], vs['NB' + t]; f = V((0, -.007, .002)); o = V((e * .034, -.004, -.026))
                 sheet('collar', [b + f * .2 + V((0, 0, .012)), n + f + V((0, 0, .010)), vn + f, vn + f + V((e * .022, -.004, .012)), n + f + o, b + o + V((0, .01, 0))], [(0, 1, 5), (1, 4, 5), (1, 2, 3), (1, 3, 4)], s.k['collar'], thick=.003)
             if s.k.get('buttons'):
@@ -97,6 +111,14 @@ class Person:
                 strip('placket', [a.lerp(b, t) + out * .003 for t in (.05, .98)], [out] * 2, [.026, .026], s.k['collar'], .05, .002)
                 for t in (.22, .62): c = a.lerp(b, t) + out * .0065; hull('button', [c + V((.0055 * cos(i * pi / 3), y, .0055 * sin(i * pi / 3))) for i in range(6) for y in (0, -.002)], 'white')
         s.on('chest', trim)
+        if s.k.get('sari'):                              # one wide sheet from the right hip over the left shoulder and down the back, with a border
+            def sari():
+                a = [V(p) for p in ((-.150, -.085, .200), (-.085, -.150, .345), (-.010, -.152, .450), (.062, -.090, .580), (.070, .010, .622), (.080, .110, .520), (.080, .140, .200))]
+                b = [V(p) for p in ((.090, -.158, .030), (.158, -.110, .190), (.182, -.080, .360), (.214, -.045, .520), (.216, .010, .592), (.205, .090, .500), (.205, .110, .200))]
+                c = [p.lerp(q, .5) + V(o) for p, q, o in zip(a, b, ((0, -.030, 0), (0, -.034, 0), (0, -.040, 0), (.0, -.020, .012), (0, 0, .010), (0, .02, 0), (0, .02, 0)))]; n = len(a)
+                sheet('sari', a + c + b, [(k * n + i, k * n + i + 1, k * n + n + i + 1, k * n + n + i) for k in (0, 1) for i in range(n - 1)], s.k['sari'][0], thick=.003)
+                sheet('border', [p + V((0, -.004, .003)) for p in a] + [p.lerp(q, .26) + V((0, -.005, .003)) for p, q in zip(a, c)], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], s.k['sari'][1], thick=.002)
+            s.on('chest', sari)
         s.on('neck', lambda: hull('neck', [(x * 1.08 * (1.15 if s.k.get('flat') else 1), y - .006, z) for z, k in ((.545, 1.05), (.665, .88)) for x, y in ((-.045 * k, 0), (.045 * k, 0), (-.026, -.036 * k), (.026, -.036 * k), (-.025, .045), (.025, .045))], s.skin))
 
     def arms(s):
@@ -175,6 +197,12 @@ class Person:
                 cutout('lid', lo + [(w * .98, .0085 - .003 * dr), (w * .5, .0158), (0, .0176), (-w * .6, .0132)] + [(-w * 1.10, .0030)] * (down > 1), fr, .0036, s.lid, .0015)
                 cutout('lash', lo + [(w * (1.12 if s.k.get('flat') else 1.30), lo[4][1] + .0020 - .0045 * dr)] + [(x, y + t) for (x, y), t in list(zip(lo, (.0012, .0028, .0036, .0040, .0044)))[::-1]], fr, .0051, 'black', .0012)
             s.on('head', both(lid), f'lid:{name}', join=True)
+        if s.k.get('bindi'): s.on('head', lambda: hull('bindi', [HEAD @ V((.0058 * cos(i * pi / 4), y, .064 + .0058 * sin(i * pi / 4))) for i in range(8) for y in (-.0905, -.0935)], 'red'))
+        if s.k.get('glasses'):
+            def glasses(e, fr):
+                o, rt, up, nn = fr; a = [i * pi / 7 for i in range(15)]; strip('rim', [o + (rt * .0330 * cos(q) + up * .0255 * sin(q) + nn * .0145) * 1.14 for q in a], [nn] * 15, [.0052] * 15, 'black', 0, .0024)
+                strip('side piece', [o + (rt * .0325 + nn * .0135) * 1.14, HEAD @ V((e * .092, .012, .014))], [V((e, 0, 0))] * 2, [.0052] * 2, 'black', 0, .0024)
+            s.on('head', both(glasses)); s.on('head', lambda: strip('bridge', [HEAD @ V((x, -.1085, .006)) for x in (-.013, 0, .013)], [V((0, -1, 0))] * 3, [.0050] * 3, 'black', 0, .0024))
         for name, (inner, outer, tilt) in BROWS.items():
             def brow(e, fr):
                 z = .0285; h = s.k['brow']; bi, bo = (-.021, z - .001 + inner), (.026, z - .0035 + outer); mx, my = .006, z + .0045 + tilt + (inner + outer) * .35
@@ -212,8 +240,8 @@ class Person:
         s.bent('goatee', [(-.017, -.0190), (-.007, -.0165), (.007, -.0165), (.017, -.0190)], [(-.012, -.046), (-.005, -.052), (.005, -.052), (.012, -.046)], .0030, s.k['hair'], .003)
 
     # ---------- hair
-    def cap(s, extra=()):
-        c = [(0, -.064, .116), (-.05, -.050, .110), (.05, -.050, .110)] + [(e * x, y, z) for e in (-1, 1) for x, y, z in ((.083, -.030, .062), (.087, .018, .03), (.078, .045, -.05), (.05, .098, -.09), (.062, .098, .07), (.046, .02, .134))]
+    def cap(s, extra=(), nape=-.09):
+        c = [(0, -.064, .116), (-.05, -.050, .110), (.05, -.050, .110)] + [(e * x, y, z) for e in (-1, 1) for x, y, z in ((.083, -.030, .062), (.087, .018, .03), (.078, .045, max(-.05, nape)), (.05, .098, nape), (.062, .098, .07), (.046, .02, .134))]
         s.on('head', lambda: hull('cap', c + [(0, .124, 0), (0, .122, .06), (0, .02, .143), (0, .09, .118), *extra], s.k['hair'], HEAD))
 
     def crown(s, drop):
@@ -273,6 +301,16 @@ class Person:
             s.on('hair' + t, side)
         s.on('hairB', lambda: [strip('bob', [V(((i - 3) * .030, .098, z0 + .03)), V(((i - 3) * .036, .126, .67)), V(((i - 3) * .036, .112, .575))], [V(((i - 3) * .1, 1, 0))] * 3, (.046, .050, .040), s.k['hair'], .20, .0026) for i in range(7)])
 
+    def bun(s):
+        """Parted in the middle and tied low at the back."""
+        s.cap(HAIRLINE); s.crown(-.01)
+        s.on('head', lambda: hull('bun', [HEAD @ V((.050 * cos(a * pi / 4) * k, .128 + y, .010 + .046 * sin(a * pi / 4) * k)) for y, k in ((-.02, .8), (.012, 1), (.045, .6)) for a in range(8)], s.k['hair']))
+
+    def plait(s):
+        """Parted in the middle, one long plait brought forward over the right shoulder."""
+        s.cap(HAIRLINE); s.crown(-.01)
+        s.on('hairR', lambda: [s.lock([(-.075, .070, .735), (-.128, .030, .655), (-.138, -.050, .590), (-.112, -.128, .470), (-.100, -.140, .320), (-.100, -.140, .235)], .040, .011, 5, .5, k * pi) for k in (0, 1)])
+
     def swept(s):
         """Combed up and over from a low side parting, with a little grey above the ears."""
         s.cap([(-.03, -.062, .126), (.03, -.062, .126)])
@@ -282,12 +320,27 @@ class Person:
                 q = [((x, -.071 + fr, .104 - d(x) * .3), (x * 8, -1, .3)), ((x + .004, -.080 + fr, .126 + h * .7 - d(x + .004)), (x * 9, -.8, .7)), ((x + .012, -.040, .143 + h - d(x + .012)), (x * 12, -.1, 1)), ((x + .012, .035, .144 + h * .5 - d(x + .012)), (x * 12, .3, 1)), ((x + .006, .100, .096 - d(x) * .7), (x * 8, .9, .5)), ((x * .95, .126, .02), (0, 1, 0))]
                 strip('swept', [HEAD @ V(p) for p, _ in q], [V(o) for _, o in q], [.022, .034, .038, .038, .036, .028], s.k['hair'], .13, .0026)
             for e in (-1, 1):
-                for i, (y, m) in enumerate(((-.030, 'grey_hair'), (-.006, s.k['hair']), (.024, s.k['hair']), (.054, s.k['hair']))):
+                for i, (y, m) in enumerate(((-.030, 'grey_hair' if 'beard' in s.k else s.k['hair']), (-.006, s.k['hair']), (.024, s.k['hair']), (.054, s.k['hair']))):
                     q = [((e * .070, y, .108), (e, -.2, .5)), ((e * .0885, y, .062), (e, -.1, .1)), ((e * .087, y + .008, .014 if i < 2 else -.03), (e, 0, 0))]
                     strip('side', [HEAD @ V(p) for p, _ in q], [V(o) for _, o in q], [.034, .038, .022], m, .14, .0024)
         s.on('head', top)
 
     def short(s): s.cap()
+
+    def boy(s):
+        """Short and a little messy, with a fringe."""
+        s.cap(HAIRLINE, nape=-.035); rnd = random.Random(8); j = lambda k: rnd.uniform(-k, k)
+        def make():
+            for i in range(9):                                                                         # from the crown forward, down over the forehead
+                x = -.072 + .018 * i; c = abs(x) * .34; d = .030 * (x / .072) ** 2
+                q = [((x * .5, .050, .148), (0, .2, 1)), ((x * .9, -.020, .150 - d + .004 * (i % 2)), (x * 5, -.2, 1)), ((x, -.074 + c, .122 - d * .8), (x * 6, -.8, .6)), ((x + .010 + j(.004), -.092 + c, .076 + j(.007)), (x * 5, -1, .1))]
+                strip('fringe', [HEAD @ V(p) for p, _ in q], [V(o) for _, o in q], [.026, .034, .030, .008], s.k['hair'], .16, .0026)
+            for e in (-1, 1):
+                for i, y in enumerate((-.034, -.006, .024, .054, .084)):
+                    q = [((e * .030, y * .7 + .02, .148), (e * .3, 0, 1)), ((e * .078, y, .108), (e, 0, .6)), ((e * .092, y, .058), (e, 0, .1)), ((e * (.090 - .010 * (i > 3)), y + .004, .012 - .012 * i + j(.006)), (e, 0, 0))]
+                    strip('side', [HEAD @ V(p) for p, _ in q], [V(o) for _, o in q], [.024, .036, .036, .012], s.k['hair'], .16, .0026)
+            for i in range(3): strip('tuft', [HEAD @ V(p) for p in ((-.012 + i * .012, .050, .146), (-.016 + i * .016, .062, .166), (-.026 + i * .024, .080, .176 + .006 * (i == 1)))], [V((0, -.6, 1))] * 3, [.018, .015, .004], s.k['hair'], .16, .0024)
+        s.on('head', make)
 
 
 def clip(poly, by):

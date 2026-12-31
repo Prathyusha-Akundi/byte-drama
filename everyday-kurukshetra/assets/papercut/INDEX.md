@@ -28,3 +28,27 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | prop_slip_boat (crossed-out phone, folds into a boat) | `prop_slip_boat.blend` | ![prop_slip_boat](previews/prop_slip_boat.jpg) | episode 5 | |
 | prop_slip_plane (calendar, folds into a plane) | `prop_slip_plane.blend` | ![prop_slip_plane](previews/prop_slip_plane.jpg) | episode 5 | |
 | prop_slip_flower (5, folds into a flower) | `prop_slip_flower.blend` | ![prop_slip_flower](previews/prop_slip_flower.jpg) | episode 5 | |
+| char_lead_red (variant of char_lead: red top) | `char_lead_red.blend` | ![char_lead_red](previews/char_lead_red.jpg) | episode 6 | |
+| char_brother (variant of char_base: a boy of 9, larger head, messy short hair; place him at .74 size) | `char_brother.blend` | ![char_brother](previews/char_brother.jpg) | episode 6 | |
+| room_home (bedroom doorway from the terrace, steel cupboard inside) | `room_home.blend` | ![room_home](previews/room_home.jpg) | episode 6 | |
+| prop_door (bedroom door, turns on its hinge) | `prop_door.blend` | ![prop_door](previews/prop_door.jpg) | episode 6 | |
+| prop_pages (her presentation notes) | `prop_pages.blend` | ![prop_pages](previews/prop_pages.jpg) | episode 6 | |
+| char_amma (Meera's mother: sari, long plait, bindi) | `char_amma.blend` | ![char_amma](previews/char_amma.jpg) | episode 6 | |
+| char_dadi (her grandmother: sari, grey bun, round glasses) | `char_dadi.blend` | ![char_dadi](previews/char_dadi.jpg) | episode 6 | |
+| room_terrace (bench, parapet, plants, houses, afternoon) | `room_terrace.blend` | ![room_terrace](previews/room_terrace.jpg) | episode 6 | |
+| prop_peas (steel plate of pea pods) | `prop_peas.blend` | ![prop_peas](previews/prop_peas.jpg) | episode 6 | |
+| prop_pod (one pea pod) | `prop_pod.blend` | ![prop_pod](previews/prop_pod.jpg) | episode 6 | |
+| char_farah (Meera's teammate: teal top, brown waves) | `char_farah.blend` | ![char_farah](previews/char_farah.jpg) | episode 6 | |
+| char_student_a (student: cream top, short hair) | `char_student_a.blend` | ![char_student_a](previews/char_student_a.jpg) | episode 6 | |
+| char_student_b (student: blue top, plait) | `char_student_b.blend` | ![char_student_b](previews/char_student_b.jpg) | episode 6 | |
+| char_student_c (student: terracotta top, brown swept hair) | `char_student_c.blend` | ![char_student_c](previews/char_student_c.jpg) | episode 6 | |
+| char_student_d (student: pale sage top, bob) | `char_student_d.blend` | ![char_student_d](previews/char_student_d.jpg) | episode 6 | |
+| prop_cupboard (steel cupboard) | `prop_cupboard.blend` | ![prop_cupboard](previews/prop_cupboard.jpg) | episode 6 | |
+| room_bedroom (Meera's bedroom wall and window) | `room_bedroom.blend` | ![room_bedroom](previews/room_bedroom.jpg) | episode 6 | |
+| room_hall (college hall stage with a screen, two slides) | `room_hall.blend` | ![room_hall](previews/room_hall.jpg) | episode 6 | |
+| prop_lectern (wooden lectern) | `prop_lectern.blend` | ![prop_lectern](previews/prop_lectern.jpg) | episode 6 | |
+| room_seats (the hall seen from the stage, stepped rows) | `room_seats.blend` | ![room_seats](previews/room_seats.jpg) | episode 6 | |
+| prop_eye (huge paper eye; its middle moves) | `prop_eye.blend` | ![prop_eye](previews/prop_eye.jpg) | episode 6 | |
+| room_steps (college steps, people sit at 0) | `room_steps.blend` | ![room_steps](previews/room_steps.jpg) | episode 6 | |
+| prop_bottle (water bottle) | `prop_bottle.blend` | ![prop_bottle](previews/prop_bottle.jpg) | episode 6 | |
+| prop_clicker (slide clicker) | `prop_clicker.blend` | ![prop_clicker](previews/prop_clicker.jpg) | episode 6 | |

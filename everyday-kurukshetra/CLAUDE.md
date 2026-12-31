@@ -48,6 +48,10 @@ Rules:
   episode it's used in, and its licence if downloaded.
 - Read the style file for the current style before building.
 
+## Standing rule for every video
+
+Realism: every situation, line of dialogue and prop must be something an average person meets in day-to-day life. No labels, props or lines that exist only to explain the story to the viewer. If viewers need the information, give it through natural dialogue or action. Only things clearly shown as a character's imagination are exempt.
+
 ## Standing rules for every Short
 
 Check each new script and render against these. Refer to them by number.

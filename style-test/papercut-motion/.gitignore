@@ -1,0 +1,4 @@
+# Mixamo licence: free to use in films, but the motion files themselves must not be shared
+clips/
+*.fbx
+__pycache__/

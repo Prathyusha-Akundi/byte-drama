@@ -182,6 +182,7 @@ def overlays(script, d):
             a = b
     for beat, long_, words in script.get("LABELS", []):  # a small "Friday", from a beat
         a = d["beats"][beat] + (.15 if beat in script.get("WIPES", ()) else 0); show(a, a + long_, [words], "anton.ttf", 66, 372, 0, colours=((58, 44, 36), YELLOW), tag=True); out[-1].at_once = True
+    for a, b, args, kw in script["TEXTS"](t, SimpleNamespace(**d["beats"])) if "TEXTS" in script else (): show(a, b, *args, **kw); out[-1].at_once = True  # an episode's own verse and credit
     verse = [t[l[1]] for l in script["LINES"] if l[0] == "verse"]
     if not verse: return out  # only part of a film so far: no verse, no end credit
     mid = script.get("VERSE_X", MID)  # the middle of the verse words, when they stand beside her

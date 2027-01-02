@@ -15,11 +15,20 @@ PEOPLE = dict(
     char_lead_v2=dict(skin='lead', top='top', collar='collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='collar'),      # char_lead with the faces made for episode 5
     char_lead_pink=dict(skin='lead', top='pink', collar='pink_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='pink_collar', puff=1),
     char_lead_red=dict(skin='lead', top='red', collar='red', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', puff=1, fill=1),
+    char_lead_peach=dict(skin='lead', top='peach', collar='peach_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', fill=1),
+    char_lead_lavender=dict(skin='lead', top='lavender', collar='lavender_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', fill=1),
+    char_lead_mint=dict(skin='lead', top='mint', collar='mint_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', fill=1),
+    char_lead_yellow=dict(skin='lead', top='mustard', collar='mustard_collar', legs='jeans', hair='hair', style='curls', width=1, jaw=1, lip='lip', brow=1, stud='note', fill=1),
     char_brother=dict(skin='lead', top='mustard', collar='mustard_collar', legs='jeans', hair='hair', style='boy', width=.86, jaw=1.06, lip='man_lip', brow=.9, flat=1, head=(1.44, .757)),      # a child: place him at about .74 size
     char_amma=dict(skin='lead', top='olive', collar='olive_collar', legs='cafe_low', hair='hair', style='plait', width=1.06, jaw=1.08, lip='man_lip', brow=.9, stud='mustard', sari=('cafe_low', 'mustard'), bindi=1),
     char_dadi=dict(skin='friend', top='faint', collar='faint', legs='cup', hair='grey_hair', style='bun', width=1.02, jaw=1.10, lip='man_lip', brow=.8, stud='mustard', sari=('cup', 'olive'), glasses=1),
+    char_dadi_yellow=dict(skin='friend', top='cafe_low', collar='cafe_low', legs='note', hair='grey_hair', style='bun', width=1.02, jaw=1.10, lip='man_lip', brow=.8, stud='mustard', sari=('note', 'blue'), glasses=1),
+    char_dadi_pink=dict(skin='friend', top='olive', collar='olive_collar', legs='pink', hair='grey_hair', style='bun', width=1.02, jaw=1.10, lip='man_lip', brow=.8, stud='mustard', sari=('pink', 'red'), glasses=1),
+    char_brother_blue=dict(skin='lead', top='blue', collar='blue', legs='trousers', hair='hair', style='boy', width=.86, jaw=1.06, lip='man_lip', brow=.9, flat=1, head=(1.44, .757)),
+    char_brother_green=dict(skin='lead', top='green', collar='green', legs='jeans', hair='hair', style='boy', width=.86, jaw=1.06, lip='man_lip', brow=.9, flat=1, head=(1.44, .757)),
     char_friend=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='hair', style='bob', width=1, jaw=1.06, lip='lip', brow=.95, stud='orange'),
     char_farah=dict(skin='friend', top='teal', collar='teal_collar', legs='trousers', hair='brown_hair', style='waves', width=1, jaw=1.04, lip='lip', brow=.9, stud='mustard'),
+    char_riya=dict(skin='colleague', top='plum', collar='plum_collar', legs='trousers', hair='brown_hair', style='long', width=1, jaw=1.09, lip='lip', brow=1.1, hoops='mustard'),
     # students for the hall, in muted colours
     char_student_a=dict(skin='base', top='plain', collar='plain', legs='trousers', hair='hair', style='boy', width=1.08, jaw=1.08, lip='man_lip', brow=1.1, flat=1),
     char_student_b=dict(skin='colleague', top='faint', collar='faint', legs='jeans', hair='hair', style='plait', width=1, jaw=1.03, lip='lip', brow=.9, stud='mustard'),
@@ -28,8 +37,8 @@ PEOPLE = dict(
     char_colleague=dict(skin='colleague', top='mustard', collar='mustard_collar', legs='jeans', hair='brown_hair', style='waves', width=1, jaw=1.10, lip='lip', brow=.9, buttons=1),
     char_manager=dict(skin='manager', top='olive', collar='olive_collar', legs='trousers', hair='hair', style='swept', width=1.16, jaw=1.17, lip='man_lip', brow=1.35, buttons=1, flat=1, beard=1))
 # face pieces: brows (inner end up, outer end up, middle up); lids (how far down, how much the outer corner droops)
-BROWS = dict(neutral=(0, 0, 0), raised=(.009, .007, .003), worried=(.012, -.003, .001), hurt=(.014, -.007, .001), firm=(-.001, .001, .001), happy=(.005, .003, .003), sly=(-.002, .007, .002), trapped=(.0085, .0015, .002), vexed=(-.0020, .0004, .0006))
-LIDS = dict(wide=(.08, 0), open=(.22, 0), soft=(.34, .15), tired=(.55, .55), hurt=(.42, 1), half=(.70, .3), shut=(1.22, .2))
+BROWS = dict(neutral=(0, 0, 0), raised=(.009, .007, .003), worried=(.012, -.003, .001), hurt=(.014, -.007, .001), firm=(-.001, .001, .001), happy=(.005, .003, .003), sly=(-.002, .007, .002), trapped=(.0085, .0015, .002), vexed=(-.0020, .0004, .0006), angry=(-.0095, .0065, .0005))
+LIDS = dict(wide=(.08, 0), open=(.22, 0), soft=(.34, .15), tired=(.55, .55), hurt=(.42, 1), half=(.70, .3), shut=(1.22, .2), glare=(.36, -1))
 MOUTHS = dict(  # where the lips meet, upper lip, lower lip, how far open
     flat=([(-.0245, 0), (-.011, .0010), (0, -.0004), (.011, .0010), (.0245, 0)], 1, 1, 0),
     worried=([(-.0240, -.0050), (-.012, .0004), (0, .0012), (.012, .0004), (.0240, -.0050)], .9, 1, 0),
@@ -44,7 +53,8 @@ MOUTHS = dict(  # where the lips meet, upper lip, lower lip, how far open
     talk1=([(-.0235, .0010), (-.012, .0016), (0, .0008), (.012, .0016), (.0235, .0010)], .95, 1, .30),
     talk2=([(-.0225, .0010), (-.011, .0020), (0, .0012), (.011, .0020), (.0225, .0010)], .95, 1, .62),
     talk3=([(-.0230, .0014), (-.012, .0030), (0, .0024), (.012, .0030), (.0230, .0014)], .95, 1, 1.0),
-    talk4=([(-.0145, .0010), (-.008, .0026), (0, .0022), (.008, .0026), (.0145, .0010)], 1.1, 1.1, .72))
+    talk4=([(-.0145, .0010), (-.008, .0026), (0, .0022), (.008, .0026), (.0145, .0010)], 1.1, 1.1, .72),
+    shout=([(-.0265, -.0008), (-.0165, .0028), (0, .0032), (.0165, .0028), (.0265, -.0008)], .95, 1.05, 1.25))
 GAZE = [(x, y) for x in (-2, -1, 0, 1, 2) for y in (-3, -2, -1, 0, 1)]
 HAIRLINE = [(e * x, y, z) for e in (-1, 1) for x, y, z in ((.054, -.0640, .100), (.074, -.0585, .070), (.084, -.034, .030))]      # closes the gap between forehead and hair
 HANDS = dict(type_a=(.30, 0), type_b=(.30, 2), rest=(.16, None), hold=(.62, None), tap=(.75, None), grip=(.69, None))       # finger curl, lifted finger
@@ -176,6 +186,8 @@ class Person:
             for e in (-1, 1):
                 sheet('ear', [V((e * x, y, z)) for x, y, z in ((.0785, -.008, .012), (.098, .016, .016), (.095, .018, -.008), (.081, -.002, -.034), (.086, .004, -.006))], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], s.skin, HEAD, .003)
                 if s.k.get('stud'): hull('stud', [V((e * .088, -.006, -.034)) + V(d) * .0075 for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))], s.k['stud'], HEAD)
+                if s.k.get('hoops'):
+                    a = [pi / 2 + i * pi / 7 for i in range(15)]; strip('hoop', [HEAD @ V((e * (.097 + .020 * cos(q)), -.042, -.062 + .024 * sin(q))) for q in a], [V((0, -1, 0))] * 15, [.0062] * 15, s.k['hoops'], 0, .0030)
         s.on('head', lambda: sheet('face', pts, fs, s.skin, HEAD)); s.on('head', ears)
         h3 = HEAD.to_3x3(); frames = {}
         for e in (-1, 1):
@@ -300,6 +312,23 @@ class Person:
                     strip('bob', [V(p) for p in q], [V((e, -.35 + i * .25, 0))] * 4, (.040, .050, .050, .040), s.k['hair'], .20, .0026)
             s.on('hair' + t, side)
         s.on('hairB', lambda: [strip('bob', [V(((i - 3) * .030, .098, z0 + .03)), V(((i - 3) * .036, .126, .67)), V(((i - 3) * .036, .112, .575))], [V(((i - 3) * .1, 1, 0))] * 3, (.046, .050, .040), s.k['hair'], .20, .0026) for i in range(7)])
+
+    def long(s):
+        """Straight, loose and long, in front of the shoulders and down the back, with a fringe swept to one side."""
+        s.cap(HAIRLINE); s.crown(-.02); z0 = .735
+        def fringe():
+            for i in range(3):
+                q = [((.030 - i * .012, -.050, .140), (0, -.5, 1)), ((.006 - i * .012, -.0830, .116), (0, -1, .5)), ((-.040 - i * .006, -.0800, .082 + i * .010), (-.4, -1, .2)), ((-.082 - i * .002, -.0560, .036 + i * .012), (-.9, -.6, 0))]
+                strip('fringe', [HEAD @ V(p) + V((0, -.002 * i, 0)) for p, _ in q], [V(o) for _, o in q], [.020, .034, .032, .014], s.k['hair'], .18, .0024)
+            for e in (-1, 1): strip('temple', [HEAD @ V((e * x, y, z)) for x, y, z in ((.066, -.056, .092), (.083, -.046, .050), (.090, -.030, .004), (.092, -.018, -.040))], [V((e * .7, -.8, 0))] * 4, [.022, .034, .034, .024], s.k['hair'], .18, .0024)
+        s.on('head', fringe)
+        for t, e in (('R', -1), ('L', 1)):
+            def side():
+                for i, (x, y, tip) in enumerate(((.104, -.030, .440), (.114, -.008, .425), (.118, .020, .415), (.112, .048, .410))):
+                    front = max(0, 1 - i * .5); q = [(e * .100, y * .7 - .004, z0 + .035), (e * (x + .004), y - .006, .670), (e * (x + .012), y - .030 * front, .585), (e * (x + .002), y - .085 * front - .01, .500), (e * (x - .012), y - .090 * front - .01, tip)]
+                    strip('long', [V(p) for p in q], [V((e, -1.5 + i * .5, 0))] * 5, (.044, .060, .068, .062, .026), s.k['hair'], .20, .0026)
+            s.on('hair' + t, side)
+        s.on('hairB', lambda: [strip('long', [V(((i - 3) * .020, .088, z0 + .02)), V(((i - 3) * .034, .120, .66)), V(((i - 3) * .040, .140, .54)), V(((i - 3) * .039, .135, .40 + .008 * (i % 2)))], [V(((i - 3) * .1, 1, 0))] * 4, (.046, .052, .052, .030), s.k['hair'], .20, .0026) for i in range(7)])
 
     def bun(s):
         """Parted in the middle and tied low at the back."""

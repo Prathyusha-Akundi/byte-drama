@@ -20,7 +20,7 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | prop_report (20% to 100%) | `prop_report.blend` | ![prop_report](previews/prop_report.jpg) | episode 4 | |
 | prop_call_card (holds one person) | `prop_call_card.blend` | ![prop_call_card](previews/prop_call_card.jpg) | episode 4 | |
 | prop_call_card_v2 (variant of prop_call_card: dark screen with call buttons) | `prop_call_card_v2.blend` | ![prop_call_card_v2](previews/prop_call_card_v2.jpg) | episode 4 rebuilt | |
-| room_cafe (window, shelf, lamp) | `room_cafe.blend` | ![room_cafe](previews/room_cafe.jpg) | episode 5 | |
+| room_cafe (window, shelf, lamp) | `room_cafe.blend` | ![room_cafe](previews/room_cafe.jpg) | episode 5, Sorry | |
 | prop_table (variant of prop_desk: café table) | `prop_table.blend` | ![prop_table](previews/prop_table.jpg) | episode 5 | |
 | prop_clock (hour, minute and second hands turn) | `prop_clock.blend` | ![prop_clock](previews/prop_clock.jpg) | episode 5 | |
 | prop_envelope (money envelope: fat, half or limp) | `prop_envelope.blend` | ![prop_envelope](previews/prop_envelope.jpg) | episode 5 | |
@@ -38,10 +38,10 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | room_terrace (bench, parapet, plants, houses, afternoon) | `room_terrace.blend` | ![room_terrace](previews/room_terrace.jpg) | episode 6 | |
 | prop_peas (steel plate of pea pods) | `prop_peas.blend` | ![prop_peas](previews/prop_peas.jpg) | episode 6 | |
 | prop_pod (one pea pod) | `prop_pod.blend` | ![prop_pod](previews/prop_pod.jpg) | episode 6 | |
-| char_farah (Meera's teammate: teal top, brown waves) | `char_farah.blend` | ![char_farah](previews/char_farah.jpg) | episode 6 | |
+| char_farah (Meera's teammate: teal top, brown waves) | `char_farah.blend` | ![char_farah](previews/char_farah.jpg) | episode 6, Sorry | |
 | char_student_a (student: cream top, short hair) | `char_student_a.blend` | ![char_student_a](previews/char_student_a.jpg) | episode 6 | |
 | char_student_b (student: blue top, plait) | `char_student_b.blend` | ![char_student_b](previews/char_student_b.jpg) | episode 6 | |
-| char_student_c (student: terracotta top, brown swept hair) | `char_student_c.blend` | ![char_student_c](previews/char_student_c.jpg) | episode 6 | |
+| char_student_c (student: terracotta top, brown swept hair) | `char_student_c.blend` | ![char_student_c](previews/char_student_c.jpg) | episode 6, Sorry | |
 | char_student_d (student: pale sage top, bob) | `char_student_d.blend` | ![char_student_d](previews/char_student_d.jpg) | episode 6 | |
 | prop_cupboard (steel cupboard) | `prop_cupboard.blend` | ![prop_cupboard](previews/prop_cupboard.jpg) | episode 6 | |
 | room_bedroom (Meera's bedroom wall and window) | `room_bedroom.blend` | ![room_bedroom](previews/room_bedroom.jpg) | episode 6 | |
@@ -52,3 +52,45 @@ Built by the scripts in `engine/papercut/`: `materials.py`, `people.py`, `things
 | room_steps (college steps, people sit at 0) | `room_steps.blend` | ![room_steps](previews/room_steps.jpg) | episode 6 | |
 | prop_bottle (water bottle) | `prop_bottle.blend` | ![prop_bottle](previews/prop_bottle.jpg) | episode 6 | |
 | prop_clicker (slide clicker) | `prop_clicker.blend` | ![prop_clicker](previews/prop_clicker.jpg) | episode 6 | |
+| char_riya (plum top, long straight brown hair, gold hoops; can look embarrassed and angry) | `char_riya.blend` | ![char_riya](previews/char_riya.jpg) | Sorry | |
+| prop_phone_chat (variant of prop_phone: held upright, chat on the front, camera on the back) | `prop_phone_chat.blend` | ![prop_phone_chat](previews/prop_phone_chat.jpg) | Sorry | |
+| char_lead_peach (variant of char_lead: peach top) | `char_lead_peach.blend` | ![char_lead_peach](previews/char_lead_peach.jpg) | Sorry | |
+| char_lead_lavender (variant of char_lead: lavender top) | `char_lead_lavender.blend` | ![char_lead_lavender](previews/char_lead_lavender.jpg) | Sorry | |
+| char_lead_mint (variant of char_lead: mint top) | `char_lead_mint.blend` | ![char_lead_mint](previews/char_lead_mint.jpg) | Sorry | |
+| char_lead_yellow (variant of char_lead: mustard top) | `char_lead_yellow.blend` | ![char_lead_yellow](previews/char_lead_yellow.jpg) | Sorry | |
+| room_sitting (sitting room, with an open doorway to a divan where two can sit) | `room_sitting.blend` | ![room_sitting](previews/room_sitting.jpg) | Sorry | |
+| room_kitchen (kitchen wall; place it at .66 size) | `room_kitchen.blend` | ![room_kitchen](previews/room_kitchen.jpg) | Sorry | |
+| room_dinner (variant of room_cafe: restaurant in the evening) | `room_dinner.blend` | ![room_dinner](previews/room_dinner.jpg) | Sorry | |
+| room_shop (earring shop) | `room_shop.blend` | ![room_shop](previews/room_shop.jpg) | Sorry | |
+| room_auto (inside an auto, the street behind) | `room_auto.blend` | ![room_auto](previews/room_auto.jpg) | Sorry | |
+| prop_mirror (round mirror on a stand) | `prop_mirror.blend` | ![prop_mirror](previews/prop_mirror.jpg) | Sorry | |
+| prop_phone_contact (contact photo; the name strip peels off the number) | `prop_phone_contact.blend` | ![prop_phone_contact](previews/prop_phone_contact.jpg) | Sorry | |
+| prop_thumb (paper thumbs-up) | `prop_thumb.blend` | ![prop_thumb](previews/prop_thumb.jpg) | Sorry | |
+| prop_peace (paper peace sign) | `prop_peace.blend` | ![prop_peace](previews/prop_peace.jpg) | Sorry | |
+| prop_sorry (big letters, each folds down by itself) | `prop_sorry.blend` | ![prop_sorry](previews/prop_sorry.jpg) | Sorry | |
+| prop_slip_sorry (one message as a slip) | `prop_slip_sorry.blend` | ![prop_slip_sorry](previews/prop_slip_sorry.jpg) | Sorry | |
+| prop_book (thick old Ramayana, open; title on the front cover; one page turns) | `prop_book.blend` | ![prop_book](previews/prop_book.jpg) | Sorry | |
+| char_dadi_yellow (variant of char_dadi: terracotta blouse, pale yellow sari) | `char_dadi_yellow.blend` | ![char_dadi_yellow](previews/char_dadi_yellow.jpg) | Sorry | |
+| char_dadi_pink (variant of char_dadi: olive blouse, pink sari) | `char_dadi_pink.blend` | ![char_dadi_pink](previews/char_dadi_pink.jpg) | Sorry | |
+| char_brother_blue (variant of char_brother: blue top) | `char_brother_blue.blend` | ![char_brother_blue](previews/char_brother_blue.jpg) | Sorry | |
+| char_brother_green (variant of char_brother: green top) | `char_brother_green.blend` | ![char_brother_green](previews/char_brother_green.jpg) | Sorry | |
+| char_lead_standing (new: the lead in a red top and jeans, built to stand, kick and lean, with fuller hair at the back; can wink) | `char_lead_standing.blend` | ![char_lead_standing](previews/char_lead_standing.jpg) | The Hand | |
+| char_crowd_aunty (olive blouse, peach sari, bindi, short bun) | `char_crowd_aunty.blend` | ![char_crowd_aunty](previews/char_crowd_aunty.jpg) | The Hand | |
+| char_crowd_aunty2 (grey plait, round glasses, blue sari) | `char_crowd_aunty2.blend` | ![char_crowd_aunty2](previews/char_crowd_aunty2.jpg) | The Hand | |
+| char_crowd_uncle (olive shirt, moustache and small beard) | `char_crowd_uncle.blend` | ![char_crowd_uncle](previews/char_crowd_uncle.jpg) | The Hand | |
+| char_crowd_friend (teal top, straight hair with a fringe) | `char_crowd_friend.blend` | ![char_crowd_friend](previews/char_crowd_friend.jpg) | The Hand | |
+| char_crowd_girl (blue top, topknot) | `char_crowd_girl.blend` | ![char_crowd_girl](previews/char_crowd_girl.jpg) | The Hand | |
+| char_crowd_colleague (mustard shirt, brown ponytail) | `char_crowd_colleague.blend` | ![char_crowd_colleague](previews/char_crowd_colleague.jpg) | The Hand | |
+| char_crowd_man (white shirt, brown hair swept up) | `char_crowd_man.blend` | ![char_crowd_man](previews/char_crowd_man.jpg) | The Hand | |
+| char_crowd_boy (peach shirt, spiky hair, glasses) | `char_crowd_boy.blend` | ![char_crowd_boy](previews/char_crowd_boy.jpg) | The Hand | |
+
+## Made by code in `style-test/papercut-motion/`, not in the library
+
+Used in The Hand. The scripts that built its people are there too: `body.py` and `hair.py` (the lead), `crowd2.py` (the crowd, each with a face of their own).
+
+| Piece | Where | What it does |
+|---|---|---|
+| Judgment sheet | `judge.py`, `Paper` in `still.py` | A sheet with words on it that folds into a pointed plane and crushes into a ball |
+| Wink | `add_wink` in `previs2.py` | The lead's winking eye |
+| Hand poses | `hand.py` | Grab, flick, stop, fist |
+| Mixamo motion | `read_fbx.py`, `clips/` | Puts a Mixamo move on our people. Free to use in films; the motion files must never be shared, so they stay out of git |

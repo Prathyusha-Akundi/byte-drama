@@ -1,0 +1,178 @@
+{
+ "lines": {
+  "ask": {
+   "a": 0,
+   "b": 1.37
+  },
+  "know": {
+   "a": 1.37,
+   "b": 4.88
+  },
+  "tomorrow": {
+   "a": 4.95,
+   "b": 7.67
+  },
+  "mind": {
+   "a": 8.217,
+   "b": 13.847000000000001
+  },
+  "month": {
+   "a": 15.434000000000001,
+   "b": 19.594
+  },
+  "why": {
+   "a": 21.334,
+   "b": 29.114
+  },
+  "story": {
+   "a": 32.934,
+   "b": 40.384
+  },
+  "asked": {
+   "a": 40.784,
+   "b": 43.564
+  },
+  "laughs": {
+   "a": 43.934,
+   "b": 44.814
+  },
+  "answer": {
+   "a": 45.084,
+   "b": 49.664
+  },
+  "promise": {
+   "a": 51.584,
+   "b": 54.964000000000006
+  },
+  "hi": {
+   "a": 58.55100000000001,
+   "b": 63.30100000000001
+  },
+  "together": {
+   "a": 63.66700000000001,
+   "b": 65.71700000000001
+  },
+  "cant": {
+   "a": 66.40100000000001,
+   "b": 67.33100000000002
+  },
+  "serious": {
+   "a": 67.70100000000002,
+   "b": 73.60100000000003
+  },
+  "are": {
+   "a": 74.23400000000002,
+   "b": 75.37400000000002
+  }
+ },
+ "shots": [
+  {
+   "name": "ask1",
+   "a": 0,
+   "b": 4.9325
+  },
+  {
+   "name": "shop",
+   "a": 4.9325,
+   "b": 8.08025
+  },
+  {
+   "name": "ask3",
+   "a": 8.08025,
+   "b": 15.037250000000002
+  },
+  {
+   "name": "ask4",
+   "a": 15.037250000000002,
+   "b": 20.899
+  },
+  {
+   "name": "snap",
+   "a": 20.899,
+   "b": 31.979
+  },
+  {
+   "name": "read",
+   "a": 31.979,
+   "b": 40.684
+  },
+  {
+   "name": "boy",
+   "a": 40.684,
+   "b": 43.8415
+  },
+  {
+   "name": "dadi",
+   "a": 43.8415,
+   "b": 45.0165
+  },
+  {
+   "name": "reach",
+   "a": 45.0165,
+   "b": 51.104
+  },
+  {
+   "name": "answer",
+   "a": 51.104,
+   "b": 57.654250000000005
+  },
+  {
+   "name": "sweet",
+   "a": 57.654250000000005,
+   "b": 66.23000000000002
+  },
+  {
+   "name": "cant",
+   "a": 66.23000000000002,
+   "b": 67.60850000000002
+  },
+  {
+   "name": "drop",
+   "a": 67.60850000000002,
+   "b": 74.07575000000003
+  },
+  {
+   "name": "are",
+   "a": 74.07575000000003,
+   "b": 80.75100000000002
+  }
+ ],
+ "beats": {
+  "ask1": 0.0,
+  "falter": 1.25,
+  "on": 1.5833333333333333,
+  "amount": 3.8333333333333335,
+  "send": 4.666666666666667,
+  "shop": 4.916666666666667,
+  "ask3": 7.833333333333333,
+  "up1": 14.0,
+  "ask4": 15.083333333333334,
+  "sent4": 19.5,
+  "dinner": 19.833333333333332,
+  "snap": 21.25,
+  "frozen": 29.166666666666668,
+  "sorry": 31.166666666666668,
+  "read": 32.75,
+  "tell": 36.5,
+  "boy": 40.583333333333336,
+  "dadi": 43.75,
+  "reach": 45.083333333333336,
+  "fold": 50.083333333333336,
+  "answer": 51.416666666666664,
+  "sent5": 55.0,
+  "card": 55.666666666666664,
+  "press": 56.5,
+  "sweet": 58.416666666666664,
+  "cant": 65.83333333333333,
+  "drop": 67.58333333333333,
+  "are": 73.66666666666667,
+  "up2": 75.91666666666667,
+  "join": 77.33333333333333,
+  "end": 80.75
+ },
+ "silences": [],
+ "fine": [],
+ "thoughts": {},
+ "dur": 80.75100000000002,
+ "source": "# \"Sorry\", the shorter cut, after feedback on 2 January 2027. It uses the pictures and voices of ../sorry, the full version, and only leaves parts out.\nimport runpy\nfrom pathlib import Path\nfull = runpy.run_path(Path(__file__).parent / \"../sorry/script.py\")\nglobals().update({k: full[k] for k in (\"STYLE\", \"SANSKRIT\", \"GLOSS\", \"EVEN\", \"LEAD\", \"WAIVED\", \"WIPES\", \"TEXTS\", \"silences\")})\nTHUMB = [(\"SORRY...\", 365, 500, \"#ffffff\"), (\"WHEN WILL YOU\", 878, 330, \"#ffd628\"), (\"PAY ME BACK?\", 1243, 360, \"#ffd628\")]\n\n# the poses left out, 12 a second: first one out, first one back in\nCUTS = [(94, 185),   # the whole \"Two days later\" exchange\n        (272, 306),  # \"What if she gets angry with me?\" The paper sweep now lands on her worried face\n        (889, 904)]  # \"It's really urgent.\" Her head turn stays, as a breath\nnew = lambda p: p - sum(min(max(p - a, 0), b - a) for a, b in CUTS)  # a pose or moment of the full film -> here\ndef old(n):\n    for a, b in CUTS: n += (b - a) * (n >= a)\n    return n\nat = lambda t: new(t * 12) / 12\nEND = at(full[\"END\"])\n\nROWS = []\nfor start, shot, name, words, (file, a, z), caption, more in full[\"ROWS\"]:\n    if name in (\"check\", \"week\", \"what\"): continue\n    f = \"../sorry/\" + file\n    if name == \"hi\":  # two lines now, without the one between them\n        ROWS += [(at(start), shot, \"hi\", \"Hi! Long time, yaar! Listen, can you send me fifteen thousand?\", (f, a, 21.60), caption[:3], more[:2]),\n                 (at(start + 23.20 - a), shot, \"together\", \"I'll return everything together, pakka!\", (f, 23.20, z), caption[4:], (more[4] - 23.20 + a,))]\n    else: ROWS.append((at(start), shot, name, words, (f, a, z), caption, more))\nNEXT = [r[0] for r in ROWS[1:]] + [END]\nLINES = [(shot, name, words, clip, round(after - start - (clip[2] - clip[1]), 3), cap) for (start, shot, name, words, clip, cap, _), after in zip(ROWS, NEXT)]\nCAPTION_AT = {name: tuple(start + x for x in more) for start, _, name, *_, more in ROWS if more}\nRAISE = full[\"RAISE\"] | dict(together=712)\nLABELS = [(\"ask3\", 1.1, \"Ten days later\"), (\"ask4\", 1.6, \"One month later\"), (\"sweet\", 1.1, \"Three months later\")]  # \"One month later\" stays over \"Hey, sorry...\"\n\n\ndef beats(t): return {k: at(x) for k, x in full[\"beats\"](t).items() if k not in (\"ask2\", \"auto\", \"freeze\", \"undo\")}\n"
+}

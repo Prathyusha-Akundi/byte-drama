@@ -1,0 +1,202 @@
+{
+ "lines": {
+  "ask": {
+   "a": 0,
+   "b": 1.37
+  },
+  "know": {
+   "a": 1.37,
+   "b": 4.88
+  },
+  "tomorrow": {
+   "a": 4.95,
+   "b": 7.67
+  },
+  "check": {
+   "a": 8.1,
+   "b": 11.74
+  },
+  "week": {
+   "a": 12.0,
+   "b": 15.3
+  },
+  "mind": {
+   "a": 15.8,
+   "b": 21.43
+  },
+  "what": {
+   "a": 23.667,
+   "b": 25.377020833333336
+  },
+  "month": {
+   "a": 25.850020833333335,
+   "b": 30.010020833333336
+  },
+  "why": {
+   "a": 31.750020833333334,
+   "b": 39.53002083333333
+  },
+  "story": {
+   "a": 43.35002083333333,
+   "b": 50.800020833333335
+  },
+  "asked": {
+   "a": 51.20002083333333,
+   "b": 53.980020833333334
+  },
+  "laughs": {
+   "a": 54.35002083333333,
+   "b": 55.230020833333334
+  },
+  "answer": {
+   "a": 55.50002083333334,
+   "b": 60.080020833333336
+  },
+  "promise": {
+   "a": 62.00002083333334,
+   "b": 65.38002083333333
+  },
+  "hi": {
+   "a": 68.96702083333334,
+   "b": 77.36702083333334
+  },
+  "cant": {
+   "a": 78.06702083333334,
+   "b": 78.99702083333335
+  },
+  "serious": {
+   "a": 79.36702083333336,
+   "b": 85.26702083333336
+  },
+  "are": {
+   "a": 85.90002083333336,
+   "b": 87.04002083333336
+  }
+ },
+ "shots": [
+  {
+   "name": "ask1",
+   "a": 0,
+   "b": 4.9325
+  },
+  {
+   "name": "shop",
+   "a": 4.9325,
+   "b": 7.9925
+  },
+  {
+   "name": "ask2",
+   "a": 7.9925,
+   "b": 11.935
+  },
+  {
+   "name": "auto",
+   "a": 11.935,
+   "b": 15.675
+  },
+  {
+   "name": "ask3",
+   "a": 15.675,
+   "b": 23.10775
+  },
+  {
+   "name": "ask4",
+   "a": 23.10775,
+   "b": 31.315020833333335
+  },
+  {
+   "name": "snap",
+   "a": 31.315020833333335,
+   "b": 42.395020833333334
+  },
+  {
+   "name": "read",
+   "a": 42.395020833333334,
+   "b": 51.10002083333333
+  },
+  {
+   "name": "boy",
+   "a": 51.10002083333333,
+   "b": 54.25752083333334
+  },
+  {
+   "name": "dadi",
+   "a": 54.25752083333334,
+   "b": 55.432520833333335
+  },
+  {
+   "name": "reach",
+   "a": 55.432520833333335,
+   "b": 61.520020833333334
+  },
+  {
+   "name": "answer",
+   "a": 61.520020833333334,
+   "b": 68.07027083333334
+  },
+  {
+   "name": "sweet",
+   "a": 68.07027083333334,
+   "b": 77.89202083333335
+  },
+  {
+   "name": "cant",
+   "a": 77.89202083333335,
+   "b": 79.27452083333336
+  },
+  {
+   "name": "drop",
+   "a": 79.27452083333336,
+   "b": 85.74177083333336
+  },
+  {
+   "name": "are",
+   "a": 85.74177083333336,
+   "b": 92.41702083333335
+  }
+ ],
+ "beats": {
+  "ask1": 0,
+  "falter": 1.25,
+  "on": 1.5833333333333333,
+  "amount": 3.8333333333333335,
+  "send": 4.666666666666667,
+  "shop": 4.916666666666667,
+  "ask2": 7.833333333333333,
+  "auto": 11.833333333333334,
+  "ask3": 15.416666666666666,
+  "up1": 21.583333333333332,
+  "ask4": 22.666666666666668,
+  "freeze": 23.5,
+  "undo": 25.5,
+  "sent4": 29.916666666666668,
+  "dinner": 30.25,
+  "snap": 31.666666666666668,
+  "frozen": 39.583333333333336,
+  "sorry": 41.583333333333336,
+  "read": 43.166666666666664,
+  "tell": 46.916666666666664,
+  "boy": 51.0,
+  "dadi": 54.166666666666664,
+  "reach": 55.5,
+  "fold": 60.5,
+  "answer": 61.833333333333336,
+  "sent5": 65.41666666666667,
+  "card": 66.08333333333333,
+  "press": 66.91666666666667,
+  "sweet": 68.83333333333333,
+  "cant": 77.5,
+  "drop": 79.25,
+  "are": 85.33333333333333,
+  "up2": 87.58333333333333,
+  "join": 89.0,
+  "end": 92.41666666666667
+ },
+ "silences": [],
+ "fine": [],
+ "thoughts": {
+  "what": 1
+ },
+ "dur": 92.41702083333335,
+ "source": "# \"Sorry\". Valmiki Ramayana 4.30.71: never the Gita. Style: papercut. The story is in screenplay.md.\nSTYLE = \"papercut\"\nSANSKRIT = [\"\u0906\u0936\u093e\u0902 \u0938\u0902\u0936\u094d\u0930\u0941\u0924\u094d\u092f \u092f\u094b \u0939\u0928\u094d\u0924\u093f \u0938 \u0932\u094b\u0915\u0947 \u092a\u0941\u0930\u0941\u0937\u093e\u0927\u092e\u0903\"]  # the second half of the verse. Shown small while Dadi tells the story; nobody recites it\nTHUMB = [(\"SORRY...\", 370, 620, \"#ffffff\"), (\"MY \u20b95,000?\", 1010, 350, \"#ffd628\")]\nGLOSS = \"his promise\"\nEVEN = .7  # quiet lines come up, but keep some of their own loudness\nLEAD = 0\nEND = 1109 / 12\nWAIVED = (\"shorts 2.1\", \"shorts 4.1\")  # by the owner, 2 January 2027: any length; trims A to C made after the rough cut, and the whole Sanskrit line on screen\nTHOUGHTS = dict(what=1)\n\n# start, shot, name, spoken words, clip (file, from, to), caption (* marks the highlight), seconds into the line when the 2nd, 3rd... caption starts\nROWS = [\n    (0.00, \"ask1\", \"ask\", \"Sorry to ask...\", (\"asks\", .07, 1.44), [\"Sorry to ask...\\n*my \u20b95,000?*\"], ()),\n    (1.37, \"ask1\", \"know\", \"just wanted to know when you can pay back the five thousand?\", (\"asks\", 1.44, 4.95), [\"just wanted\\nto know\", \"when you can\\n*pay back*\", \"the\\n*five thousand?*\"], (1.24, 2.46)),\n    (4.95, \"shop\", \"tomorrow\", \"Oh yes! I'll send it tomorrow, pakka!\", (\"riya\", 0, 2.72), [\"Oh yes!\", \"I'll send it\\n*tomorrow,*\", \"*pakka!*\"], (.98, 2.20)),\n    (8.10, \"ask2\", \"check\", \"Hey, just checking if you can pay now... sorry to bother you.\", (\"asks\", 5.86, 9.50), [\"Hey, just checking\", \"if you can\\npay now...\", \"*sorry*\\nto bother you.\"], (1.22, 2.62)),\n    (12.00, \"auto\", \"week\", \"Arre, I forgot! Next week, pakka.\", (\"riya\", 3.95, 7.25), [\"Arre, I forgot!\", \"*Next week,*\", \"pakka.\"], (2.03, 2.90)),\n    (15.80, \"ask3\", \"mind\", \"Sorry, don't mind me asking again... it's not easy for me to ask. Any update on the money?\", (\"asks\", 10.42, 16.05), [\"Sorry,\", \"don't mind me\\nasking again...\", \"it's *not easy*\", \"for me to ask.\", \"Any update\\non *the money?*\"], (.84, 2.62, 3.22, 4.46)),\n    (23.667, \"ask4\", \"what\", \"What if she gets angry with me?\", (\"her\", 19.74, 21.45), [\"What if she gets\", \"*angry* with me?\"], (.66,)),\n    (25.85, \"ask4\", \"month\", \"Hey, sorry... it's been a month now. Can you please check?\", (\"asks\", 17.12, 21.28), [\"Hey, *sorry...*\", \"it's been\\n*a month* now.\", \"Can you\\n*please* check?\"], (1.48, 3.14)),\n    (31.75, \"snap\", \"why\", \"Why are you torturing me like this? It's just five thousand! I didn't know you were such a miser. I'll give it when I can, okay?\", (\"riya\", 8.22, 16.00), [\"Why are you\\n*torturing me*\", \"like this?\", \"It's *just*\\nfive thousand!\", \"I didn't know you\", \"were such\\n*a miser.*\", \"I'll give it\", \"when I can, okay?\"], (1.38, 2.22, 4.14, 4.72, 6.18, 6.70)),\n    (43.35, \"read\", \"story\", \"Rama helped Sugriva win back his kingdom. Sugriva promised to help him... and forgot.\", (\"rama_dadi\", .05, 7.50), [\"Rama helped Sugriva\", \"win back *his kingdom.*\", \"Sugriva promised\", \"to *help him...*\", \"*and forgot.*\"], (1.85, 3.62, 4.98, 6.28)),\n    (51.20, \"boy\", \"asked\", \"Did Rama say sorry for asking in return?\", (\"rama_chintu\", .20, 2.98), [\"Did Rama\\nsay *sorry*\", \"for asking\\nin return?\"], (1.46,)),\n    (54.35, \"dadi\", \"laughs\", \"(she laughs)\", (\"rama_dadi\", 8.42, 9.30), [], ()),\n    (55.50, \"reach\", \"answer\", \"Sorry? No! He reminded him of his promise.\", (\"rama_dadi\", 9.30, 13.88), [\"*Sorry?*\", \"No!\", \"He reminded him\", \"of *his promise.*\"], (.98, 2.18, 3.48)),\n    (62.00, \"answer\", \"promise\", \"You made a promise. I only reminded you.\", (\"promise\", .12, 3.50), [\"You made\\na *promise.*\", \"I only\\n*reminded you.*\"], (1.90,)),\n    (68.967, \"sweet\", \"hi\", \"Hi! Long time, yaar! Listen, can you send me fifteen thousand? It's really urgent. I'll return everything together, pakka!\", (\"riya\", 16.85, 25.25), [\"Hi! Long time, yaar!\", \"Listen, can you\\nsend me\", \"*fifteen thousand?*\", \"It's really urgent.\", \"I'll return everything\\n*together,*\", \"*pakka!*\"], (2.44, 3.58, 4.84, 6.36, 7.98)),\n    (78.067, \"cant\", \"cant\", \"I can't.\", (\"cant\", 7.42, 8.35), [\"*I can't.*\"], ()),\n    (79.367, \"drop\", \"serious\", \"Seriously? You're still stuck on that five thousand? So money is more important than our friendship?\", (\"riya\", 25.95, 31.85), [\"*Seriously?*\", \"You're still stuck\", \"on that\\nfive thousand?\", \"So *money*\\nis more important\", \"than our\\n*friendship?*\"], (1.28, 2.12, 3.56, 4.90)),\n    (85.90, \"are\", \"are\", \"Promises are.\", (\"are\", 6.72, 7.86), [\"*Promises are.*\"], ()),\n]\nNEXT = [r[0] for r in ROWS[1:]] + [END]\nLINES = [(shot, name, words, clip, round(after - at - (clip[2] - clip[1]), 3), cap) for (at, shot, name, words, clip, cap, _), after in zip(ROWS, NEXT)]\nCAPTION_AT = {name: tuple(at + x for x in more) for at, _, name, *_, more in ROWS if more}\nRAISE = {k: 712 for k in (\"ask\", \"know\", \"tomorrow\", \"check\", \"week\", \"mind\", \"what\", \"month\", \"why\", \"asked\", \"answer\", \"promise\", \"hi\", \"cant\", \"serious\", \"are\")} | dict(story=528)  # above the head in close shots\nLABELS = [(\"ask2\", 1.4, \"Two days later\"), (\"ask3\", 1.1, \"Ten days later\"), (\"ask4\", .98, \"One month later\"), (\"sweet\", 1.1, \"Three months later\")]\nWIPES = (\"ask4\", \"sweet\")  # a paper sheet sweeps across these two cuts\n\n\ndef beats(t):\n    f = lambda n: n / 12  # shots change on a pose\n    on = lambda x: f(round(x * 12))\n    return dict(ask1=0, falter=on(1.25), on=on(1.55), amount=on(3.80), send=on(4.70), shop=f(59), ask2=f(94), auto=f(142), ask3=f(185), up1=f(259), ask4=f(272), freeze=f(282), undo=f(306), sent4=f(359),\n                dinner=f(363), snap=f(380), frozen=f(475), sorry=f(499), read=f(518), tell=f(563), boy=f(612), dadi=f(650), reach=f(666), fold=f(726), answer=f(742), sent5=f(785), card=f(793), press=f(803), sweet=f(826), cant=f(930), drop=f(951), are=f(1024), up2=f(1051), join=f(1068), end=END)\n\n\ndef silences(t, b): return []  # the quiet moment is beats()[\"frozen\"]: the music drops out there, and only Dadi's murmur and a page stay, see sound.py\n\n\ndef TEXTS(t, b):\n    \"\"\"Our own verse and credit: this film is not from the Gita.\"\"\"\n    gold = (\"ffd592\", \"ffb04a\"); a, z = t[\"story\"].a, b.boy\n    return [(a, z, ([\"\u0906\u0936\u093e\u0902 \u0938\u0902\u0936\u094d\u0930\u0941\u0924\u094d\u092f \u092f\u094b \u0939\u0928\u094d\u0924\u093f\", \"\u0938 \u0932\u094b\u0915\u0947 \u092a\u0941\u0930\u0941\u0937\u093e\u0927\u092e\u0903\"], \"tiro.ttf\", 48, 342, 60), dict(colours=gold, lang=\"sa\", outline=5)),\n            (a, z, ([\"Valmiki Ramayana 4.30.71\"], \"cg700.ttf\", 38, 462, 0), dict(outline=5)),\n            (b.end - 1.9, b.end, ([\"A modern reflection, inspired by\", \"the Valmiki Ramayana\"], \"cg700.ttf\", 54, 346, 64), dict(outline=5))]\n"
+}

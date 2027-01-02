@@ -1,0 +1,2 @@
+# Nothing is drawn here: the pictures come from ../sorry/scene.py. The shots, for "film.py long":
+# (B.shop, shop_shot), (B.ask3, ask_sitting), (B.up1, liked), (B.ask4, ask_night), (B.dinner, dinner_shot), (B.snap, snap), (B.frozen, quiet), (B.sorry, habit), (B.read, read_shot), (B.boy, boy_shot), (B.dadi, dadi_shot), (B.reach, reach), (B.fold, fold_down), (B.answer, answer), (B.card, card), (B.press, press), (B.sweet, sweet), (B.cant, cant), (B.drop, dropped), (B.are, promises), (B.up2, liked_back), (B.join, join)

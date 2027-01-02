@@ -18,6 +18,8 @@ PAPERS = dict(
     mustard=('#d9a02c', '#f6dc9a', .18), mustard_collar=('#e3b04a', '#fae6b4', .18), olive=('#6f7448', '#c3c79c', .18), olive_collar=('#80865a', '#d3d7b0', .18),
     plain=('#cdbfae', '#ece2d4', .24), trousers=('#5b5560', '#b8b0bc', .22),
     pink=('#f4aaa6', '#fde0dc', .17), pink_collar=('#f8c2bd', '#feebe8', .17), teal=('#1f807d', '#a5d8d3', .15), teal_collar=('#2f9691', '#bfe5e0', .15),
+    plum=('#5d2850', '#b98aae', .16), plum_collar=('#743662', '#dbb4cf', .16),
+    peach=('#eda77c', '#fbdcc4', .17), peach_collar=('#f3bd98', '#fde8d8', .17), lavender=('#a595cf', '#dcd3ef', .17), lavender_collar=('#b9abdb', '#e8e1f5', .17), mint=('#9cc7a4', '#d9ecdc', .17), mint_collar=('#b3d6b9', '#e6f3e8', .17),
     # face pieces
     white=('#f1ebdf', None, .12), iris=('#3a2015', None, .2), black=('#120f12', None, .2), lip=('#7d2f2b', '#b5655a', .2), man_lip=('#8a4f3e', '#b98270', .2),
     # screen, phone, tea

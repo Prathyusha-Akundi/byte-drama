@@ -19,9 +19,9 @@ def tag(ob, **kw):
     return ob
 
 
-def words(text, x, y, size, mat, on=FACE, lift=.002, font='anton.ttf', align='CENTER', thick=.0012):
-    """Letters cut from paper."""
-    c = bpy.data.curves.new('words', 'FONT'); c.body = text; c.size = size; c.align_x = align; c.font = bpy.data.fonts.load(f'{FONTS}/{font}', check_existing=True); c.resolution_u = 3
+def words(text, x, y, size, mat, on=FACE, lift=.002, font='anton.ttf', align='CENTER', thick=.0012, fat=0):
+    """Letters cut from paper. fat = wider all round by that much, for a dark edge behind them."""
+    c = bpy.data.curves.new('words', 'FONT'); c.offset = fat; c.body = text; c.size = size; c.align_x = align; c.font = bpy.data.fonts.load(f'{FONTS}/{font}', check_existing=True); c.resolution_u = 3
     o = bpy.data.objects.new('words', c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o); bm = bmesh.new(); bm.from_mesh(me); at, r, u, n = on
     for l in list(bm.loops.layers.uv): bm.loops.layers.uv.remove(l)
@@ -372,7 +372,162 @@ def prop_clicker():
     box('clicker', (-.011, -.007, -.050), (.011, .007, .050), 'phone'); box('button', (-.0065, -.010, .016), (.0065, -.007, .032), 'red'); box('button', (-.0065, -.009, -.004), (.0065, -.007, .008), 'keys')
 
 
-ALL = dict(prop_cupboard=prop_cupboard, room_bedroom=room_bedroom, room_hall=room_hall, prop_lectern=prop_lectern, room_seats=room_seats, prop_eye=prop_eye, room_steps=room_steps, prop_bottle=prop_bottle, prop_clicker=prop_clicker,
+def prop_phone_chat():
+    """A phone held upright, centred on the origin: an invented chat on the front (-Y), a camera on the back. Variant of prop_phone."""
+    w, h = .038, .080; box('phone', (-w, 0, -h), (w, .008, h), 'phone'); cutout('screen', rect(-w + .003, -h + .003, w - .003, h - .003), FACE, .0002, 'white', .0008)
+    cutout('top bar', rect(-w + .003, h - .021, w - .003, h - .003), FACE, .0012, 'blue', .0006); cutout('her face', disc(-.024, h - .012, .0060), FACE, .0020, 'pot', .0006)
+    tag(words('Riya', -.014, h - .0160, .0110, 'black', FACE, .0020, 'anton.ttf', 'LEFT', .0004), swap='who:riya'); tag(words('+91 98••• ••210', -.014, h - .0165, .0132, 'black', FACE, .0020, 'anton.ttf', 'LEFT', .0004), swap='who:number'); tag(words('Meera', -.014, h - .0160, .0110, 'black', FACE, .0020, 'anton.ttf', 'LEFT', .0004), swap='who:meera')
+    for chat, x0, x1, m, ink in (('message', -.024, .032, 'green', 'white'), ('incoming', -.032, .024, 'laptop', 'keys')):      # sent: green, on the right. incoming: pale, on the left
+        was = set(bpy.data.objects); cutout('bubble', rect(x0, .004, x1, .046), FACE, .0012, m, .0008)
+        for i, w_ in enumerate((.045, .037, .041)): cutout('line', rect(x0 + .005, .036 - i * .012, x0 + .005 + w_, .040 - i * .012), FACE, .0022, ink, .0004)
+        for o in set(bpy.data.objects) - was: o['swap'] = 'chat:' + chat
+    cutout('write here', rect(-.032, -h + .007, .020, -h + .018), FACE, .0012, 'faint', .0006); cutout('send', disc(.028, -h + .0125, .0060), FACE, .0012, 'green', .0006)
+    back = (V((0, .008, 0)), V((-1, 0, 0)), V((0, 0, 1)), V((0, 1, 0))); cutout('camera', rect(.008, .046, .031, .070), back, .0005, 'keys', .0020)
+    for z in (.0520, .0640): cutout('lens', disc(.0195, z, .0045), back, .0026, 'black', .0008)
+
+
+# ---------- "Sorry"
+def mini(x, y, k, hair, skin, top, on, lift=.001):
+    """A tiny laughing face for photos."""
+    p = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+    cutout('hair', p([(-.8, -1.0), (-.85, .3), (-.5, .95), (0, 1.1), (.5, .95), (.85, .3), (.8, -1.0)]), on, lift, hair, .0006); cutout('top', p([(-.95, -1.5), (-.5, -.9), (.5, -.9), (.95, -1.5)]), on, lift + .0008, top, .0006)
+    cutout('face', p([(-.55, .35), (-.3, .7), (.3, .7), (.55, .35), (.5, -.3), (.2, -.75), (-.2, -.75), (-.5, -.3)]), on, lift + .0016, skin, .0006); cutout('laugh', p([(-.28, -.15), (.28, -.15), (.14, -.42), (-.14, -.42)]), on, lift + .0024, 'hang_up', .0004); cutout('teeth', p([(-.25, -.15), (.25, -.15), (.2, -.24), (-.2, -.24)]), on, lift + .0030, 'white', .0003)
+    for e in (-1, 1): cutout('eye', p([(e * .22 - .12, .10), (e * .22, .20), (e * .22 + .12, .10), (e * .22, .14)]), on, lift + .0024, 'black', .0003)
+
+
+def prop_phone_contact():
+    """The phone with Riya's contact: a photo of the two friends, and her name on a strip that lies over the number. Pieces marked peel come off together, then those marked photo and delete (the button), until only the number is left."""
+    w, h = .038, .080; box('phone', (-w, 0, -h), (w, .008, h), 'phone'); cutout('screen', rect(-w + .003, -h + .003, w - .003, h - .003), FACE, .0002, 'white', .0008)
+    was = set(bpy.data.objects); cutout('photo', rect(-.029, .018, .029, .068), FACE, .0012, 'note', .0008); mini(-.011, .040, .0150, 'hair', 'skin_lead', 'red', FACE, .0022); mini(.012, .041, .0150, 'brown_hair', 'skin_colleague', 'plum', FACE, .0060)
+    for o in set(bpy.data.objects) - was: o['photo'] = 1
+    words('+91 98', -.029, -.0060, .0125, 'faint', FACE, .0012, 'anton.ttf', 'LEFT', .0005); words('210', .029, -.0060, .0125, 'faint', FACE, .0012, 'anton.ttf', 'RIGHT', .0005)
+    for i in range(5): cutout('dot', disc(-.0055 + i * .0034 + .002 * (i > 2), -.0012, .0012, 8), FACE, .0012, 'faint', .0004)
+    tag(cutout('name strip', rect(-.032, -.011, .032, .010), FACE, .0024, 'blue', .0010), peel=1); tag(words('Riya', 0, -.0065, .0170, 'black', FACE, .0038, 'anton.ttf', thick=.0005), peel=1)
+    tag(cutout('button', rect(-.024, -.062, .024, -.042), FACE, .0014, 'hang_up', .0016), delete=1); tag(words('Delete', 0, -.0565, .0125, 'white', FACE, .0034, 'anton.ttf', thick=.0005), delete=1)
+
+
+def prop_thumb():
+    """The paper thumbs-up, .06 high, centred on the origin. from: the patch behind it, pale for them, green for me."""
+    for who, m in (('them', 'laptop'), ('me', 'green')): tag(cutout('patch', rect(-.034, -.030, .030, .042), FACE, -.0012, m, .0010), swap='from:' + who)
+    cutout('cuff', rect(-.030, -.024, -.017, .010), FACE, 0, 'note', .003); cutout('hand', [(-.015, -.022), (.014, -.022), (.018, .010), (.006, .012), (.010, .024), (.008, .034), (.000, .036), (-.004, .022), (-.015, .008)], FACE, .001, 'mustard', .003)
+    for i, (a, b) in enumerate(((.0035, .012), (-.005, .0025), (-.0135, -.006), (-.022, -.0145))): cutout('finger', [(.000, a), (.021 - .0015 * i, a), (.0235 - .0015 * i, (a + b) / 2), (.021 - .0015 * i, b), (.000, b)], FACE, .0045, 'mustard_collar', .002)
+
+
+def prop_peace():
+    """The paper peace sign, the same size and colours as prop_thumb: a right hand, palm to us, on a green patch."""
+    def bar(a, b, w, lift, m):
+        a, b = V((*a, 0)), V((*b, 0)); d = (b - a).normalized(); n = V((-d.y, d.x, 0)) * w / 2; cutout('finger', [(q.x, q.y) for q in (a - n, b - n - d * .003, b - n * .45, b + n * .45, b + n - d * .003, a + n)], FACE, lift, m, .002)
+    cutout('patch', rect(-.034, -.030, .030, .042), FACE, -.0012, 'green', .0010); cutout('cuff', rect(-.013, -.027, .013, -.014), FACE, 0, 'note', .003)
+    bar((.008, .004), (.017, .037), .0095, .0005, 'mustard'); bar((.001, .004), (-.008, .038), .0095, .0008, 'mustard'); cutout('palm', [(-.012, -.016), (.011, -.016), (.016, -.004), (.014, .009), (-.014, .009), (-.017, .000)], FACE, .001, 'mustard', .003)
+    bar((-.0135, -.004), (-.0135, .0125), .0078, .0045, 'mustard_collar'); bar((-.0050, -.004), (-.0050, .0145), .0080, .0047, 'mustard_collar'); bar((.0155, -.008), (-.0080, .0035), .0085, .0070, 'mustard_collar')
+
+
+def prop_sorry():
+    """Sorry... in big letters standing on the origin, .10 high. Each is its own piece, marked letter = 0 to 7, and can fold down about its foot."""
+    x, made = 0, []
+    for i, c in enumerate('Sorry...'):
+        o = tag(words(c, 0, 0, .125, 'white', thick=.006, align='LEFT'), letter=i); xs = [v.co.x for v in o.data.vertices]; lo, hi = min(xs), max(xs); made.append((o, x - lo)); x += hi - lo + .007
+    for (o, dx), c in zip(made, 'Sorry...'):
+        k = tag(words(c, 0, 0, .125, 'black', lift=-.004, thick=.004, align='LEFT', fat=.0028), letter=o['letter'])
+        for v in [*o.data.vertices, *k.data.vertices]: v.co.x += dx - x / 2
+
+
+def prop_slip_sorry():
+    """One of her messages as a paper slip."""
+    cutout('slip', rect(-.085, -.040, .085, .040), FACE, 0, 'green', .002); words('Sorry', 0, -.030, .080, 'white', FACE, .0024, 'anton.ttf')
+
+
+def prop_book():
+    """A thick old Ramayana, open and lying flat: spine along y, .22 wide. The piece marked page turns about the spine. The title is outside, on the front cover."""
+    out = (V((0, 0, 0)), V((1, 0, 0)), V((0, -1, 0)), V((0, 0, -1)))
+    cutout('border', rect(.010, -.077, .110, .077), out, .0004, 'mustard', .0004); cutout('front', rect(.014, -.073, .106, .073), out, .0010, 'hang_up', .0004); words('रामायण', .060, .012, .042, 'mustard', out, .0018, 'tiro.ttf'); cutout('sun', disc(.060, -.030, .014, 10), out, .0018, 'mustard', .0004)
+    for e in (-1, 1):
+        box('cover', (min(0, e * .118), -.085, 0), (max(0, e * .118), .085, .004), 'hang_up'); hull('pages', [(e * x, y, z) for y in (-.078, .078) for x, z in ((.002, .004), (.110, .004), (.108, .020), (.060, .028), (.002, .022))], 'note')
+        at = (V((e * .060, 0, .0285)), V((1, 0, e * -.165)).normalized(), V((0, 1, 0)), V((e * .165, 0, 1)).normalized())
+        for i in range(7): cutout('line', rect(-.006, .055 - i * .018, .038, .060 - i * .018) if e > 0 else rect(-.038, .055 - i * .018, .006, .060 - i * .018), at, .0004, 'chai', .0004)
+    tag(sheet('page', [(0, -.076, 0), (.055, -.076, .004), (.106, -.076, 0), (0, .076, 0), (.055, .076, .004), (.106, .076, 0)], [(0, 1, 4, 3), (1, 2, 5, 4)], 'note', thick=.0008), page=1)
+
+
+def wall_with(x0, x1, z1, y, mat, low=-.75):
+    """A pleated wall with a doorway from x0 to x1, up to z1."""
+    def part(a, b, lo, hi):
+        n = max(2, round((b - a) / .15) + 1); q = [(a + (b - a) * i / (n - 1), y + (.03 if i % 2 else 0), z) for i in range(n) for z in (lo, hi)]; sheet('wall', q, [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], mat)
+    part(-2.2, x0, low, 2.4); part(x1, 2.2, low, 2.4); part(x0, x1, z1, 2.4)
+    for lo, hi in (((x0 - .05, y - .04, low), (x0, y + .05, z1 + .05)), ((x1, y - .04, low), (x1 + .05, y + .05, z1 + .05)), ((x0, y - .04, z1), (x1, y + .05, z1 + .05))): box('door frame', lo, hi, 'wood')
+
+
+def room_sitting():
+    """Meera's sitting room. Through the open doorway on the right: the corner where Dadi and Chintu read, on a divan whose seat is at 0. The floor is .47 below."""
+    low = -.47; wall_with(-.02, .70, 1.12, 1.1, 'wall', low); sheet('floor', [(-3, -3, low), (3, -3, low), (3, 4, low), (-3, 4, low)], [(0, 1, 2, 3)], 'floor')
+    at = (V((0, 1.085, 0)), *FACE[1:]); cutout('frame', rect(-.60, .62, -.24, 1.06), at, .004, 'wood', .012); cutout('picture', rect(-.565, .655, -.275, 1.025), at, .018, 'sky_morning', .002)
+    for x, h, m in ((-.53, .12, 'leaf'), (-.44, .18, 'green'), (-.35, .10, 'leaf')): cutout('hill', [(x - .07, .66), (x + .07, .66), (x + .01, .66 + h)], at, .022, m, .002)
+    n = 13; sheet('inner wall', [(-1.5 + i * .25, 2.75 + (.05 if i % 2 else 0), z) for i in range(n) for z in (low, 2.4)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'cafe_wall')
+    box('divan', (-.45, 1.75, low), (1.35, 2.60, -.06), 'wood'); box('mattress', (-.45, 1.72, -.06), (1.35, 2.60, 0), 'pot')
+    for x in (-.16, .32, .80): hull('cushion', [(x + a * .22, 2.50 + b, .20 + c * .19) for a in (-1, 1) for c in (-1, 1) for b in (0, .05)] + [(x, 2.42, .20)], 'mustard' if x == .32 else 'leaf')
+    at = (V((0, 2.73, 0)), *FACE[1:]); cutout('shelf', rect(.72, .98, 1.3, 1.01), at, .05, 'wood', .05)
+    for i, (m, h) in enumerate((('blue', .20), ('note', .17), ('cafe_low', .22), ('leaf', .18))): cutout('book', rect(.76 + i * .06, 1.01, .81 + i * .06, 1.01 + h), at, .06, m, .03)
+
+
+def room_kitchen():
+    """One kitchen wall: a window, a shelf of steel jars and hanging spoons, tiles below. The floor is .75 below 0."""
+    low = -.75; n = 17; sheet('wall', [(-2.4 + i * .3, 1.1 + (.04 if i % 2 else 0), z) for i in range(n) for z in (low, 2.4)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'cafe_wall'); at = (V((0, 1.08, 0)), *FACE[1:])
+    for i in range(14):
+        for j in range(4): cutout('tile', rect(-1.05 + i * .15, -.02 + j * .15, -.908 + i * .15, .122 + j * .15), at, .003, 'blue' if (i + j) % 2 else 'cup', .004)
+    x0, x1, z0, z1 = -.62, -.10, .66, 1.24; cutout('sky', rect(x0, z0, x1, z1), at, .006, 'sky_morning', .003); cutout('tree', [(x0, z0), (x0 + .30, z0), (x0 + .24, z0 + .22), (x0 + .10, z0 + .30), (x0, z0 + .24)], at, .010, 'leaf', .003)
+    for r in (rect(x0 - .04, z0 - .04, x0, z1 + .04), rect(x1, z0 - .04, x1 + .04, z1 + .04), rect(x0, z1, x1, z1 + .04), rect(x0 - .05, z0 - .05, x1 + .05, z0), rect(-.37, z0, -.35, z1)): cutout('window frame', r, at, .02, 'white', .02)
+    box('shelf', (.10, .88, .98), (1.0, 1.08, 1.01), 'wood')
+    for i, (m, r, h) in enumerate((('laptop', .050, .15), ('laptop', .044, .12), ('mustard', .038, .10), ('laptop', .050, .16), ('cafe_low', .040, .11))): hull('jar', [(.18 + i * .13 + r * cos(a * pi / 4), .98 + r * sin(a * pi / 4), z) for z in (1.01, 1.01 + h) for a in range(8)], m); hull('lid', [(.18 + i * .13 + r * 1.06 * cos(a * pi / 4), .98 + r * 1.06 * sin(a * pi / 4), z) for z in (1.01 + h, 1.03 + h) for a in range(8)], 'keys')
+    cutout('rail', rect(.14, .88, .78, .89), at, .02, 'keys', .004)
+    for i in range(4): x = .22 + i * .15; cutout('spoon', rect(x - .006, .72, x + .006, .88), at, .026, 'laptop', .003); cutout('spoon', disc(x, .70, .030, 8), at, .028, 'laptop', .003)
+
+
+def room_dinner():
+    """A restaurant in the evening: olive panels, pictures, a night window on the right and three hanging lamps. Sitting height, like room_cafe."""
+    low = -.47; n = 25; sheet('wall', [(-3 + i * .25, 1.45 + (.05 if i % 2 else 0), z) for i in range(n) for z in (-.6, 2.6)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'olive_collar'); sheet('floor', [(-4, -4, low), (4, -4, low), (4, 4, low), (-4, 4, low)], [(0, 1, 2, 3)], 'wood'); at = (V((0, 1.43, 0)), *FACE[1:])
+    cutout('bench', rect(-2, low, 2, .62), at, .05, 'olive', .08)
+    for i in range(14): cutout('seam', rect(-1.9 + i * .28, .0, -1.885 + i * .28, .62), at, .135, 'olive_collar', .002)
+    x0, x1, z0, z1 = .28, .86, .80, 1.50; cutout('night', rect(x0, z0, x1, z1), at, .004, 'sky_night', .003)
+    for x, w, h in ((0, .16, .34), (.18, .14, .50), (.36, .20, .26)):
+        cutout('building', rect(x0 + x, z0, x0 + x + w, z0 + h), at, .008, 'faint', .003)
+        for j in range(int(h / .11)): cutout('lit', rect(x0 + x + .04, z0 + .04 + j * .11, x0 + x + .08, z0 + .09 + j * .11), at, .012, 'sky_afternoon', .002)
+    for r in (rect(x0 - .04, z0 - .04, x0, z1 + .04), rect(x1, z0 - .04, x1 + .04, z1 + .04), rect(x0, z1, x1, z1 + .04), rect(x0, z0 - .04, x1, z0)): cutout('window frame', r, at, .02, 'wood', .02)
+    for x, z, m in ((-.70, .98, 'cafe_low'), (-.28, 1.06, 'mustard')): cutout('frame', rect(x - .15, z - .19, x + .15, z + .19), at, .01, 'wood', .01); cutout('picture', rect(x - .12, z - .16, x + .12, z + .16), at, .022, 'cup', .002); cutout('shape', disc(x, z, .075, 8), at, .026, m, .002)
+    for x in (-.62, .02, .64): hull('lamp', [(x + r * cos(a * pi / 4), .75 + r * sin(a * pi / 4), z) for r, z in ((.13, 1.30), (.04, 1.42)) for a in range(8)], 'mustard'); box('cord', (x - .003, .747, 1.41), (x + .003, .753, 2.6), 'black')
+
+
+def room_shop():
+    """An earring shop: pink wall, rows of earrings on a board, and a round mirror on a stand at the left."""
+    n = 17; sheet('wall', [(-2.4 + i * .3, 1.2 + (.05 if i % 2 else 0), z) for i in range(n) for z in (-.75, 2.4)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n - 1)], 'pink_collar'); at = (V((0, 1.18, 0)), *FACE[1:])
+    cutout('board', rect(-.10, .38, .86, 1.36), at, .01, 'cup', .02); cutout('sign', rect(.06, 1.42, .70, 1.56), at, .01, 'teal', .01)
+    for j in range(5):
+        cutout('rail', rect(-.06, 1.27 - j * .19, .82, 1.28 - j * .19), at, .034, 'wood', .006)
+        for i in range(8):
+            x, z, m = .0 + i * .108, 1.235 - j * .19, ('mustard', 'red', 'teal', 'mustard', 'blue')[(i + 2 * j) % 5]
+            for e in (-1, 1): cutout('earring', disc(x + e * .020, z - .030, .015, 8) if (i + j) % 2 else [(x + e * .020 - .014, z - .062), (x + e * .020 + .014, z - .062), (x + e * .020, z - .008)], at, .044, m, .003)
+
+
+def prop_mirror():
+    """A round mirror on a stand, seen from behind and the side; its foot is on the origin."""
+    box('foot', (-.09, -.05, 0), (.09, .05, .014), 'wood'); box('stem', (-.010, -.010, .014), (.010, .010, .17), 'wood'); at = (V((0, 0, .30)), *FACE[1:])
+    cutout('rim', disc(0, 0, .145, 20), at, 0, 'wood', .014); cutout('glass', disc(0, 0, .125, 20), at, .015, 'sky_morning', .002)
+
+
+def room_auto():
+    """Inside an auto: the seat (top at 0), its yellow hood with a small back window, and the side bars. The street is behind."""
+    at = (V((0, 2.6, 0)), *FACE[1:]); sheet('street', [(-4, 2.65, -1), (4, 2.65, -1), (4, 2.65, 3), (-4, 2.65, 3)], [(0, 1, 2, 3)], 'sky_afternoon')
+    for i, (x, w, h, m) in enumerate(((-1.6, .5, 1.3, 'pot'), (-1.05, .45, 1.7, 'city'), (-.55, .5, 1.2, 'cafe_wall'), (0, .5, 1.6, 'blue'), (.55, .5, 1.25, 'pot'), (1.1, .5, 1.7, 'city'))):
+        cutout('building', rect(x, -1, x + w, h), at, .01 * (i % 2), m, .004)
+        for a in range(3):
+            for b in range(4): cutout('window', rect(x + .06 + a * .14, h - .18 - b * .24, x + .13 + a * .14, h - .06 - b * .24), at, .03, 'cup', .002)
+    box('seat', (-.62, -.34, -.16), (.62, .22, 0), 'faint'); box('back', (-.62, .20, -.05), (.62, .30, .56), 'faint')
+    for i in range(7): box('seam', (-.50 + i * .166, .192, .02), (-.494 + i * .166, .200, .54), 'keys')
+    for lo, hi in (((-.66, .26, .50), (-.20, .32, 1.10)), ((.20, .26, .50), (.66, .32, 1.10)), ((-.20, .26, .50), (.20, .32, .70)), ((-.20, .26, .96), (.20, .32, 1.10))): box('hood', lo, hi, 'mustard')
+    sheet('roof', [(-.68, -.5, 1.13), (.68, -.5, 1.13), (.68, .32, 1.08), (-.68, .32, 1.08)], [(0, 1, 2, 3)], 'mustard_collar', thick=.01)
+    for e in (-1, 1): box('bar', (e * .30 - .014, -.46, -.3), (e * .30 + .014, -.43, 1.14), 'keys') if e > 0 else None; box('rail', (e * .60 - .012, -.40, .24), (e * .60 + .012, .22, .27), 'keys')
+
+
+ALL = dict(prop_peace=prop_peace, prop_phone_contact=prop_phone_contact, prop_thumb=prop_thumb, prop_sorry=prop_sorry, prop_slip_sorry=prop_slip_sorry, prop_book=prop_book, room_sitting=room_sitting, room_kitchen=room_kitchen, room_dinner=room_dinner, room_shop=room_shop, prop_mirror=prop_mirror, room_auto=room_auto, 
+           prop_phone_chat=prop_phone_chat, prop_cupboard=prop_cupboard, room_bedroom=room_bedroom, room_hall=room_hall, prop_lectern=prop_lectern, room_seats=room_seats, prop_eye=prop_eye, room_steps=room_steps, prop_bottle=prop_bottle, prop_clicker=prop_clicker,
            room_terrace=room_terrace, prop_peas=prop_peas, prop_pod=prop_pod, room_home=room_home, prop_door=prop_door, prop_pages=prop_pages, room_cafe=room_cafe, prop_table=prop_table, prop_clock=prop_clock, prop_envelope=prop_envelope, prop_notes=prop_notes, prop_slip_boat=prop_slip_boat, prop_slip_plane=prop_slip_plane, prop_slip_flower=prop_slip_flower,
            room_office=room_office, prop_desk=prop_desk, prop_laptop=prop_laptop, prop_cup_tea=prop_cup_tea, prop_phone=prop_phone, prop_report=prop_report, prop_call_card=prop_call_card, prop_call_card_v2=prop_call_card_v2)
 if __name__ == '__main__':

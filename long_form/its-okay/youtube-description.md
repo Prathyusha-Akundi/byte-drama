@@ -14,14 +14,17 @@ One of these windows is probably yours. Tell us which one in the comments.
 
 📖 Inspired by the book "Set Boundaries, Find Peace" by Nedra Glover Tawwab. The six types of boundaries in this film come from that work. If this film feels a little too familiar, read the book.
 
-0:00 It's okay
-0:37 Time
-1:24 Material
-2:17 Physical
-2:58 Intellectual
-3:39 Sexual
-4:15 Emotional
-4:51 Which window is yours?
+The 6 types of boundaries, one in each window:
+
+0:00 Six people say "It's okay"
+0:37 Why saying no feels rude
+0:52 Time boundaries: a work call during dinner
+1:24 Material boundaries: a friend who hasn't paid you back
+2:17 Physical boundaries: a child who doesn't want a hug
+2:58 Intellectual boundaries: "When are you getting married?"
+3:40 Sexual boundaries: "Shall I come in?"
+4:16 Emotional boundaries: a friend who calls every night
+4:52 Which window is yours?
 
 If you are not safe with someone, you don't owe them an explanation. Get somewhere safe and call someone you trust.
 

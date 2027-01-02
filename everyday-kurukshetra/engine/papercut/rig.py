@@ -10,7 +10,8 @@ DESK = .27                                              # desk height above the 
 # name: brows, lids, mouth, gaze (x: -2 her right .. 2 her left; y: -2 down .. 1 up)
 FACES = dict(neutral=('neutral', 'open', 'flat', (0, 0)), worried=('worried', 'open', 'worried', (0, 0)), forced=('worried', 'soft', 'forced', (0, 0)), tired=('hurt', 'tired', 'flat', (0, -1)),
              hurt=('hurt', 'hurt', 'sad', (0, -2)), firm=('firm', 'open', 'calm', (0, 0)), smile=('happy', 'soft', 'smile', (0, 0)), blink=('neutral', 'shut', 'flat', (0, 0)),
-             startled=('raised', 'wide', 'worried', (0, 0)), glee=('raised', 'soft', 'grin', (0, 0)), sly=('sly', 'soft', 'smile', (1, 0)), plead=('worried', 'wide', 'worried', (0, 0)))
+             startled=('raised', 'wide', 'worried', (0, 0)), glee=('raised', 'soft', 'grin', (0, 0)), sly=('sly', 'soft', 'smile', (1, 0)), plead=('worried', 'wide', 'worried', (0, 0)),
+             embarrassed=('hurt', 'wide', 'forced', (2, -1)), angry=('angry', 'glare', 'shout', (0, 0)))
 MOUTH = lambda loud: None if loud < .12 else 'talk1' if loud < .38 else 'talk2' if loud < .7 else 'talk3'
 
 
